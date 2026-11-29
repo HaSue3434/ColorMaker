@@ -1,0 +1,10 @@
+.fixed-header{
+    width: 100%;
+    max-width: var(--container-size);   
+    height: 60px; 
+    position: fixed;
+    background: #fff;
+    margin-top: -35px;
+    border-radius: var(--common-radius);
+    z-index: 1;
+}
