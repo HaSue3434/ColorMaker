@@ -1,3 +1,134 @@
-:root{
-    --gap-box: 25px;
+
+#m-container {
+    padding: 110px 35px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+}
+#m-container > .wrap{
+    width: 100%;
+    max-width: var(--container-width);
+}
+#m-container > .wrap .eyebrow{
+    font-size: var(--small-font);
+    color: var(--point);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing);
+}
+#m-container > .wrap .sub-txt{
+    font-size: var(--small-font);
+    color: var(--sub-txt-color);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing);
+}
+#m-container > .wrap .banner-container{
+    width: inherit;
+    display:flex;
+    border-radius: var(--common-radius);
+    gap: var(--gap-box);
+    padding: var(--box-padding);
+    background:#fff;
+    border:var(--border-line-white);
+    height: 380px;
+    overflow-y: hidden;
+}
+#m-container > .wrap .main-handler{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+#m-container > .wrap .main-handler .txt-content{
+    padding-left:5px;
+    max-width: 450px;
+    word-break: keep-all;
+}
+#m-container > .wrap .main-txt{
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing);
+}
+#m-container > .wrap .palette-card{
+    margin-top: 20px;
+    height: 100%;
+    border-radius: var(--card-radius);
+    border: var(--border-line-white);
+}
+
+
+/*common palette card styles*/
+#m-container > .wrap .comm-card{
+    padding: var(--box-padding);
+    display: flex;
+    flex-direction: column;
+    gap: var(--box-gap);
+}  
+#m-container > .wrap .comm-card .palette{
+    display:flex;
+    height:100%;
+    cursor: var(--btn-cursor);
+}
+#m-container > .wrap .comm-card .p-color{
+    height: 100%;
+    width: 100%;
+    transition: var(--common-trans);
+}
+#m-container > .wrap .comm-card .p-color:nth-child(1){
+    border-top-left-radius: var(--card-radius);
+    border-bottom-left-radius: var(--card-radius);
+}
+#m-container > .wrap .comm-card .p-color:last-child{
+    border-top-right-radius: var(--card-radius);
+    border-bottom-right-radius: var(--card-radius);
+}
+#m-container > .wrap .comm-card .p-color .hex-code{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing);
+    opacity: 0;
+    overflow: hidden;
+    transition: var(--common-trans);
+}
+#m-container > .wrap .comm-card .card-footer{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+#m-container > .wrap .comm-card .card-footer .btn-l{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#m-container > .wrap .comm-card .card-footer .btn-l .heart{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: var(--btn-cursor);
+}
+#m-container > .wrap .comm-card .card-footer .btn-l .heart .ht-icon svg{
+    display: flex;
+    align-items: center;
+    height: auto;
+    width: 13px;
+
+}
+#m-container > .wrap .comm-card .card-footer .btn-l .heart .ht-num{
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing);
+}
+/*hover event*/
+#m-container > .wrap .comm-card .p-color:hover{
+    width: 200%;
+}
+#m-container > .wrap .comm-card .p-color:hover .hex-code{
+    visibility: visible;
+    opacity: 1;
 }

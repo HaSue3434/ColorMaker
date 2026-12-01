@@ -3,7 +3,6 @@ import Sidebar from "./component/sidebar/sidebar"
 import Main from "./component/main-contents/main"
 
 import "./common.css"
-import "./styles/common.css"
 
 function App() {
 

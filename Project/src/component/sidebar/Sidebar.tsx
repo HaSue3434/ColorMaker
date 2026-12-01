@@ -41,7 +41,7 @@ export default function Sidebar() {
                             <li className = "side-tap library">
                                 <div className="left">
                                     <Books />
-                                    <p className = "txt-l">Library</p>
+                                    <p className = "txt-l">색상표 보관소</p>
                                 </div>
                                 <div className="right r-c r-info">
                                     <span className="count">0</span>
@@ -50,7 +50,7 @@ export default function Sidebar() {
                             <li className = "side-tap trend current" data-current={true}>
                                 <div className="left">
                                     <Fire />
-                                    <p className="txt-l">Trend Palettes</p>
+                                    <p className="txt-l">트렌드 팔레트</p>
                                 </div>
                                 <div className="right trend-year-r r-info">
                                     <span className="trend-year">2026</span>
@@ -59,7 +59,7 @@ export default function Sidebar() {
                             <li className = "side-tap new-color">
                                 <div className="left">
                                     <Palette />
-                                    <p className="txt-l">New Color</p>
+                                    <p className="txt-l">새로운 색상</p>
                                 </div>
                                 <div className="right r-c r-info">
                                     <span className="count">0</span>

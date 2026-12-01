@@ -4,8 +4,8 @@
 }
 #sidebar{
     background: var(--sub-background);
-    width: 320px;
-    min-width: 320px;
+    width: var(--side-width);
+    min-width: var(--side-width);
     height: 100vh;
     z-index: 2;
 }
@@ -65,6 +65,10 @@
     font-size: 16px;
     font-weight: 600;
     letter-spacing: var(--letter-spacing);
+}
+.sidebar-content .side-main .side-body .new-palette-btn > div > svg{
+    display: flex;
+    align-items: center;
 }
 .sidebar-content .side-main .side-body .nav{
     margin-top:20px;
