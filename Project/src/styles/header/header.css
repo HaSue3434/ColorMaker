@@ -1,0 +1,73 @@
+.fixed-header {
+    position: fixed;
+    top: 0;  
+    width: calc(100vw - var(--side-width));  
+    padding: 0 35px;
+    z-index: 1;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.fixed-header .contain-header {
+    height: inherit;
+    background: #fff;
+    width: 100%;
+    max-width: var(--container-width);
+    border-radius: calc(var(--common-radius) + 5px);
+    box-shadow: 0 2px 5px rgba(18, 18, 18, 0.2);
+    padding: 0 20px;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+    align-items: center;
+}
+.fixed-header .contain-header .search-form{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.fixed-header .contain-header .search-form input{
+    width: 100%;
+    height: inherit;
+    font-size: var(--small-font);
+    padding-right: 15px;
+    color:var(--black-color);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing);
+}
+.fixed-header .contain-header .sort-box{
+    padding-left: 15px;
+    height: 40%;
+    display: flex;
+    align-items: center;
+    border-left:1px solid #D9D9D9
+}
+.fixed-header .contain-header .sort-box .sort-form{
+    display: flex;
+    align-items: center;
+}
+.fixed-header .contain-header .sort-box .sort-form > .sort-label{
+    font-size: var(--small-font);
+    white-space: nowrap;
+    color: #999;
+    cursor: pointer;
+    padding-right: 8px;
+    width: 100%;
+}
+.fixed-header .contain-header .sort-box .sort-form > select{
+    outline: none;
+    padding: 5px 8px;
+    font-size: var(--small-font);
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid #e3e3e3;
+}
+
+/*focus*/
+.fixed-header .contain-header .search-form #header-search-input:focus ~ svg{
+    display: none;
+}
