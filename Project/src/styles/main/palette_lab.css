@@ -1,0 +1,28 @@
+.palette-lab{
+    width: 100%;
+    margin-top: 120px;
+}
+.palette-lab .curated{
+    padding-bottom: 20px;
+    border-bottom: var(--border-line-white);
+    padding-left: 5px;
+}
+.palette-lab .curated .main-txt{
+    font-size: 20px;
+}
+.palette-lab .palette-explore{
+    display: grid;
+    gap: var(--gap-box);
+    grid-template-columns: 1fr 1fr 1fr
+}
+.palette-lab .palette-explore .comm-card.palette-card{
+    min-height: 250px;
+    cursor: pointer;
+}
+.palette-lab .palette-explore .comm-card.palette-card[data-select="selected"] {
+    box-shadow: 0 0 0 2px #E46344; 
+}
+/*hover event*/
+.palette-lab .palette-explore .comm-card.palette-card:hover{
+    box-shadow: 0 0 0 2px #E46344; 
+}

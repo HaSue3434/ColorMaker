@@ -4,6 +4,7 @@
     --black-color: #28282A;
     --point: #E46344;
     --white-color: #f4f4f4;
+    --large-font: 18px;
     --medium-font: 15px;
     --small-font: 13px;
     --button-height: 35px;
@@ -14,6 +15,7 @@
     --common-radius: 10px;
     --btn-cursor: pointer;
     --common-trans: all 0.1s ease-in-out;
+    --card-trans: all 0.1s ease-in-out;
     --font-weight-medium: 500;
     --font-weight-bold: 800;
     --container-width: 1520px;
@@ -24,8 +26,12 @@
     --box-gap:25px;
     --box-background:#fff;
     --sub-txt-color:#828282;
-    
     --card-radius: 15px;
+    --border-radius: 12px;
+
+    --tag-bg-color:#f1f1f1;
+    --tag-border-radius:7px;
+    --tag-padding:8px 12px;
 }
 
 * {
@@ -53,6 +59,9 @@ svg{
     display: flex;
     align-items: center;
 }
+a{
+    text-decoration: none;
+}
 #center {
     display: flex;
     height: 100vh;        
@@ -72,3 +81,18 @@ svg{
     align-items: center;
 }
 
+
+
+/*toast style*/
+.custom-copy-toast {
+  background: #181818 !important;
+  color: #f4f4f4 !important;
+  font-size: 15px !important;
+  padding: 10px 12px 10px 12px !important;
+}
+.custom-copy-toast > div {
+  margin: 0 !important;
+  justify-content: flex-start !important;
+  padding-left: 8px;
+}
+/*toast style*/

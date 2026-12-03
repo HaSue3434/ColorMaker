@@ -89,6 +89,9 @@
     align-items: center;
     gap: 8px;
 }
+.sidebar-content .side-main .side-body .nav .side-tap > .left > p {
+    color: #999999;
+}
 .sidebar-content .side-main .side-body .nav .side-tap > .right > span{
     font-size: var(--small-font);
     font-weight: var(--medium-font);
@@ -140,7 +143,7 @@
 }
 .sidebar-content .side-main .side-body .nav .side-tap:hover > .left > svg path{fill: #f4f4f4;}
 /*handler event*/
-.sidebar-content .side-main .side-body .nav .side-tap.current{
+.sidebar-content .side-main .side-body .nav .side-tap[data-page="current"]{
     background: #3C3C3D;
 }
 .sidebar-content .side-main .side-body .nav .side-tap.current > .left > p{
