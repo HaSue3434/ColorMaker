@@ -1,28 +1,152 @@
-.palette-lab{
+.palette-lab {
     width: 100%;
-    margin-top: 120px;
+    margin-top: clamp(60px, 8vw, 120px);
 }
-.palette-lab .curated{
+.palette-lab .curated {
     padding-bottom: 20px;
     border-bottom: var(--border-line-white);
     padding-left: 5px;
 }
-.palette-lab .curated .main-txt{
+.palette-lab .curated .main-txt {
     font-size: 20px;
 }
-.palette-lab .palette-explore{
+.palette-lab .palette-explore {
     display: grid;
-    gap: var(--gap-box);
-    grid-template-columns: 1fr 1fr 1fr
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 1.3vw, 20px);
+    margin-top: 20px;
 }
-.palette-lab .palette-explore .comm-card.palette-card{
-    min-height: 250px;
+
+/* 카드 전체 컨테이너: width와 height가 처음부터 1:1 비율로 함께 축소 */
+.main-container > .wrap .comm-card {
+    min-width: 0;
+    padding: clamp(8px, 1.25vw, 20px) clamp(8px, 1.25vw, 20px) clamp(7px, 1vw, 15px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 0.9vw, 14px);
+    background: #fff;
+    border-radius: var(--card-radius);
+    transition: var(--card-trans);
+}
+
+.palette-lab .palette-explore .comm-card.palette-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.56 / 1; /* 기존 390x250 비율 유지 → width가 줄어드는 즉시 height도 함께 축소 */
     cursor: pointer;
 }
-.palette-lab .palette-explore .comm-card.palette-card[data-select="selected"] {
-    box-shadow: 0 0 0 2px #E46344; 
+
+/* 상단 5컬러 팔레트 영역 */
+.main-container > .wrap .comm-card .palette {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    cursor: var(--btn-cursor);
 }
-/*hover event*/
-.palette-lab .palette-explore .comm-card.palette-card:hover{
-    box-shadow: 0 0 0 2px #E46344; 
+.main-container > .wrap .comm-card .p-color {
+    flex: 1;
+    min-width: 0;
+    transition: flex 0.2s ease;
+}
+.main-container > .wrap .comm-card .p-color:hover {
+    flex: 1.4;
+}
+.main-container > .wrap .comm-card .p-color:nth-child(1) {
+    border-top-left-radius: var(--card-radius);
+    border-bottom-left-radius: var(--card-radius);
+}
+.main-container > .wrap .comm-card .p-color:last-child {
+    border-top-right-radius: var(--card-radius);
+    border-bottom-right-radius: var(--card-radius);
+}
+.main-container > .wrap .comm-card .p-color .hex-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    font-size: clamp(7px, 0.72vw, 11px);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.03em;
+    opacity: 0;
+    overflow: hidden;
+    transition: var(--common-trans);
+}
+.main-container > .wrap .comm-card .p-color:hover .hex-code {
+    opacity: 1;
+}
+
+/* 하단 푸터 (팔레트 이름 + 태그 / 좋아요 + 커스텀 버튼) */
+.main-container > .wrap .comm-card .card-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(4px, 0.65vw, 10px);
+    flex-shrink: 0;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l {
+    min-width: 0;
+    flex: 1;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l .palette-infor {
+    display: flex;
+    flex-direction: column;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l .palette-infor .palette-name > .name {
+    font-size: clamp(10px, 0.95vw, 15px);
+    color: var(--color);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l .palette-infor .palette-tag {
+    display: flex;
+    align-items: center;
+    gap: clamp(3px, 0.45vw, 8px);
+    overflow: hidden;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l .palette-infor .palette-tag > .tag {
+    color: var(--sub-color);
+    font-size: clamp(8px, 0.78vw, 12px);
+    white-space: nowrap;
+}
+
+/* 우측 좋아요 & 커스텀 버튼 */
+.main-container > .wrap .comm-card .card-footer .foot-r {
+    display: flex;
+    align-items: center;
+    gap: clamp(3px, 0.5vw, 8px);
+    flex-shrink: 0;
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .custom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2px, 0.32vw, 5px);
+    cursor: var(--btn-cursor);
+    background: var(--tag-bg-color);
+    padding: 0 clamp(5px, 0.65vw, 10px);
+    border-radius: var(--tag-border-radius);
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .custom svg {
+    width: clamp(10px, 0.95vw, 15px);
+    height: clamp(10px, 0.95vw, 15px);
+    flex-shrink: 0;
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .count {
+    font-size: clamp(8px, 0.78vw, 12px);
+    transition: var(--common-trans);
+}
+.main-container > .wrap .comm-card .card-footer .foot-box {
+    height: clamp(22px, 2.2vw, 35px);
+}
+
+/* 선택 & 호버 테두리 */
+.palette-lab .palette-explore .comm-card.palette-card[data-select="selected"],
+.palette-lab .palette-explore .comm-card.palette-card:hover {
+    box-shadow: 0 0 0 2px #E46344;
 }

@@ -1,6 +1,6 @@
 
 .main-container {
-    padding: 110px 35px;
+    padding: var(--init-padding);
     width: 100%;
     display: flex;
     align-items: center;
@@ -124,7 +124,6 @@
     width: 100%;
     height: 100%;
     display: flex;
-    padding:var(--box-padding);
     justify-content: center;
     align-items: center;
     padding: var(--tag-padding);
@@ -188,7 +187,6 @@
     border: var(--border-line-white);
     cursor: pointer;
     transition: var(--common-trans);
-    transform-origin: bottom center;
 }
 .main-container > .wrap .banner-container .sample-guide .box-style-guide .icon-boxs{
     display: flex;
@@ -204,126 +202,7 @@
     justify-content: center;
 }
 /*common palette card styles*/
-.main-container > .wrap .comm-card{
-    padding: var(--box-padding);
-    display: flex;
-    flex-direction: column;
-    gap: var(--box-gap);
-    background:#fff;
-    transition: var(--card-trans);
-}  
-.main-container > .wrap .comm-card .palette{
-    display:flex;
-    height:100%;
-    cursor: var(--btn-cursor);
-}
-.main-container > .wrap .comm-card .p-color{
-    height: 100%;
-    width: 100%;
-    transition: var(--common-trans);
-}
-.main-container > .wrap .comm-card .p-color:nth-child(1){
-    border-top-left-radius: var(--card-radius);
-    border-bottom-left-radius: var(--card-radius);
-}
-.main-container > .wrap .comm-card .p-color:last-child{
-    border-top-right-radius: var(--card-radius);
-    border-bottom-right-radius: var(--card-radius);
-}
-.main-container > .wrap .comm-card .p-color .hex-code{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    width: 100%;
-    font-size: var(--small-font);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--letter-spacing);
-    opacity: 0;
-    overflow: hidden;
-    transition: var(--common-trans);
-}
-.main-container > .wrap .comm-card .card-footer{
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-.main-container > .wrap .comm-card .card-footer .btn-l{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.main-container > .wrap .comm-card .card-footer .btn-l .tag-arr{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-}
-.main-container > .wrap .comm-card .card-footer .btn-l .tag-arr .tag{
-    font-size: var(--small-font);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--letter-spacing);
-    color: var(--sub-txt-color);
-    padding: var(--tag-padding);
-    background: var(--tag-bg-color);
-    border-radius: var(--tag-border-radius);
-    cursor: var(--btn-cursor);
-}
-.main-container > .wrap .comm-card .card-footer .btn-l .heart{
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    cursor: var(--btn-cursor);
-}
-.main-container > .wrap .comm-card .card-footer .btn-l .heart .ht-icon svg{
-    display: flex;
-    align-items: center;
-    height: auto;
-    width: 13px;
 
-}
-.main-container > .wrap .comm-card .card-footer .btn-l .heart .ht-num{
-    font-size: var(--small-font);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--letter-spacing);
-}
-.main-container > .wrap .comm-card .card-footer .btn-r{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-.main-container > .wrap .comm-card .card-footer .btn-r .custom{
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    cursor: var(--btn-cursor);
-    background: var(--tag-bg-color);
-    padding: var(--tag-padding);
-    border-radius: var(--tag-border-radius);
-
-}
-.main-container > .wrap .comm-card .card-footer .btn-r .add-lib{
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    cursor: var(--btn-cursor);
-    background: var(--point);
-    padding: var(--tag-padding);
-    border-radius: var(--tag-border-radius);
-    transition: var(--common-trans);
-}
-.main-container > .wrap .comm-card .card-footer .btn-r .add-lib .btn-lib{
-    font-size: var(--small-font);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--letter-spacing);
-    color: var(--white-color);
-    cursor: var(--btn-cursor);
-}
-.main-container > .wrap .comm-card .card-footer .foot-box{
-    height: 35px;
-}
 
 /*hover event*/
 .main-container > .wrap .comm-card .p-color:hover{
@@ -333,14 +212,17 @@
     visibility: visible;
     opacity: 1;
 }
-.main-container > .wrap .comm-card .card-footer .btn-r .custom svg path{
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box svg path{
     transition: var(--common-trans);
 }
-.main-container > .wrap .comm-card .card-footer .btn-r .custom:hover {
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover {
     background: rgba(228,99,68,.15);
 }
-.main-container > .wrap .comm-card .card-footer .btn-r .custom:hover svg path{
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover svg path{
     fill: var(--point);
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover .count{
+    color: var(--point);
 }
 .main-container > .wrap .banner-container .sample-guide .box-style-guide .circle-palette .circle-c:hover{
     transform: scale(1.15);

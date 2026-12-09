@@ -1,15 +1,19 @@
 :root {
+    
+    --init-padding: 110px 35px;
     --main-background: #f4f4f4;
     --sub-background: #181818;
+    --color: #272727;
+    --sub-color: #828282;
     --black-color: #28282A;
     --point: #E46344;
     --white-color: #f4f4f4;
     --large-font: 18px;
-    --medium-font: 15px;
+    --medium-font: 14px;
     --small-font: 13px;
     --button-height: 35px;
     --border-line-dark: 1px solid #424242;
-    --border-line-white: 1px solid #DEDEDE;
+    --border-line-white: 1px solid #d4d4d4;
     --letter-spacing: -0.1px;
     --color-white: #f4f4f4;
     --common-radius: 10px;
@@ -19,13 +23,11 @@
     --font-weight-medium: 500;
     --font-weight-bold: 800;
     --container-width: 1520px;
-    --side-width:320px;
+    --side-width:280px;
     --gap-box: 25px;
-
     --box-padding: 20px;
-    --box-gap:25px;
+    --box-gap:15px;
     --box-background:#fff;
-    --sub-txt-color:#828282;
     --card-radius: 15px;
     --border-radius: 12px;
 
@@ -37,6 +39,7 @@
 * {
     padding: 0;
     margin: 0;
+    list-style: none;
     box-sizing: border-box;
 }
 
@@ -54,6 +57,7 @@ body {
 input{
     border: none;
     outline: none;
+    font-family: 'pretendard';
 }
 svg{
     display: flex;

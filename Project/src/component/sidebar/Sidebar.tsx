@@ -8,6 +8,8 @@ import Plus from "../../assets/icons/plus_white.svg?react";
 import Books from "../../assets/icons/books.svg?react";
 import Fire from "../../assets/icons/fire.svg?react";
 import Palette from "../../assets/icons/Palette.svg?react";
+import Gradient from "../../assets/icons/substract.svg?react";
+import ImgEdit from "../../assets/icons/img_edit.svg?react";
 import Delete from "../../assets/icons/trash.svg?react";
 
 export default function Sidebar() {
@@ -16,6 +18,8 @@ export default function Sidebar() {
   const isLibrary = pathname === "/library";
   const isTrend = pathname === "/";
   const isCreate = pathname === "/create";
+  const isGradient = pathname === "/gradient";
+  const isEdit = pathname === "/edit";
 
   return (
     <aside id="sidebar">
@@ -82,6 +86,26 @@ export default function Sidebar() {
                   </div>
                   <div className="right r-c r-info">
                     <span className="count">0</span>
+                  </div>
+                </Link>
+                <Link
+                  to="/gradient"
+                  className={`side-tap new-color ${isGradient ? "current" : ""}`}
+                  data-page={isGradient ? "current" : ""}
+                >
+                  <div className="left">
+                    <Gradient />
+                    <p>그라데이션 생성</p>
+                  </div>
+                </Link>
+                <Link
+                  to="/edit"
+                  className={`side-tap new-color ${isEdit ? "current" : ""}`}
+                  data-page={isEdit ? "current" : ""}
+                >
+                  <div className="left">
+                    <ImgEdit />
+                    <p>이미지 편집</p>
                   </div>
                 </Link>
               </ul>

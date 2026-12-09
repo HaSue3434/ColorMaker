@@ -10,7 +10,6 @@ import "../../styles/main/media/media_style.css";
 /*import ClickedHeart from "../../assets/Icons/clicked_ht.svg?react"*/
 import NonClickedHt from "../../assets/Icons/non_clicked_ht.svg?react";
 import CustomPalette from "../../assets/Icons/custom.svg?react";
-import PlusLib from "../../assets/Icons/small_plus.svg?react";
 
 import Icon1 from "../../assets/Icons/icon1.svg?react";
 import Icon2 from "../../assets/Icons/icon2.svg?react";
@@ -19,6 +18,7 @@ import Icon3 from "../../assets/Icons/icon3.svg?react";
 export interface PaletteItem {
   id: string | number;
   colors: string[];
+  paletteName: string;
   tags: string[];
   likes: string | number;
 }
@@ -32,32 +32,43 @@ const samplePalettes: PaletteItem[] = [
   {
     id: 1,
     colors: ["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"],
+    paletteName:"바다색·라임·카멜",
     tags: ["#UI/UX", "#Brand", "#Minimal"],
     likes: "1.25K",
   },
   {
     id: 2,
     colors: ["#FAF7F2", "#231914", "#FF7A59", "#34D399", "#E6DDD0"],
-    tags: ["#Editorial", "#Lifestyle", "#Warm"],
+    paletteName:"바다색·라임·카멜",
+    tags: ["#Editorial", "#Lifestyle", "#Warm","#Warm","#Warm"],
     likes: "960",
   },
   {
     id: 3,
-    colors: ["#F8FAFC", "#0B1120", "#38BDF8", "#A78BFA", "#E2E8F0"],
-    tags: ["#SaaS", "#Dashboard", "#Modern"],
-    likes: "1.42K",
+    colors: ["#FAF7F2", "#231914", "#FF7A59", "#34D399", "#E6DDD0"],
+    paletteName:"바다색·라임·카멜",
+    tags: ["#Editorial", "#Lifestyle", "#Warm","#Warm","#Warm"],
+    likes: "960",
   },
   {
     id: 4,
-    colors: ["#F3FAF7", "#102A24", "#2DD4BF", "#FB923C", "#D1EAE2"],
-    tags: ["#Wellness", "#App", "#Fresh"],
-    likes: "730",
+    colors: ["#FAF7F2", "#231914", "#FF7A59", "#34D399", "#E6DDD0"],
+    paletteName:"바다색·라임·카멜",
+    tags: ["#Editorial", "#Lifestyle", "#Warm","#Warm","#Warm"],
+    likes: "960",
   },
+
 ];
 // Test
 
 const FALLBACK_COLORS = ["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"];
-
+const FALLBACK_PALETTE: PaletteItem = {
+  id: "fallback",
+  colors: FALLBACK_COLORS,
+  paletteName: "",
+  tags: [],
+  likes: "",
+};
 export default function Main({ palettes = samplePalettes }: Props) {
     const [selectedIndex, setSelectedIndex] = useState<number>(0);
     const { isCopied, copyHex } = useCopyHex({ resetDelay: 1500 });
@@ -68,17 +79,14 @@ export default function Main({ palettes = samplePalettes }: Props) {
         : selectedIndex >= palettes.length || selectedIndex < 0
         ? 0
         : selectedIndex;
-
-    const activeColors =
-      activeIndex >= 0
-        ? [
-            palettes[activeIndex].colors[0] ?? FALLBACK_COLORS[0],
-            palettes[activeIndex].colors[1] ?? FALLBACK_COLORS[1],
-            palettes[activeIndex].colors[2] ?? FALLBACK_COLORS[2],
-            palettes[activeIndex].colors[3] ?? FALLBACK_COLORS[3],
-            palettes[activeIndex].colors[4] ?? FALLBACK_COLORS[4],
-          ]
-        : FALLBACK_COLORS;
+    const activePalette = activeIndex >= 0 ? palettes[activeIndex] : FALLBACK_PALETTE;
+    const activeColors = [
+            activePalette.colors[0] ?? FALLBACK_COLORS[0],
+            activePalette.colors[1] ?? FALLBACK_COLORS[1],
+            activePalette.colors[2] ?? FALLBACK_COLORS[2],
+            activePalette.colors[3] ?? FALLBACK_COLORS[3],
+            activePalette.colors[4] ?? FALLBACK_COLORS[4],
+        ]
 
     const [
       mainBgColor,
@@ -153,29 +161,38 @@ export default function Main({ palettes = samplePalettes }: Props) {
                     })}
                   </div>
                   <div className="card-footer">
-                    <div className="btn-l">
-                      <div className="tag-arr">
-                        <p className="tag foot-box">
-                          {activeIndex >= 0 ? palettes[activeIndex].tags[0] ?? "#UI/UX" : "#UI/UX"}
-                        </p>
-                      </div>
-                      <div className="heart">
-                        <div className="ht-icon">
-                          <NonClickedHt />
+                    <div className="foot-l">
+                        <div className="palette-infor">
+                            <div className="palette-name">
+                                <p className="name">{activePalette?.paletteName ?? ""}</p>
+                            </div>
+                            <div className="palette-tag">
+                              {(activePalette?.tags ?? []).slice(0, 3).map((tag, tIdx) => (
+                                <p key={`featured-tag-${tIdx}`} className="tag">
+                                  {tag}
+                                </p>
+                              ))}
+                              {(activePalette?.tags?.length ?? 0) > 3 && (
+                                <p className="tag">...</p>
+                              )}
+                            </div>
                         </div>
-                        <div className="ht-num">
-                          {activeIndex >= 0 ? palettes[activeIndex].likes : "1.25K"}
-                        </div>
-                      </div>
+                        {/* 
+                          <div className="tag-arr">
+                            <p className="tag foot-box">
+                              {activeIndex >= 0 ? palettes[activeIndex].tags[0] ?? "#UI/UX" : ""}
+                            </p>
+                          </div>
+                        */}
                     </div>
-                    <div className="btn-r">
-                      <div className="custom btn foot-box">
-                        <CustomPalette />
-                      </div>
-                      <div className="add-lib btn foot-box">
-                        <PlusLib />
-                        <p className="btn-lib">Add Library</p>
-                      </div>
+                    <div className="foot-r">
+                        <div className="custom btn foot-box">
+                            <NonClickedHt />
+                            <p className="count">{activeIndex >= 0 ? palettes[activeIndex].likes : ""}</p>
+                        </div>
+                        <div className="custom btn foot-box">
+                          <CustomPalette />
+                        </div>
                     </div>
                   </div>
                 </div>
@@ -338,26 +355,32 @@ export default function Main({ palettes = samplePalettes }: Props) {
                     </div>
 
                     <div className="card-footer">
-                      <div className="btn-l">
-                        <div className="tag-arr">
-                          <p className="tag foot-box">{item.tags[0] ?? ""}</p>
+                        <div className="foot-l">
+                            <div className="palette-infor">
+                                <div className="palette-name">
+                                    <p className="name">{item.paletteName}</p>
+                                </div>
+                                <div className="palette-tag">
+                                  {(item.tags ?? []).slice(0, 3).map((tag, tIdx) => (
+                                    <p key={`${item.id}-tag-${tIdx}`} className="tag">
+                                      {tag}
+                                    </p>
+                                  ))}
+                                  {(item.tags?.length ?? 0) > 3 && (
+                                    <p className="tag">...</p>
+                                  )}
+                                </div>
+                            </div>
                         </div>
-                        <div className="heart">
-                          <div className="ht-icon">
-                            <NonClickedHt />
+                        <div className="foot-r">
+                          <div className="custom btn foot-box">
+                              <NonClickedHt />
+                              <p className="count">{item.likes}</p>
                           </div>
-                          <div className="ht-num">{item.likes}</div>
+                          <div className="custom btn foot-box">
+                            <CustomPalette />
+                          </div>
                         </div>
-                      </div>
-                      <div className="btn-r">
-                        <div className="custom btn foot-box">
-                          <CustomPalette />
-                        </div>
-                        <div className="add-lib btn foot-box">
-                          <PlusLib />
-                          <p className="btn-lib">Add Library</p>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 ))}

@@ -1,0 +1,268 @@
+.edit-container{
+    width: 100%;
+    padding: 150px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.edit-container .edit-wrap{
+    width: 100%;
+    max-width: 1355px;
+    height: 960px;
+    display: flex;
+    gap: 15px;
+}
+/*left*/
+.edit-container .edit-wrap .left{
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.edit-container .edit-wrap .left .add-identity{
+    padding: var(--box-padding);
+    background: #fff;
+    border-radius: var(--border-radius);
+    border: var(--border-line-white);
+}
+.edit-container .edit-wrap .left .add-identity .form .add{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put{
+    width: 100%;
+    height: 35px;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .input{
+    width: 100%;
+    height: 100%;
+    border: var(--border-line-white);
+    border-radius: var(--tag-border-radius);
+    transition: var(--common-trans);
+    font-size: var(--small-font);
+    padding: 5px 10px;
+    overflow: hidden;
+    background: #fff;
+    color: var(--sub-color);
+    font-weight: var(--font-weight-medium);
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put{
+    position: relative;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag{
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag span{
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag
+~.tag-dropdown{
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    width: 100%;
+    max-height: 165px;
+    background: #fff;
+    padding: 8px;
+    display: block;
+    box-shadow: 0 2px 5px rgba(18, 18, 18, 0.2);
+    border-radius: var(--border-radius);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.edit-container .edit-wrap .left .add-identity 
+.form .add  .selection-tag~.tag-dropdown .tag-list{
+    width: 100%;
+}
+.edit-container .edit-wrap .left .add-identity .form .add  
+.selection-tag~.tag-dropdown .tag-list .tag{
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: var(--common-trans);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    border-radius: var(--tag-border-radius);
+    margin: 1px 0px;
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag p{
+    font-size: var(--small-font);
+    transition: var(--common-trans);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag svg path{
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag{
+    margin-top: 15px;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-label{
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    padding-left: 2px;
+    color: var(--sub-color);
+    padding-bottom: 5px;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form{
+    height: 50px;
+    width: 100%;
+    border: var(--border-line-white);
+    border-radius: var(--tag-border-radius);
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #F4F4F4;
+    height: 30px;
+    border-radius: 5px;
+    padding: 8px;
+    overflow: hidden;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg p{
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    color: var(--black-color);
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg .cancel{
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .color-control{
+    height: 100%;
+    background: #fff;
+    margin-top: 15px;
+    border: var(--border-line-white);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap{
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box{
+    display: flex;
+    align-items: center;
+    gap:5px;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.txt-ri{
+    cursor: pointer;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box > .txt{
+    color: var(--sub-color);
+    font-size: var(--medium-font);
+    font-weight: var(--font-weight-medium);
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset{
+    cursor: pointer;
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset .txt,
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset svg path{   
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .color-control .set-color{
+    margin-top: 10px;
+    overflow: hidden;
+}
+.edit-container .edit-wrap .left .color-control .set-color .set{
+    display: grid;
+    grid-template-columns: repeat(5, minmax(100px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+.edit-container .edit-wrap .left .color-control .set-color .set .color-box .color{
+    height: 150px;
+    border-radius: 12px;
+}
+.edit-container .edit-wrap .left .color-control .set-color .set .color-box .hex-input{
+    height: auto;
+    position: relative;
+    margin-top: 8px;
+    background: #fff;
+}
+.edit-container .edit-wrap .left .color-control .set-color .set .color-box .hex-input > input{
+    text-align: center;
+    width: 100%;
+    padding: 8px 12px;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--small-font);
+    border: var(--border-line-white);
+    border-radius:8px;
+    
+}
+.edit-container .edit-wrap .left .color-control .set-color .preview-section{
+    margin-top: 20px;
+}
+.edit-container .edit-wrap .left .color-control .set-color .preview-section .preview{
+    margin-top: 8px;
+    height: 100px;
+}
+/*left*/
+
+/*right*/
+.edit-container .edit-wrap .right{
+    width: 100%;
+    max-width: 380px;
+    height: 100%;
+    background: #fff;
+    border: var(--border-line-white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+/*right*/
+
+/*input focus*/
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put input:focus{
+    border: 1px solid var(--point);
+}
+/*input focus*/
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"]{
+    background: #FBE8E3;
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"] p{
+    color: var(--point);
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"] svg path{
+    fill:  var(--point);
+}
+/*tag hover*/
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag:hover{
+    background: #FBE8E3;
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag:hover p{
+    color: var(--point);
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg .cancel:hover{
+    background: #dddddd;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset:hover .txt{
+    color: var(--point);
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset:hover svg path{
+    fill: var(--point);
+}
+/*tag hover*/
