@@ -35,12 +35,31 @@ const COLOR_TAGS: TagOption[] = [
   { id: "color-crimson", label: "크림슨", color: "#DC143C" },
   { id: "color-navy", label: "네이비", color: "#000080" },
   { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
+  { id: "color-mint", label: "민트", color: "#01DDB8" },
 ];
 
 const CATEGORY_TAGS: TagOption[] = [
   { id: "cat-calm", label: "차분한" },
   { id: "cat-uiux", label: "UI/UX" },
   { id: "cat-minimal", label: "미니멀" },
+  { id: "cat-brand", label: "브랜드" },
+  { id: "cat-brand", label: "브랜드" },
+  { id: "cat-brand", label: "브랜드" },
+  { id: "cat-brand", label: "브랜드" },
+  { id: "cat-brand", label: "브랜드" },
+  { id: "cat-brand", label: "브랜드" },
+  { id: "cat-brand", label: "브랜드" },
+  { id: "cat-brand", label: "브랜드" },
+  { id: "cat-brand", label: "브랜드" },
   { id: "cat-brand", label: "브랜드" },
 ];
 

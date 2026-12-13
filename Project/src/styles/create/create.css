@@ -1,3 +1,6 @@
+:root{
+    --preview-box-radius: 12px;
+}
 .edit-container{
     width: 100%;
     padding: 150px 35px;
@@ -8,7 +11,7 @@
 .edit-container .edit-wrap{
     width: 100%;
     max-width: 1355px;
-    height: 960px;
+    height: 850px;
     display: flex;
     gap: 15px;
 }
@@ -119,7 +122,7 @@
     border-radius: var(--tag-border-radius);
     display: flex;
     gap: 8px;
-    padding: 10px 12px;
+    padding:10px;
 }
 .edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg{
     display: flex;
@@ -149,14 +152,15 @@
     margin-top: 15px;
     border: var(--border-line-white);
     border-radius: var(--border-radius);
-    padding: 20px;
     display: flex;
     flex-direction: column;
+    padding: 20px;
 }
 .edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap{
     display: flex;
     justify-content: space-between;
     gap: 12px;
+    padding: 0px 2px;
 }
 .edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box{
     display: flex;
@@ -179,27 +183,27 @@
 .edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset svg path{   
     transition: var(--common-trans);
 }
-.edit-container .edit-wrap .left .color-control .set-color{
-    margin-top: 10px;
-    overflow: hidden;
-}
-.edit-container .edit-wrap .left .color-control .set-color .set{
+
+.edit-container .edit-wrap .left .color-control .color-scheme .set{
     display: grid;
     grid-template-columns: repeat(5, minmax(100px, 1fr));
+    margin-top: 8px;
     gap: 12px;
     width: 100%;
 }
-.edit-container .edit-wrap .left .color-control .set-color .set .color-box .color{
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .color{
     height: 150px;
     border-radius: 12px;
+    border: var(--border-line-white);
+    cursor: pointer;
 }
-.edit-container .edit-wrap .left .color-control .set-color .set .color-box .hex-input{
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .hex-input{
     height: auto;
     position: relative;
     margin-top: 8px;
     background: #fff;
 }
-.edit-container .edit-wrap .left .color-control .set-color .set .color-box .hex-input > input{
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .hex-input > input{
     text-align: center;
     width: 100%;
     padding: 8px 12px;
@@ -209,12 +213,234 @@
     border-radius:8px;
     
 }
-.edit-container .edit-wrap .left .color-control .set-color .preview-section{
+.edit-container .edit-wrap .left .color-control .color-preview-wrap{
     margin-top: 20px;
+    width: 100%;
+    flex: 1;          
+    min-height: 0;    
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
 }
-.edit-container .edit-wrap .left .color-control .set-color .preview-section .preview{
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .txt-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0px 2px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .txt-row .txt{
+    font-weight: var(--font-weight-medium);
+    font-size: var(--medium-font);
+    color: var(--sub-color);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .styles-wrap {
+    display: flex;
+    gap: 20px;
+    height: 100%;
     margin-top: 8px;
-    height: 100px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .styles-wrap .styles{
+    width: 100%;
+    overflow: hidden;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .styles-wrap .left-styles{
+    border-radius: var(--preview-box-radius);
+    position: relative;
+    border: var(--border-line-white);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible{
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 15px 15px 0px 15px; 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;  
+    justify-content: space-between;
+    
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible .background-hex{
+    padding: 8px 12px;
+    border-radius: var(--tag-border-radius);
+    max-height: 35px;
+    max-width: fit-content;
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible .compatible-sample{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible .compatible-sample .circle{
+    width: 25px;
+    height: 25px;
+    background: red;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .background-hex p{
+    font-size: var(--small-font);
+    letter-spacing: var(--letter-spacing);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .main-txt{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .main-txt > p{
+    text-align: center;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .main-txt > p.large-txt{
+    font-size: var(--large-font);
+    font-weight: var(--font-weight-bold);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .main-txt > p.small-txt{
+    line-height: 1.2;
+    font-size: var(--medium-font);
+    max-width: 320px;
+    color: var(--sub-color);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .side-box{
+    min-height: 65px;
+    background: var(--main-background);
+    padding: 15px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .comm-box{
+    border-radius: var(--border-radius);
+    border: var(--border-line-white);
+
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .sub-background{
+    height: 100%;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .top .button-samples{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    gap: 10px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .top .button-samples .comm-btn{
+    width: 100%;
+    height: inherit;
+    border-radius: var(--tag-border-radius); 
+    display: flex;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+}       
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .top .button-samples .comm-btn>p {
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .txt .guide-hex{
+    color: var(--white-color);
+    font-size: var(--medium-font);
+    font-weight: var(--font-weight-medium);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .txt .guide-hex .bold{
+    color: var(--point);
+    letter-spacing: var(--letter-spacing);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .txt .lorem{
+    font-size: var(--small-font);
+    color: #C3C3C3;
+    line-height: 1.2;
+    max-width: 300px;
+    padding-top: 5px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .sub-compatible{
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .sub-compatible > .compatible-btn{
+    padding: 7px 12px;
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing);
+    border-radius: 5px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .icon-box{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .icon-box .i{
+    height: 35px;
+    width: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--tag-border-radius);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .add-library{
+    height: 35px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: var(--common-trans);
+    gap: 5px;
+    background: var(--point);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .add-library .add-btn{
+    font-size: var(--medium-font);
+    font-weight: var(--font-weight-medium);
+    color: var(--white-color);
 }
 /*left*/
 
@@ -228,6 +454,7 @@
     border-radius: var(--border-radius);
     overflow: hidden;
 }
+ 
 /*right*/
 
 /*input focus*/
@@ -247,7 +474,7 @@
 .selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"] svg path{
     fill:  var(--point);
 }
-/*tag hover*/
+/* hover*/
 .edit-container .edit-wrap .left .add-identity .form .add 
 .selection-tag~.tag-dropdown .tag-list .tag:hover{
     background: #FBE8E3;
@@ -265,4 +492,12 @@
 .edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset:hover svg path{
     fill: var(--point);
 }
-/*tag hover*/
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible .compatible-sample .circle:hover{
+    transform: scale(1.08);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .add-library:hover{
+    background: var(--hover-btn-color);
+}
+/*hover*/

@@ -46,7 +46,7 @@ function App() {
         position="bottom-right"
         reverseOrder={true}
         toastOptions={{
-          duration: 10500,
+          duration: 3000,
         }}
       />
     </>

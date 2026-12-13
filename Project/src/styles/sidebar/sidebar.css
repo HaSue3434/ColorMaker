@@ -81,6 +81,7 @@
     transition: var(--common-trans);
     padding: 10px 12px;
     margin: 1px 0px;
+    height: 45px;
     border-radius: var(--common-radius);
 }
 .sidebar-content .side-main .side-body .nav .side-tap > .left{

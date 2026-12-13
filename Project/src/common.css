@@ -1,23 +1,26 @@
 :root {
     
     --init-padding: 110px 35px;
-    --main-background: #f4f4f4;
+    --main-background: #f9f9f9;
     --sub-background: #181818;
     --color: #272727;
     --sub-color: #828282;
     --black-color: #28282A;
     --point: #E46344;
-    --white-color: #f4f4f4;
+    --white-color: #f9f9f9;
     --large-font: 18px;
     --medium-font: 14px;
     --small-font: 13px;
+
     --button-height: 35px;
+    --hover-btn-color:#ED8D78;
+
     --border-line-dark: 1px solid #424242;
-    --border-line-white: 1px solid #d4d4d4;
+    --border-line-white: 1px solid #e3e3e3;
     --letter-spacing: -0.1px;
     --color-white: #f4f4f4;
     --common-radius: 10px;
-    --btn-cursor: pointer;
+    
     --common-trans: all 0.1s ease-in-out;
     --card-trans: all 0.1s ease-in-out;
     --font-weight-medium: 500;

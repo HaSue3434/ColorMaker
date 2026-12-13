@@ -1,11 +1,18 @@
 import { useState } from 'react';
 import "../../common.css";
 import "../../styles/create/create.css";
+import "../../styles/create/colorpickerPanel.css";
 import TagPlus from "../../assets/Icons/tag-plus.svg?react";
 import DropdownArrow from "../../assets/Icons/dropdown-tag.svg?react";
 import TagCancel from "../../assets/Icons/cancel.svg?react";
 import Return from "../../assets/Icons/return.svg?react";
+import Icon1 from "../../assets/Icons/icon1.svg?react";
+import Icon2 from "../../assets/Icons/icon2.svg?react";
+import Icon3 from "../../assets/Icons/icon3.svg?react";
+import Plus from "../../assets/Icons/circle_plus_white.svg?react";
+
 import { useDropdown } from "../../hooks/useDropdown";
+import ColorPickerRightPanel from "./colorpickerPanel"
 
 export default function CreatePage() {
     const {
@@ -39,7 +46,7 @@ export default function CreatePage() {
 
   return (
     <>
-      <div className="edit-container">
+      <section className="edit-container">
         <div className="edit-wrap">
           <div className="left">
             <div className="add-identity">
@@ -94,11 +101,11 @@ export default function CreatePage() {
                               <TagPlus />
                             </li>
                             <li className="tag" data-select="not-selected">
-                              <p>Branding</p>
+                              <p>Snow</p>
                               <TagPlus />
                             </li>
                             <li className="tag" data-select="not-selected">
-                              <p>Brending</p>
+                              <p>Cafe</p>
                               <TagPlus />
                             </li>
                           </ul>
@@ -135,13 +142,11 @@ export default function CreatePage() {
               </form>
             </div>
             <div className="color-control">       
-                <div className="color-scheme">
+                <section className="color-scheme">
                     <div className="txt-wrap">
                         <div className="txt-box"><p className="txt">팔레트 색상구성 (5컬러 조합)</p></div>
                         <div className="txt-box reset"><Return/><p className="txt">초기화</p></div>
                     </div>
-                </div>
-                <div className="set-color">
                     <div className="set">
                         {colors.map((c, i) => (
                           <div className="color-box" key={c.key}>
@@ -165,22 +170,74 @@ export default function CreatePage() {
                           </div>
                         ))}
                     </div>
-
-                    <div className="preview-section color-scheme">
-                        <div className="txt-wrap">
-                            <div className="txt-box"><p className="txt">웹 색상 프리뷰</p></div>
+                </section>
+                <section className="color-preview-wrap">
+                    <div className='txt-row'>
+                        <p className='txt'>실시간 프리뷰</p>
+                    </div>
+                    <div className='styles-wrap'>
+                        <div className='styles left-styles' style={{background:"#f4f4f4"}}>
+                            <div className='compatible'>
+                                <div className='background-hex' style={{background:"#181818"}}>
+                                    <p style={{color:"#f4f4f4"}}>Bacground: <span>#F4F4F4</span></p>
+                                </div>
+                                <div className='compatible-sample'>
+                                    <div className='circle main-point' style={{background:"#E46344"}}></div>
+                                    <div className='circle sub-point ' style={{background:"#AC1DFF"}}></div>
+                                    <div className='circle sub-background ' style={{background:"#181818"}}></div>
+                                </div>
+                            </div>
+                            <div className='main-txt'>
+                                <p className='large-txt'>Style Preview</p>
+                                <p className='small-txt'>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                            </div>
                         </div>
-                        <div className='preview'>
-
+                        <div className='styles right-styles'>
+                            <div className='top  side-box  comm-box'>
+                                <div className='button-samples'>
+                                    <div className='comm-btn main-point'
+                                    style={{background:"#E46344"}}><p>Button Color</p></div>
+                                    <div className='comm-btn sub-point'
+                                    style={{background:"#AC1DFF"}}><p>Button Color</p></div>
+                                    <div className='comm-btn divider'
+                                    style={{background:"#181818"}}><p>Button Color</p></div>
+                                </div>
+                            </div>
+                            <div className='middle sub-background comm-box' style={{background:"#181818"}}>
+                                <div className='txt'>
+                                    <p className='guide-hex'>Sub Background: <span className='bold'>#181818</span></p>
+                                    <p className='lorem'>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                                </div>
+                                <div className='sub-compatible'>
+                                    <div className="compatible-btn main-point" style={{background:"#E46344"}}>#E46344</div>
+                                    <div className="compatible-btn sub-point" style={{background:"#AC1DFF"}}>#AC1DFF</div>
+                                </div>
+                            </div>
+                            <div className='bottom side-box comm-box'>
+                                <div className='icon-box'>
+                                    <div className='i i-main-point' 
+                                    style={{background:"#E46344"}}><Icon3/></div>
+                                    <div className='i i-sub-point' 
+                                    style={{background:"#AC1DFF"}}><Icon2/></div>
+                                    <div className='i i-sub-background' 
+                                    style={{background:"#181818"}}><Icon1/></div>
+                                </div>
+                                <div className='add-library'>
+                                    <Plus/>
+                                    <p className='add-btn'>색상 추가</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </section>
 
             </div>
           </div>
-          <div className="right"></div>
+          <div className="right">
+                <ColorPickerRightPanel/>
+          </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

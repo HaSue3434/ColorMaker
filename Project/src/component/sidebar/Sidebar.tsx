@@ -28,9 +28,9 @@ export default function Sidebar() {
         <div className="side-main side-wrap">
           <div className="side-head">
             <div className="side-header">
-              <div className="logo">
+              <Link to={"/"} className="logo">
                 <Logo />
-              </div>
+              </Link>
               <div className="tab">
                 <Tap />
               </div>
@@ -68,7 +68,7 @@ export default function Sidebar() {
                 >
                   <div className="left">
                     <Fire />
-                    <p>트렌드 팔레트</p>
+                    <p>팔레트 모음</p>
                   </div>
                   <div className="right trend-year-r r-info">
                     <span className="trend-year">2026</span>
@@ -83,9 +83,6 @@ export default function Sidebar() {
                   <div className="left">
                     <Palette />
                     <p>색상 만들기</p>
-                  </div>
-                  <div className="right r-c r-info">
-                    <span className="count">0</span>
                   </div>
                 </Link>
                 <Link
