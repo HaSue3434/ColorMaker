@@ -31,7 +31,6 @@
 
 .palette-lab .palette-explore .comm-card.palette-card {
     width: 100%;
-    height: auto;
     aspect-ratio: 1.56 / 1; /* 기존 390x250 비율 유지 → width가 줄어드는 즉시 height도 함께 축소 */
     cursor: pointer;
 }
@@ -127,18 +126,18 @@
     align-items: center;
     justify-content: center;
     gap: clamp(2px, 0.32vw, 5px);
-    cursor: var(--btn-cursor);
+    cursor: pointer;
     background: var(--tag-bg-color);
     padding: 0 clamp(5px, 0.65vw, 10px);
     border-radius: var(--tag-border-radius);
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .custom svg {
-    width: clamp(10px, 0.95vw, 15px);
-    height: clamp(10px, 0.95vw, 15px);
+    width: clamp(10px, 1vw);
+    height: clamp(10px, 1vw);
     flex-shrink: 0;
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .count {
-    font-size: clamp(8px, 0.78vw, 12px);
+    font-size: clamp(8px, 0.78vw, var(--small-font));
     transition: var(--common-trans);
 }
 .main-container > .wrap .comm-card .card-footer .foot-box {

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useCopyHex } from "../../hooks/useCopyHex";
+import LikeButton from "../common/LikeButton";
+
 import { getContrastTextColor } from "../../utils/color_constrast";
 
 import "../../common.css";
@@ -8,7 +10,6 @@ import "../../styles/main/palette_lab.css";
 import "../../styles/main/media/media_style.css";
 
 /*import ClickedHeart from "../../assets/Icons/clicked_ht.svg?react"*/
-import NonClickedHt from "../../assets/Icons/non_clicked_ht.svg?react";
 import CustomPalette from "../../assets/Icons/custom.svg?react";
 
 import Icon1 from "../../assets/Icons/icon1.svg?react";
@@ -34,32 +35,27 @@ const samplePalettes: PaletteItem[] = [
     colors: ["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"],
     paletteName:"바다색·라임·카멜",
     tags: ["#UI/UX", "#Brand", "#Minimal"],
-    likes: "1.25K",
+    likes: "0",
   },
   {
     id: 2,
     colors: ["#FAF7F2", "#231914", "#FF7A59", "#34D399", "#E6DDD0"],
     paletteName:"바다색·라임·카멜",
     tags: ["#Editorial", "#Lifestyle", "#Warm","#Warm","#Warm"],
-    likes: "960",
+    likes: "0",
   },
   {
     id: 3,
     colors: ["#FAF7F2", "#231914", "#FF7A59", "#34D399", "#E6DDD0"],
     paletteName:"바다색·라임·카멜",
     tags: ["#Editorial", "#Lifestyle", "#Warm","#Warm","#Warm"],
-    likes: "960",
-  },
-  {
-    id: 4,
-    colors: ["#FAF7F2", "#231914", "#FF7A59", "#34D399", "#E6DDD0"],
-    paletteName:"바다색·라임·카멜",
-    tags: ["#Editorial", "#Lifestyle", "#Warm","#Warm","#Warm"],
-    likes: "960",
+    likes: "0",
   },
 
 ];
 // Test
+
+
 
 const FALLBACK_COLORS = ["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"];
 const FALLBACK_PALETTE: PaletteItem = {
@@ -186,10 +182,13 @@ export default function Main({ palettes = samplePalettes }: Props) {
                         */}
                     </div>
                     <div className="foot-r">
-                        <div className="custom btn foot-box">
-                            <NonClickedHt />
-                            <p className="count">{activeIndex >= 0 ? palettes[activeIndex].likes : ""}</p>
-                        </div>
+                        {activeIndex >= 0 && (
+                          <LikeButton
+                            id={palettes[activeIndex].id}
+                            likes={palettes[activeIndex].likes}
+                            className="custom btn foot-box"
+                          />
+                        )}
                         <div className="custom btn foot-box">
                           <CustomPalette />
                         </div>
@@ -373,10 +372,11 @@ export default function Main({ palettes = samplePalettes }: Props) {
                             </div>
                         </div>
                         <div className="foot-r">
-                          <div className="custom btn foot-box">
-                              <NonClickedHt />
-                              <p className="count">{item.likes}</p>
-                          </div>
+                          <LikeButton
+                            id={item.id}
+                            likes={item.likes}
+                            className="custom btn foot-box"
+                          />
                           <div className="custom btn foot-box">
                             <CustomPalette />
                           </div>

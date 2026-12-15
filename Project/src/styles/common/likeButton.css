@@ -1,0 +1,30 @@
+/* 좋아요 버튼 (LikeButton 컴포넌트 전용, 모든 페이지 공통) */
+:root{
+    --like-color: #FF5242;
+}
+.like-btn{
+    cursor: pointer;
+}
+/* 페이지별 hover 색상보다 우선하도록 !important 사용 */
+.like-btn.is-liked svg path{
+    fill: var(--like-color) !important;
+}
+.like-btn.is-liked .count{
+    color: var(--like-color) !important;
+}
+/* 하트가 통 튀어오르듯 커졌다가 원래 크기로 */
+.like-btn.is-liked svg{
+    animation: like-heart-pop 0.45s cubic-bezier(0.17, 0.89, 0.32, 1.28);
+}
+@keyframes like-heart-pop{
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.45); }
+    55%  { transform: scale(0.88); }
+    75%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce){
+    .like-btn.is-liked svg{
+        animation: none;
+    }
+}

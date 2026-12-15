@@ -42,7 +42,7 @@ export default function Sidebar() {
           <div className="side-body">
             <div className="new-palette-btn">
               <div><Plus height={18} width={18} /></div>
-              <div><p>New Palette</p></div>
+              <div><p className="new-palette">새 팔레트 만들기</p></div>
             </div>
 
             <div className="nav">

@@ -1,5 +1,6 @@
 :root{
     --preview-box-radius: 12px;
+    --input-radius: 10px;
 }
 .edit-container{
     width: 100%;
@@ -10,7 +11,7 @@
 }
 .edit-container .edit-wrap{
     width: 100%;
-    max-width: 1355px;
+    max-width: var(--container-width);
     height: 850px;
     display: flex;
     gap: 15px;
@@ -41,7 +42,7 @@
     width: 100%;
     height: 100%;
     border: var(--border-line-white);
-    border-radius: var(--tag-border-radius);
+    border-radius: var(--input-radius);
     transition: var(--common-trans);
     font-size: var(--small-font);
     padding: 5px 10px;
@@ -69,12 +70,12 @@
     left: 0;
     top: calc(100% + 8px);
     width: 100%;
-    max-height: 165px;
+    max-height: 162px;
     background: #fff;
     padding: 8px;
     display: block;
     box-shadow: 0 2px 5px rgba(18, 18, 18, 0.2);
-    border-radius: var(--border-radius);
+    border-radius: var(--input-radius);
     overflow-y: auto;
     overflow-x: hidden;
 }
@@ -119,7 +120,7 @@
     height: 50px;
     width: 100%;
     border: var(--border-line-white);
-    border-radius: var(--tag-border-radius);
+    border-radius: var(--input-radius);
     display: flex;
     gap: 8px;
     padding:10px;
@@ -202,6 +203,18 @@
     position: relative;
     margin-top: 8px;
     background: #fff;
+    display: flex;
+    align-items: center;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .hex-input{
+    margin-top: 8px;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .hex-input .hex-prefix{
+    position: absolute;
+    left: 12px;
+    font-size: var(--medium-font);
+    color: var(--sub-color);
+
 }
 .edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .hex-input > input{
     text-align: center;
@@ -211,8 +224,14 @@
     font-size: var(--small-font);
     border: var(--border-line-white);
     border-radius:8px;
-    
+    transition: var(--common-trans);
 }
+
+/*color box active*/
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box.is-active .hex-input > input{
+    border: 1px solid var(--point);
+}
+/*color box active*/
 .edit-container .edit-wrap .left .color-control .color-preview-wrap{
     margin-top: 20px;
     width: 100%;
@@ -270,6 +289,7 @@
     max-height: 35px;
     max-width: fit-content;
     white-space: nowrap;
+    transition: var(--common-trans);
 }
 .edit-container .edit-wrap .left .color-control .color-preview-wrap 
 .styles-wrap .left-styles .compatible .compatible-sample{
@@ -461,6 +481,14 @@
 .edit-container .edit-wrap .left .add-identity .form .add .comm-put input:focus{
     border: 1px solid var(--point);
 }
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag svg{
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag.is-tag-opened svg{
+    transform: rotate(180deg);
+}
 /*input focus*/
 .edit-container .edit-wrap .left .add-identity .form .add 
 .selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"]{
@@ -473,6 +501,15 @@
 .edit-container .edit-wrap .left .add-identity .form .add 
 .selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"] svg path{
     fill:  var(--point);
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag .tag-icon{
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"] .tag-icon{
+    transform: rotate(45deg);
 }
 /* hover*/
 .edit-container .edit-wrap .left .add-identity .form .add 

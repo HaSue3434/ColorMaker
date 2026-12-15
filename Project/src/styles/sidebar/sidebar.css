@@ -55,18 +55,14 @@
     gap: 8px;
     background: var(--point);
     border-radius: var(--common-radius);
-    cursor: var(--btn-cursor);
-    transition: var(--transition);
+    cursor: pointer;
+    transition: var(--common-trans);
 }
-.sidebar-content .side-main .side-body .new-palette-btn > div > p{
+.sidebar-content .side-main .side-body .new-palette-btn > div > .new-palette{
     color: var(--white-color);
-    font-size: 16px;
+    font-size: var(--medium-font);
     font-weight: 600;
     letter-spacing: var(--letter-spacing);
-}
-.sidebar-content .side-main .side-body .new-palette-btn > div > svg{
-    display: flex;
-    align-items: center;
 }
 .sidebar-content .side-main .side-body .nav{
     margin-top:20px;

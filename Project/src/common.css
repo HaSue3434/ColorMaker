@@ -7,6 +7,7 @@
     --sub-color: #828282;
     --black-color: #28282A;
     --point: #E46344;
+    --sub-point: #AC1DFF;
     --white-color: #f9f9f9;
     --large-font: 18px;
     --medium-font: 14px;
@@ -57,10 +58,13 @@ html, body {
 body {
     line-height: 1.5;
 }
-input{
+input,button{
     border: none;
     outline: none;
     font-family: 'pretendard';
+}
+button {
+    background: transparent;
 }
 svg{
     display: flex;

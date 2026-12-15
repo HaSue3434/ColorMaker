@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import "../../common.css";
 import "../../styles/create/create.css";
 import "../../styles/create/colorpickerPanel.css";
@@ -13,6 +13,96 @@ import Plus from "../../assets/Icons/circle_plus_white.svg?react";
 
 import { useDropdown } from "../../hooks/useDropdown";
 import ColorPickerRightPanel from "./colorpickerPanel"
+import { normalizeHex, toCssColor } from "../../utils/color";
+import { getContrastTextColor } from "../../utils/color_constrast";
+
+type ColorKey =
+  | "main-background"
+  | "sub-background"
+  | "main-point"
+  | "sub-point"
+  | "border";
+
+interface PaletteColor {
+  key: ColorKey;
+  label: string;
+  /** 실제 적용 중인 색상 (# 없는 6자리 HEX) */
+  hex: string;
+  /** 입력창에 보이는 값 (입력 중일 땐 미완성일 수 있음) */
+  draft: string;
+  /** 투명도 0~1 */
+  alpha: number;
+}
+
+const DEFAULT_COLORS: Array<Pick<PaletteColor, "key" | "label" | "hex">> = [
+  { key: "main-background", label: "Main Background", hex: "F4F4F4" },
+  { key: "sub-background", label: "Sub Background", hex: "181818" },
+  { key: "main-point", label: "Main Accent", hex: "E46344" },
+  { key: "sub-point", label: "Sub Accent", hex: "AC1DFF" },
+  { key: "border", label: "Divider / Border", hex: "E4E4E4" },
+];
+
+const CATEGORY_TAGS = [
+  "UI/UX",
+  "차분한",
+  "Brending",
+  "일러스트",
+  "인테리어",
+  "패션",
+  "Snow",
+  "Cafe",
+];
+
+// 프리뷰 배지 색상 선택용 circle 순서
+const BADGE_KEYS: ColorKey[] = ["main-point", "sub-point", "sub-background"];
+
+const createDefaultColors = (): PaletteColor[] =>
+  DEFAULT_COLORS.map((c) => ({ ...c, draft: c.hex, alpha: 1 }));
+
+const sanitizeHex = (v: string) =>
+  v.replace(/[^0-9a-fA-F]/g, "").toUpperCase().slice(0, 6);
+
+/** HEX 전용 입력 (한글 조합 중 글자가 지워지는 문제 방지) */
+function HexInput({
+  value,
+  onChange,
+  onBlur,
+  onFocus,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  onBlur: () => void;
+  onFocus: () => void;
+}) {
+  const isComposing = useRef(false);
+
+  return (
+    <input
+      type="text"
+      value={value}
+      onCompositionStart={() => {
+        isComposing.current = true;
+      }}
+      onCompositionEnd={(e) => {
+        isComposing.current = false;
+        onChange(sanitizeHex(e.currentTarget.value));
+      }}
+      onChange={(e) => {
+        if (isComposing.current || (e.nativeEvent as InputEvent).isComposing) {
+          onChange(e.target.value);
+          return;
+        }
+        onChange(sanitizeHex(e.target.value));
+      }}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      placeholder="000000"
+      aria-label="Hex 코드 입력"
+      autoComplete="off"
+      spellCheck={false}
+    />
+  );
+}
 
 export default function CreatePage() {
     const {
@@ -21,28 +111,66 @@ export default function CreatePage() {
       containerRef: dropdownContainerRef,
     } = useDropdown<HTMLDivElement>();
   
-    const [colors, setColors] = useState([
-      { key: "main-background", hex: "f4f4f4" },
-      { key: "sub-background", hex: "181818" },
-      { key: "main-point", hex: "E46344" },
-      { key: "sub-point", hex: "AC1DFF" },
-      { key: "border", hex: "E4E4E4" },
-    ]);
+    // 선택된 카테고리 (클릭한 순서대로 added-tg에 표시)
+    const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
-    // Hex 문자(0-9, A-F)만 남기고 대문자로 변환
-    const sanitizeHex = (v: string) =>
-      v.replace(/[^0-9a-fA-F]/g, "").toUpperCase().slice(0, 6);
-    // 영문자 전체 + 숫자를 허용하려면 정규식을 /[^0-9a-zA-Z]/g 로 바꾸세요
-
-    const isValidHex = (v: string) => /^([0-9A-F]{3}|[0-9A-F]{6})$/i.test(v);
-
-    const handleHexChange = (index: number, value: string) => {
-      const hex = sanitizeHex(value);
-      setColors((prev) =>
-        prev.map((c, i) => (i === index ? { ...c, hex } : c))
+    // 드롭다운 태그 클릭: not-selected → 추가, selected → 제거
+    const toggleTag = (tag: string) => {
+      setSelectedTags((prev) =>
+        prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
       );
     };
 
+    // added-tg의 cancel 클릭: 제거 (드롭다운 태그도 not-selected로 돌아감)
+    const removeTag = (tag: string) => {
+      setSelectedTags((prev) => prev.filter((t) => t !== tag));
+    };
+
+    const [colors, setColors] = useState<PaletteColor[]>(createDefaultColors);
+    // 현재 선택된(클릭된) 색상 → 오른쪽 컬러피커 패널과 연동
+    const [activeIndex, setActiveIndex] = useState(0);
+    // 프리뷰 배지(background-hex)의 배경색으로 쓸 색상
+    const [badgeKey, setBadgeKey] = useState<ColorKey>("sub-background");
+    const active = colors[activeIndex];
+
+    // 한 색상만 변경 (다른 색상은 그대로)
+    const updateColor = (index: number, patch: Partial<PaletteColor>) => {
+      setColors((prev) =>
+        prev.map((c, i) => (i === index ? { ...c, ...patch } : c))
+      );
+    };
+
+    // 왼쪽 HEX 입력: 유효한 HEX가 완성됐을 때만 실제 색상 반영
+    const handleHexChange = (index: number, draft: string) => {
+      const hex = normalizeHex(draft);
+      updateColor(index, hex ? { draft, hex } : { draft });
+    };
+
+    // 오른쪽 패널에서 색상 변경 → 선택된 색상만 변경
+    const handlePanelChange = (hex: string, alpha: number) => {
+      updateColor(activeIndex, { hex, draft: hex, alpha });
+    };
+
+    const handleReset = () => {
+      setColors(createDefaultColors());
+      setActiveIndex(0);
+      setBadgeKey("sub-background");
+    };
+
+    // 프리뷰에서 쓰는 역할별 색상
+    const byKey = (key: ColorKey) => colors.find((c) => c.key === key)!;
+    const css = (key: ColorKey) => {
+      const c = byKey(key);
+      return toCssColor(c.hex, c.alpha);
+    };
+    const hexText = (key: ColorKey) => `#${byKey(key).hex}`;
+    const textOn = (key: ColorKey) => getContrastTextColor(byKey(key).hex);
+
+    const mainBg = css("main-background");
+    const subBg = css("sub-background");
+    const mainPoint = css("main-point");
+    const subPoint = css("sub-point");
+    const divider = css("border");
 
   return (
     <>
@@ -64,7 +192,7 @@ export default function CreatePage() {
                     ref={dropdownContainerRef}
                   >
                     <div
-                      className="input selection-tag"
+                      className={`input selection-tag  ${isDropdownOpen ? "is-tag-opened":""}`}
                       onClick={handleToggleDropdown}
                       style={{
                         border: isDropdownOpen ? "1px solid #E46344" : undefined,
@@ -76,38 +204,30 @@ export default function CreatePage() {
                     {isDropdownOpen && (
                         <div className="tag-dropdown">
                           <ul className="tag-list">
-                            <li className="tag" data-select="selected">
-                              <p>UI/UX</p>
-                              <TagPlus />
-                            </li>
-                            <li className="tag" data-select="not-selected">
-                              <p>차분한</p>
-                              <TagPlus />
-                            </li>
-                            <li className="tag" data-select="not-selected">
-                              <p>Brending</p>
-                              <TagPlus />
-                            </li>
-                            <li className="tag" data-select="not-selected">
-                              <p>일러스트</p>
-                              <TagPlus />
-                            </li>
-                            <li className="tag" data-select="not-selected">
-                              <p>인테리어</p>
-                              <TagPlus />
-                            </li>
-                            <li className="tag" data-select="not-selected">
-                              <p>패션</p>
-                              <TagPlus />
-                            </li>
-                            <li className="tag" data-select="not-selected">
-                              <p>Snow</p>
-                              <TagPlus />
-                            </li>
-                            <li className="tag" data-select="not-selected">
-                              <p>Cafe</p>
-                              <TagPlus />
-                            </li>
+                            {CATEGORY_TAGS.map((tag) => {
+                              const isSelected = selectedTags.includes(tag);
+                              return (
+                                <li
+                                  key={tag}
+                                  className="tag"
+                                  data-select={isSelected ? "selected" : "not-selected"}
+                                  role="option"
+                                  aria-selected={isSelected}
+                                  tabIndex={0}
+                                  onClick={() => toggleTag(tag)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                      e.preventDefault();
+                                      toggleTag(tag);
+                                    }
+                                  }}
+                                >
+                                  <p>{tag}</p>
+                                  <TagPlus className="tag-icon" aria-hidden="true" />
+                                  
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                     )}
@@ -123,20 +243,26 @@ export default function CreatePage() {
                 <div className="selected-tag">
                     <div className="selected-label"><p>선택된 카테고리</p></div>
                     <div className="selected-form">
-
-                        <div className="added-tg">
-                            <p>차분한</p>
-                            <div className="cancel"><TagCancel/></div>
-                        </div>
-                        <div className="added-tg">
-                            <p>Brending</p>
-                            <div className="cancel"><TagCancel/></div>
-                        </div>
-                        <div className="added-tg">
-                            <p>일러스트</p>
-                            <div className="cancel"><TagCancel/></div>
-                        </div>
-
+                        {selectedTags.map((tag) => (
+                          <div className="added-tg" key={tag}>
+                              <p>{tag}</p>
+                              <div
+                                className="cancel"
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`${tag} 카테고리 삭제`}
+                                onClick={() => removeTag(tag)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter" || e.key === " ") {
+                                    e.preventDefault();
+                                    removeTag(tag);
+                                  }
+                                }}
+                              >
+                                <TagCancel/>
+                              </div>
+                          </div>
+                        ))}
                     </div>
                 </div>
               </form>
@@ -145,28 +271,39 @@ export default function CreatePage() {
                 <section className="color-scheme">
                     <div className="txt-wrap">
                         <div className="txt-box"><p className="txt">팔레트 색상구성 (5컬러 조합)</p></div>
-                        <div className="txt-box reset"><Return/><p className="txt">초기화</p></div>
+                        <div className="txt-box reset" onClick={handleReset}><Return/><p className="txt">Reset</p></div>
                     </div>
                     <div className="set">
                         {colors.map((c, i) => (
-                          <div className="color-box" key={c.key}>
+                          <div
+                            className={`color-box${i === activeIndex ? " is-active" : ""}`}
+                            key={c.key}
+                          >
                             <div
                               className={`color ${c.key}`}
-                              style={{ background: isValidHex(c.hex) ? `#${c.hex}` : "#ffffff" }}
+                              style={{ background: toCssColor(c.hex, c.alpha) }}
+                              title={c.label}
+                              role="button"
+                              tabIndex={0}
+                              aria-pressed={i === activeIndex}
+                              onClick={() => setActiveIndex(i)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                  e.preventDefault();
+                                  setActiveIndex(i);
+                                }
+                              }}
                             ></div>
-                            <div className="hex-input">
-                              <input
-                                type="text"
-                                value={c.hex}
-                                onChange={(e) => handleHexChange(i, e.target.value)}
-                                onCompositionEnd={(e) => handleHexChange(i, e.currentTarget.value)}
-                                maxLength={6}
-                                placeholder="Hex코드로 입력"
-                                inputMode="text"
-                                autoComplete="off"
-                                spellCheck={false}
+                            <label className="hex-input">
+                              <span className="hex-prefix" aria-hidden="true">#</span>
+                              <HexInput
+                                value={c.draft}
+                                onChange={(v) => handleHexChange(i, v)}
+                                onFocus={() => setActiveIndex(i)}
+                                // 미완성 값으로 포커스를 벗어나면 마지막 유효 색상으로 되돌림
+                                onBlur={() => updateColor(i, { draft: c.hex })}
                               />
-                            </div>
+                            </label>
                           </div>
                         ))}
                     </div>
@@ -176,19 +313,34 @@ export default function CreatePage() {
                         <p className='txt'>실시간 프리뷰</p>
                     </div>
                     <div className='styles-wrap'>
-                        <div className='styles left-styles' style={{background:"#f4f4f4"}}>
+                        <div className='styles left-styles' style={{background: mainBg}}>
                             <div className='compatible'>
-                                <div className='background-hex' style={{background:"#181818"}}>
-                                    <p style={{color:"#f4f4f4"}}>Bacground: <span>#F4F4F4</span></p>
+                                <div className='background-hex' style={{background: css(badgeKey)}}>
+                                    <p style={{color: textOn(badgeKey)}}>Bacground: <span>{hexText("main-background")}</span></p>
                                 </div>
                                 <div className='compatible-sample'>
-                                    <div className='circle main-point' style={{background:"#E46344"}}></div>
-                                    <div className='circle sub-point ' style={{background:"#AC1DFF"}}></div>
-                                    <div className='circle sub-background ' style={{background:"#181818"}}></div>
+                                    {BADGE_KEYS.map((key) => (
+                                      <div
+                                        key={key}
+                                        className={`circle ${key}${badgeKey === key ? " is-active" : ""}`}
+                                        style={{background: css(key)}}
+                                        role="button"
+                                        tabIndex={0}
+                                        aria-pressed={badgeKey === key}
+                                        aria-label={`배지 배경을 ${byKey(key).label} 색상으로`}
+                                        onClick={() => setBadgeKey(key)}
+                                        onKeyDown={(e) => {
+                                          if (e.key === "Enter" || e.key === " ") {
+                                            e.preventDefault();
+                                            setBadgeKey(key);
+                                          }
+                                        }}
+                                      ></div>
+                                    ))}
                                 </div>
                             </div>
                             <div className='main-txt'>
-                                <p className='large-txt'>Style Preview</p>
+                                <p className='large-txt' style={{color: textOn("main-background")}}>Style Preview</p>
                                 <p className='small-txt'>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
                             </div>
                         </div>
@@ -196,31 +348,31 @@ export default function CreatePage() {
                             <div className='top  side-box  comm-box'>
                                 <div className='button-samples'>
                                     <div className='comm-btn main-point'
-                                    style={{background:"#E46344"}}><p>Button Color</p></div>
+                                    style={{background: mainPoint}}><p style={{color: textOn("main-point")}}>Button Color</p></div>
                                     <div className='comm-btn sub-point'
-                                    style={{background:"#AC1DFF"}}><p>Button Color</p></div>
+                                    style={{background: subPoint}}><p style={{color: textOn("sub-point")}}>Button Color</p></div>
                                     <div className='comm-btn divider'
-                                    style={{background:"#181818"}}><p>Button Color</p></div>
+                                    style={{background: divider}}><p style={{color: textOn("border")}}>Border Color</p></div>
                                 </div>
                             </div>
-                            <div className='middle sub-background comm-box' style={{background:"#181818"}}>
+                            <div className='middle sub-background comm-box' style={{background: subBg}}>
                                 <div className='txt'>
-                                    <p className='guide-hex'>Sub Background: <span className='bold'>#181818</span></p>
+                                    <p className='guide-hex' style={{color: textOn("sub-background")}}>Sub Background: <span className='bold' style={{color: mainPoint}}>{hexText("sub-background")}</span></p>
                                     <p className='lorem'>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
                                 </div>
                                 <div className='sub-compatible'>
-                                    <div className="compatible-btn main-point" style={{background:"#E46344"}}>#E46344</div>
-                                    <div className="compatible-btn sub-point" style={{background:"#AC1DFF"}}>#AC1DFF</div>
+                                    <div className="compatible-btn main-point" style={{background: mainPoint, color: textOn("main-point")}}>{hexText("main-point")}</div>
+                                    <div className="compatible-btn sub-point" style={{background: subPoint, color: textOn("sub-point")}}>{hexText("sub-point")}</div>
                                 </div>
                             </div>
                             <div className='bottom side-box comm-box'>
                                 <div className='icon-box'>
                                     <div className='i i-main-point' 
-                                    style={{background:"#E46344"}}><Icon3/></div>
+                                    style={{background: mainPoint}}><Icon3/></div>
                                     <div className='i i-sub-point' 
-                                    style={{background:"#AC1DFF"}}><Icon2/></div>
+                                    style={{background: subPoint}}><Icon2/></div>
                                     <div className='i i-sub-background' 
-                                    style={{background:"#181818"}}><Icon1/></div>
+                                    style={{background: subBg}}><Icon1/></div>
                                 </div>
                                 <div className='add-library'>
                                     <Plus/>
@@ -234,7 +386,13 @@ export default function CreatePage() {
             </div>
           </div>
           <div className="right">
-                <ColorPickerRightPanel/>
+                <ColorPickerRightPanel
+                  hex={active.hex}
+                  alpha={active.alpha}
+                  onChange={handlePanelChange}
+                  gradientFrom={mainPoint}
+                  gradientTo={subPoint}
+                />
           </div>
         </div>
       </section>
