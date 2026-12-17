@@ -28,7 +28,7 @@
     transition: var(--card-trans);
 }
 
-.palette-lab .palette-explore .comm-card.palette-card {
+.palette-explore .comm-card.palette-card {
     width: 100%;
     aspect-ratio: 1.56 / 1; /* 기존 390x250 비율 유지 → width가 줄어드는 즉시 height도 함께 축소 */
     cursor: pointer;

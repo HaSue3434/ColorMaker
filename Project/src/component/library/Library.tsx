@@ -15,30 +15,30 @@ export default function LibraryPage(){
             <div className="main-container">
                 <div className="wrap">
                     <div className="palette-explore">
-                        <div className="paletted-card comm-card">
+                        <div className="palette-card comm-card">
                             <div className="palette">
 
-                                <div className="p-color">
-                                    <div className="hex-code" style={{background:"#d3d3d3"}}>
-
-                                    </div>
-                                </div>
-                                <div className="p-color">
+                                <div className="p-color" style={{background:"#f9f9f9"}}>
                                     <div className="hex-code">
 
                                     </div>
                                 </div>
-                                <div className="p-color">
+                                <div className="p-color" style={{background:"#181818"}}>
                                     <div className="hex-code">
 
                                     </div>
                                 </div>
-                                <div className="p-color">
+                                <div className="p-color" style={{background:"#E46344"}}>
                                     <div className="hex-code">
 
                                     </div>
                                 </div>
-                                <div className="p-color">
+                                <div className="p-color" style={{background:"#AC1DFF"}}>
+                                    <div className="hex-code">
+
+                                    </div>
+                                </div>
+                                <div className="p-color" style={{background:"#E4E4E4"}}>
                                     <div className="hex-code">
 
                                     </div>

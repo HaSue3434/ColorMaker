@@ -118,7 +118,7 @@
     padding: 12px;
     border:var(--border-line-white);
     background: var(--main-background);
-    border-radius: var(--tag-border-radius);
+    border-radius: var(--border-radius);
 }
 .main-container > .wrap .banner-container .sample-guide .box-style-guide .button-color{
     width: 100%;
