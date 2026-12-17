@@ -6,10 +6,9 @@ import { getContrastTextColor } from "../../utils/color_constrast";
 
 import "../../common.css";
 import "../../styles/main/styles.css";
-import "../../styles/main/palette_lab.css";
+import "../../styles/common/palette_lab.css";
 import "../../styles/main/media/media_style.css";
 
-/*import ClickedHeart from "../../assets/Icons/clicked_ht.svg?react"*/
 import CustomPalette from "../../assets/Icons/custom.svg?react";
 
 import Icon1 from "../../assets/Icons/icon1.svg?react";
@@ -339,15 +338,15 @@ export default function Main({ palettes = samplePalettes }: Props) {
                           <div
                             key={keyId}
                             className="p-color"
-                            style={{ backgroundColor: hex, cursor: "pointer" }}
+                            style={{ backgroundColor: hex }}
                             onClick={(e) => copyHex(hex, keyId, e)}
                           >
-                            <div
-                              className="hex-code"
-                              style={{ color: hexTextColor }}
-                            >
-                              {isCopied(keyId) ? "Copied!" : hex}
-                            </div>
+                                <div
+                                  className="hex-code"
+                                  style={{ color: hexTextColor }}
+                                >
+                                  {isCopied(keyId) ? "Copied!" : hex}
+                                </div>
                           </div>
                         );
                       })}
@@ -375,7 +374,7 @@ export default function Main({ palettes = samplePalettes }: Props) {
                           <LikeButton
                             id={item.id}
                             likes={item.likes}
-                            className="custom btn foot-box"
+                            className="custom btn foot-box like-btn"
                           />
                           <div className="custom btn foot-box">
                             <CustomPalette />

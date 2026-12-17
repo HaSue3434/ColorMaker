@@ -4,7 +4,7 @@ import { Toaster } from "react-hot-toast";
 import Header from "./component/header/header";
 import Sidebar from "./component/sidebar/sidebar";
 import Main from "./component/main-contents/main";
-import LibraryPage from "./component/library/Library";
+import LibraryPage from "./component/library/library";
 import CreatePage from "./component/create/create";
 import NotFound from "./component/404/404";
 

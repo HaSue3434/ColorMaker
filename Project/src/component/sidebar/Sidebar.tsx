@@ -3,7 +3,6 @@ import "../../common.css";
 import "../../styles/sidebar/sidebar.css";
 import Logo from "../../assets/logo/logo.svg?react";
 import Tap from "../../assets/icons/tap.svg?react";
-import Plus from "../../assets/icons/plus_white.svg?react";
 
 import Books from "../../assets/icons/books.svg?react";
 import Fire from "../../assets/icons/fire.svg?react";
@@ -41,7 +40,6 @@ export default function Sidebar() {
 
           <div className="side-body">
             <div className="new-palette-btn">
-              <div><Plus height={18} width={18} /></div>
               <div><p className="new-palette">새 팔레트 만들기</p></div>
             </div>
 
@@ -68,10 +66,7 @@ export default function Sidebar() {
                 >
                   <div className="left">
                     <Fire />
-                    <p>팔레트 모음</p>
-                  </div>
-                  <div className="right trend-year-r r-info">
-                    <span className="trend-year">2026</span>
+                    <p>팔레트 모음 <span className="year">2026</span></p>
                   </div>
                 </Link>
 

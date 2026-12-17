@@ -206,25 +206,7 @@
 
 
 /*hover event*/
-.main-container > .wrap .comm-card .p-color:hover{
-    width: 200%;
-}
-.main-container > .wrap .comm-card .p-color:hover .hex-code{
-    visibility: visible;
-    opacity: 1;
-}
-.main-container > .wrap .comm-card .card-footer .foot-r .foot-box svg path{
-    transition: var(--common-trans);
-}
-.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover {
-    background: rgba(228,99,68,.15);
-}
-.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover svg path{
-    fill: var(--point);
-}
-.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover .count{
-    color: var(--point);
-}
+
 .main-container > .wrap .banner-container .sample-guide .box-style-guide .circle-palette .circle-c:hover{
     transform: scale(1.15);
 }

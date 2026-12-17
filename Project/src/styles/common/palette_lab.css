@@ -10,7 +10,7 @@
 .palette-lab .curated .main-txt {
     font-size: 20px;
 }
-.palette-lab .palette-explore {
+.palette-explore {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(8px, 1.3vw, 20px);
@@ -20,10 +20,9 @@
 /* 카드 전체 컨테이너: width와 height가 처음부터 1:1 비율로 함께 축소 */
 .main-container > .wrap .comm-card {
     min-width: 0;
-    padding: clamp(8px, 1.25vw, 20px) clamp(8px, 1.25vw, 20px) clamp(7px, 1vw, 15px);
     display: flex;
+    max-height: 300px;
     flex-direction: column;
-    gap: clamp(6px, 0.9vw, 14px);
     background: #fff;
     border-radius: var(--card-radius);
     transition: var(--card-trans);
@@ -39,14 +38,13 @@
 .main-container > .wrap .comm-card .palette {
     display: flex;
     flex: 1;
-    min-height: 0;
+    padding: clamp(8px, 1.25vw, 15px) clamp(8px, 1.25vw, 15px) clamp(8px, 1.25vw, 15px);
     width: 100%;
-    cursor: var(--btn-cursor);
 }
 .main-container > .wrap .comm-card .p-color {
     flex: 1;
     min-width: 0;
-    transition: flex 0.2s ease;
+    transition: flex 0.1s ease;
 }
 .main-container > .wrap .comm-card .p-color:hover {
     flex: 1.4;
@@ -65,7 +63,7 @@
     justify-content: center;
     height: 100%;
     width: 100%;
-    font-size: clamp(7px, 0.72vw, 11px);
+    font-size: clamp(10px, 0.72vw, 12px);
     font-weight: var(--font-weight-medium);
     letter-spacing: -0.03em;
     opacity: 0;
@@ -82,6 +80,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border-top: var(--border-line-white);
+    padding: clamp(8px, 1.25vw, 15px) clamp(8px, 1.25vw, 18px) clamp(7px, 1vw, 15px);
     gap: clamp(4px, 0.65vw, 10px);
     flex-shrink: 0;
 }
@@ -94,10 +94,10 @@
     flex-direction: column;
 }
 .main-container > .wrap .comm-card .card-footer .foot-l .palette-infor .palette-name > .name {
-    font-size: clamp(10px, 0.95vw, 15px);
-    color: var(--color);
+    font-size:var(--medium-font);
+    color: var(--black-color);
     font-weight: var(--font-weight-medium);
-    letter-spacing: 0.2px;
+    letter-spacing: var(--letter-spacing);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -110,7 +110,7 @@
 }
 .main-container > .wrap .comm-card .card-footer .foot-l .palette-infor .palette-tag > .tag {
     color: var(--sub-color);
-    font-size: clamp(8px, 0.78vw, 12px);
+    font-size:12px;
     white-space: nowrap;
 }
 
@@ -121,7 +121,10 @@
     gap: clamp(3px, 0.5vw, 8px);
     flex-shrink: 0;
 }
-.main-container > .wrap .comm-card .card-footer .foot-r .custom {
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box.like-btn{
+    min-width: 50px
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -131,21 +134,40 @@
     padding: 0 clamp(5px, 0.65vw, 10px);
     border-radius: var(--tag-border-radius);
 }
-.main-container > .wrap .comm-card .card-footer .foot-r .custom svg {
-    width: clamp(10px, 1vw);
-    height: clamp(10px, 1vw);
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box svg {
     flex-shrink: 0;
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .count {
-    font-size: clamp(8px, 0.78vw, var(--small-font));
+    font-size: var(--small-font);
     transition: var(--common-trans);
 }
 .main-container > .wrap .comm-card .card-footer .foot-box {
-    height: clamp(22px, 2.2vw, 35px);
+    height:35px;
 }
 
 /* 선택 & 호버 테두리 */
 .palette-lab .palette-explore .comm-card.palette-card[data-select="selected"],
 .palette-lab .palette-explore .comm-card.palette-card:hover {
     box-shadow: 0 0 0 2px #E46344;
+}
+
+
+.main-container > .wrap .comm-card .p-color:hover{
+    width: 200%;
+}
+.main-container > .wrap .comm-card .p-color:hover .hex-code{
+    visibility: visible;
+    opacity: 1;
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box svg path{
+    transition: var(--common-trans);
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover {
+    background: rgba(228,99,68,.15);
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover svg path{
+    fill: var(--point);
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover .count{
+    color: var(--point);
 }
