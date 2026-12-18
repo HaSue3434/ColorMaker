@@ -124,6 +124,9 @@
     gap: 8px;
 
 }
+.sidebar-content .footer .del-wrap .t-left svg path{
+    transition: var(--common-trans);
+}
 /*hover event*/
 .sidebar-content .side-main .side-body .nav .side-tap:hover{
     background: #3C3C3D;

@@ -2,6 +2,10 @@ import { useState } from "react";
 import { useCopyHex } from "../../hooks/useCopyHex";
 import LikeButton from "../common/LikeButton";
 
+import { useCuratedPalettes } from "../../hooks/useCuratedPalette";
+
+import type { PaletteItem } from "../../api/palettes";
+
 import { getContrastTextColor } from "../../utils/color_constrast";
 
 import "../../common.css";
@@ -28,6 +32,7 @@ interface Props {
 }
 
 // Test
+/* 
 const samplePalettes: PaletteItem[] = [
   {
     id: 1,
@@ -36,22 +41,8 @@ const samplePalettes: PaletteItem[] = [
     tags: ["#UI/UX", "#Brand", "#Minimal"],
     likes: "0",
   },
-  {
-    id: 2,
-    colors: ["#FAF7F2", "#231914", "#FF7A59", "#34D399", "#E6DDD0"],
-    paletteName:"바다색·라임·카멜",
-    tags: ["#Editorial", "#Lifestyle", "#Warm","#Warm","#Warm"],
-    likes: "0",
-  },
-  {
-    id: 3,
-    colors: ["#FAF7F2", "#231914", "#FF7A59", "#34D399", "#E6DDD0"],
-    paletteName:"바다색·라임·카멜",
-    tags: ["#Editorial", "#Lifestyle", "#Warm","#Warm","#Warm"],
-    likes: "0",
-  },
-
 ];
+*/
 // Test
 
 
@@ -64,9 +55,20 @@ const FALLBACK_PALETTE: PaletteItem = {
   tags: [],
   likes: "",
 };
-export default function Main({ palettes = samplePalettes }: Props) {
+export default function Main({ palettesProp }: Props) {
     const [selectedIndex, setSelectedIndex] = useState<number>(0);
     const { isCopied, copyHex } = useCopyHex({ resetDelay: 1500 });
+    const { palettes: dbPalettes, status, error } = useCuratedPalettes();
+    const palettes = palettesProp ?? dbPalettes;
+
+    const statusMessage =
+      !palettesProp && status === "loading"
+        ? "팔레트를 불러오는 중입니다…"
+        : !palettesProp && status === "error"
+        ? `팔레트를 불러오지 못했습니다. (${error})`
+        : palettes.length === 0
+        ? "아직 등록된 팔레트가 없습니다."
+        : null;
 
     const activeIndex =
       palettes.length === 0
@@ -321,7 +323,7 @@ export default function Main({ palettes = samplePalettes }: Props) {
                 <h3 className="main-txt">더 많은 팔레트 탐색하기</h3>
                 <p className="sub-txt">작업 스타일에 꼭 맞는 배색을 쉽고 빠르게 찾아보세요.</p>
               </div>
-
+                {statusMessage && <p className="palette-status">{statusMessage}</p>}
               <div className="palette-explore">
                 {palettes.map((item, idx) => (
                   <div
