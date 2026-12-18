@@ -1,4 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
+import GoogleLogin from "./GoogleLogin";
+
 import "../../common.css";
 import "../../styles/sidebar/sidebar.css";
 import Logo from "../../assets/logo/logo.svg?react";
@@ -9,7 +11,7 @@ import Fire from "../../assets/icons/fire.svg?react";
 import Palette from "../../assets/icons/Palette.svg?react";
 import Gradient from "../../assets/icons/substract.svg?react";
 import ImgEdit from "../../assets/icons/img_edit.svg?react";
-import Delete from "../../assets/icons/trash.svg?react";
+
 
 export default function Sidebar() {
   const { pathname } = useLocation();
@@ -22,105 +24,94 @@ export default function Sidebar() {
 
   return (
     <aside id="sidebar">
-      <div className="sidebar-content">
-        {/* sidebar main contents */}
-        <div className="side-main side-wrap">
-          <div className="side-head">
-            <div className="side-header">
-              <Link to={"/"} className="logo">
-                <Logo />
-              </Link>
-              <div className="tab">
-                <Tap />
+        <div className="sidebar-content">
+          {/* sidebar main contents */}
+          <div className="side-main side-wrap">
+              <div className="side-head-wrap">
+                  <div className="side-header">
+                      <Link to={"/"} className="logo">
+                        <Logo />
+                      </Link>
+                      <div className="tab">
+                        <Tap />
+                      </div>
+                  </div>
+              </div>
+
+            <div className="side-body">
+              <div className="new-palette-btn">
+                <div><p className="new-palette">새 팔레트 만들기</p></div>
+              </div>
+
+              <div className="nav">
+                <ul>
+                  <Link
+                    to="/library"
+                    className={`side-tap library ${isLibrary ? "current" : ""}`}
+                    data-page={isLibrary ? "current" : ""}
+                  >
+                    <div className="left">
+                      <Books />
+                      <p>색상표 보관소</p>
+                    </div>
+                    <div className="right r-c r-info">
+                      <span className="count">0</span>
+                    </div>
+                  </Link>
+
+                  <Link
+                    to="/"
+                    className={`side-tap trend ${isTrend ? "current" : ""}`}
+                    data-page={isTrend ? "current" : ""}
+                  >
+                    <div className="left">
+                      <Fire />
+                      <p>팔레트 모음 <span className="year">2026</span></p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    to="/create"
+                    className={`side-tap new-color ${isCreate ? "current" : ""}`}
+                    data-page={isCreate ? "current" : ""}
+                  >
+                    <div className="left">
+                      <Palette />
+                      <p>색상 만들기</p>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/gradient"
+                    className={`side-tap new-color ${isGradient ? "current" : ""}`}
+                    data-page={isGradient ? "current" : ""}
+                  >
+                    <div className="left">
+                      <Gradient />
+                      <p>그라데이션 생성</p>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/edit"
+                    className={`side-tap new-color ${isEdit ? "current" : ""}`}
+                    data-page={isEdit ? "current" : ""}
+                  >
+                    <div className="left">
+                      <ImgEdit />
+                      <p>이미지 편집</p>
+                    </div>
+                  </Link>
+                </ul>
               </div>
             </div>
-
-            <div className="user-info"></div>
           </div>
 
-          <div className="side-body">
-            <div className="new-palette-btn">
-              <div><p className="new-palette">새 팔레트 만들기</p></div>
+            {/* sidebar footer */}
+            <div className="footer side-wrap">
+                <div className="user-info">
+                    <GoogleLogin />
+                </div>
             </div>
-
-            <div className="nav">
-              <ul>
-                <Link
-                  to="/library"
-                  className={`side-tap library ${isLibrary ? "current" : ""}`}
-                  data-page={isLibrary ? "current" : ""}
-                >
-                  <div className="left">
-                    <Books />
-                    <p>색상표 보관소</p>
-                  </div>
-                  <div className="right r-c r-info">
-                    <span className="count">0</span>
-                  </div>
-                </Link>
-
-                <Link
-                  to="/"
-                  className={`side-tap trend ${isTrend ? "current" : ""}`}
-                  data-page={isTrend ? "current" : ""}
-                >
-                  <div className="left">
-                    <Fire />
-                    <p>팔레트 모음 <span className="year">2026</span></p>
-                  </div>
-                </Link>
-
-                <Link
-                  to="/create"
-                  className={`side-tap new-color ${isCreate ? "current" : ""}`}
-                  data-page={isCreate ? "current" : ""}
-                >
-                  <div className="left">
-                    <Palette />
-                    <p>색상 만들기</p>
-                  </div>
-                </Link>
-                <Link
-                  to="/gradient"
-                  className={`side-tap new-color ${isGradient ? "current" : ""}`}
-                  data-page={isGradient ? "current" : ""}
-                >
-                  <div className="left">
-                    <Gradient />
-                    <p>그라데이션 생성</p>
-                  </div>
-                </Link>
-                <Link
-                  to="/edit"
-                  className={`side-tap new-color ${isEdit ? "current" : ""}`}
-                  data-page={isEdit ? "current" : ""}
-                >
-                  <div className="left">
-                    <ImgEdit />
-                    <p>이미지 편집</p>
-                  </div>
-                </Link>
-              </ul>
-            </div>
-          </div>
         </div>
-
-        {/* sidebar footer */}
-        <div className="footer side-wrap">
-          <div className="del-wrap">
-            <div className="del-box">
-              <div className="t-left">
-                <Delete />
-                <span className="txt-l">Delete</span>
-              </div>
-              <div className="t-right trash-count r-c r-info">
-                <span className="count">0</span>
-              </div>
-            </div>
-          </div>
-          <div className="cloud"></div>
-        </div>
-      </div>
     </aside>
   );
 }
