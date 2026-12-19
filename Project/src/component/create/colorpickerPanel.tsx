@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import { useRef, useState } from "react";
+
 import "../../common.css";
 import "../../styles/create/colorpickerPanel.css";
 
@@ -410,10 +412,10 @@ export default function ColorPickerRightPanel({
 
                 <div className="cp-section-header">
                     <p className="cp-section-title">Gradient</p>
-                    <div className="cp-section-btn">
+                    <Link to="/gradient" className="cp-section-btn">
                       <p className="btn">Edit Gradient</p>
                       <RightArrow/>
-                    </div>
+                    </Link>
                 </div>
 
                 <div className="cp-gradient-controls">

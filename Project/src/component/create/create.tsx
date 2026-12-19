@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
+import toast from "react-hot-toast";
 import "../../common.css";
 import "../../styles/create/create.css";
 import "../../styles/create/colorpickerPanel.css";
@@ -10,11 +11,14 @@ import Icon1 from "../../assets/Icons/icon1.svg?react";
 import Icon2 from "../../assets/Icons/icon2.svg?react";
 import Icon3 from "../../assets/Icons/icon3.svg?react";
 import Plus from "../../assets/Icons/circle_plus_white.svg?react";
+import Success from "../../assets/Icons/success.svg?react";
 
 import { useDropdown } from "../../hooks/useDropdown";
 import ColorPickerRightPanel from "./colorpickerPanel"
 import { normalizeHex, toCssColor } from "../../utils/color";
 import { getContrastTextColor } from "../../utils/color_constrast";
+import { useAuth } from "../../hooks/useAuth";
+import { addCuratedPalette, createPersonalPalette } from "../../api/palettes";
 
 type ColorKey =
   | "main-background"
@@ -37,11 +41,12 @@ interface PaletteColor {
 const DEFAULT_COLORS: Array<Pick<PaletteColor, "key" | "label" | "hex">> = [
   { key: "main-background", label: "Main Background", hex: "F4F4F4" },
   { key: "sub-background", label: "Sub Background", hex: "181818" },
-  { key: "main-point", label: "Main Accent", hex: "E46344" },
-  { key: "sub-point", label: "Sub Accent", hex: "AC1DFF" },
+  { key: "main-point", label: "Main Point", hex: "E46344" },
+  { key: "sub-point", label: "Sub Point", hex: "AC1DFF" },
   { key: "border", label: "Divider / Border", hex: "E4E4E4" },
 ];
 
+// 카테고리 드롭다운 태그 목록
 const CATEGORY_TAGS = [
   "UI/UX",
   "차분한",
@@ -111,6 +116,16 @@ export default function CreatePage() {
       containerRef: dropdownContainerRef,
     } = useDropdown<HTMLDivElement>();
   
+    // 팔레트 이름 / 색상 톤 입력
+    const [paletteName, setPaletteName] = useState("");
+    const [tone, setTone] = useState("");
+
+    // 로그인 상태 (어드민이면 팔레트 모음에, 일반 사용자면 보관함에 저장)
+    const { user, isAdmin, loading: authLoading } = useAuth();
+    const [saving, setSaving] = useState(false);
+    // 빠르게 두 번 눌러도 한 번만 저장되도록 (state 는 다음 렌더까지 반영이 늦을 수 있음)
+    const savingRef = useRef(false);
+
     // 선택된 카테고리 (클릭한 순서대로 added-tg에 표시)
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
@@ -157,6 +172,68 @@ export default function CreatePage() {
       setBadgeKey("sub-background");
     };
 
+    // "색상 추가" 버튼: 저장
+    const handleSave = async () => {
+      if (savingRef.current || authLoading) return;
+
+      const name = paletteName.trim();
+      if (!name) {
+        toast.error("팔레트 이름을 입력해 주세요.");
+        return;
+      }
+      if (name.length > 50) {
+        toast.error("팔레트 이름은 50자까지 입력할 수 있습니다.");
+        return;
+      }
+      if (selectedTags.length === 0) {
+        toast.error("카테고리를 1개 이상 선택해 주세요.");
+        return;
+      }
+      if (!user) {
+        toast.error("로그인이 필요합니다.");
+        return;
+      }
+
+      const input = {
+        name,
+        colors: colors.map((c) => ({ hex: c.hex, alpha: c.alpha })),
+        tags: selectedTags,
+        tone,
+      };
+
+      savingRef.current = true;
+      setSaving(true);
+      try {
+        if (isAdmin) {
+          // 어드민: 팔레트 모음(메인) + 어드민 보관함
+          await addCuratedPalette(input);
+        } else {
+          // 일반 사용자: 보관함에만 (메인에는 안 나옴)
+          await createPersonalPalette(input);
+        }
+        toast(isAdmin ? "팔레트 모음과 보관함에 추가되었습니다" : "보관함에 추가되었습니다", {
+          icon: (
+            <span style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}>
+              <Success />
+            </span>
+          ),
+          className: "custom-copy-toast",
+        });
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : "저장하지 못했습니다.");
+      } finally {
+        savingRef.current = false;
+        setSaving(false);
+      }
+    };
+
+    const handleSaveKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleSave();
+      }
+    };
+
     // 프리뷰에서 쓰는 역할별 색상
     const byKey = (key: ColorKey) => colors.find((c) => c.key === key)!;
     const css = (key: ColorKey) => {
@@ -178,13 +255,17 @@ export default function CreatePage() {
         <div className="edit-wrap">
           <div className="left">
             <div className="add-identity">
-              <form method="Post" className="form">
+              {/* 입력창에서 Enter를 눌러도 페이지가 새로고침되지 않도록 */}
+              <form method="Post" className="form" onSubmit={(e) => e.preventDefault()}>
                 <div className="add">
                   <div className="input text-input comm-put">
                     <input
                       type="text"
                       className="input"
                       placeholder="팔레트 이름(필수)"
+                      value={paletteName}
+                      onChange={(e) => setPaletteName(e.target.value)}
+                      maxLength={50}
                     />
                   </div>
                   <div
@@ -192,7 +273,7 @@ export default function CreatePage() {
                     ref={dropdownContainerRef}
                   >
                     <div
-                      className={`input selection-tag  ${isDropdownOpen ? "is-tag-opened":""}`}
+                      className="input selection-tag"
                       onClick={handleToggleDropdown}
                       style={{
                         border: isDropdownOpen ? "1px solid #E46344" : undefined,
@@ -223,8 +304,8 @@ export default function CreatePage() {
                                   }}
                                 >
                                   <p>{tag}</p>
+                                  {/* 선택 시 + 아이콘이 45° 회전해 X 모양이 됨 */}
                                   <TagPlus className="tag-icon" aria-hidden="true" />
-                                  
                                 </li>
                               );
                             })}
@@ -237,6 +318,8 @@ export default function CreatePage() {
                       type="text"
                       className="input"
                       placeholder="색상 톤 입력"
+                      value={tone}
+                      onChange={(e) => setTone(e.target.value)}
                     />
                   </div>
                 </div>
@@ -271,7 +354,7 @@ export default function CreatePage() {
                 <section className="color-scheme">
                     <div className="txt-wrap">
                         <div className="txt-box"><p className="txt">팔레트 색상구성 (5컬러 조합)</p></div>
-                        <div className="txt-box reset" onClick={handleReset}><Return/><p className="txt">Reset</p></div>
+                        <div className="txt-box reset" onClick={handleReset}><Return/><p className="txt">초기화</p></div>
                     </div>
                     <div className="set">
                         {colors.map((c, i) => (
@@ -313,7 +396,7 @@ export default function CreatePage() {
                         <p className='txt'>실시간 프리뷰</p>
                     </div>
                     <div className='styles-wrap'>
-                        <div className='styles left-styles' style={{background: mainBg}}>
+                        <div className='styles left-styles' style={{background: mainBg, borderColor: divider}}>
                             <div className='compatible'>
                                 <div className='background-hex' style={{background: css(badgeKey)}}>
                                     <p style={{color: textOn(badgeKey)}}>Bacground: <span>{hexText("main-background")}</span></p>
@@ -345,17 +428,17 @@ export default function CreatePage() {
                             </div>
                         </div>
                         <div className='styles right-styles'>
-                            <div className='top  side-box  comm-box'>
+                            <div className='top  side-box  comm-box' style={{borderColor: divider}}>
                                 <div className='button-samples'>
                                     <div className='comm-btn main-point'
                                     style={{background: mainPoint}}><p style={{color: textOn("main-point")}}>Button Color</p></div>
                                     <div className='comm-btn sub-point'
                                     style={{background: subPoint}}><p style={{color: textOn("sub-point")}}>Button Color</p></div>
                                     <div className='comm-btn divider'
-                                    style={{background: divider}}><p style={{color: textOn("border")}}>Border Color</p></div>
+                                    style={{background: divider}}><p style={{color: textOn("border")}}>Button Color</p></div>
                                 </div>
                             </div>
-                            <div className='middle sub-background comm-box' style={{background: subBg}}>
+                            <div className='middle sub-background comm-box' style={{background: subBg, borderColor: divider}}>
                                 <div className='txt'>
                                     <p className='guide-hex' style={{color: textOn("sub-background")}}>Sub Background: <span className='bold' style={{color: mainPoint}}>{hexText("sub-background")}</span></p>
                                     <p className='lorem'>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
@@ -365,7 +448,7 @@ export default function CreatePage() {
                                     <div className="compatible-btn sub-point" style={{background: subPoint, color: textOn("sub-point")}}>{hexText("sub-point")}</div>
                                 </div>
                             </div>
-                            <div className='bottom side-box comm-box'>
+                            <div className='bottom side-box comm-box' style={{borderColor: divider}}>
                                 <div className='icon-box'>
                                     <div className='i i-main-point' 
                                     style={{background: mainPoint}}><Icon3/></div>
@@ -374,9 +457,19 @@ export default function CreatePage() {
                                     <div className='i i-sub-background' 
                                     style={{background: subBg}}><Icon1/></div>
                                 </div>
-                                <div className='add-library'>
+                                {/* 저장 버튼: 어드민 → 팔레트 모음 + 보관함, 일반 사용자 → 보관함 */}
+                                <div
+                                  className='add-library'
+                                  role="button"
+                                  tabIndex={0}
+                                  aria-disabled={saving || authLoading}
+                                  onClick={handleSave}
+                                  onKeyDown={handleSaveKeyDown}
+                                >
                                     <Plus/>
-                                    <p className='add-btn'>색상 추가</p>
+                                    <p className='add-btn'>
+                                      {saving ? "저장 중…" : isAdmin ? "팔레트 모음에 추가" : "색상 추가"}
+                                    </p>
                                 </div>
                             </div>
                         </div>

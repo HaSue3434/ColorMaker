@@ -1,74 +1,99 @@
-import { useState } from "react";
+import { useEffect, useState } from "react"
+import LikeButton from "../common/LikeButton"
+import PaletteCard from "../common/paletteCard"
+import { useAuth } from "../../hooks/useAuth"
+import { useLikes } from "../../hooks/useLikes"
+import { fetchLibrary, type LibraryEntry } from "../../api/library"
 
 import "../../common.css";
-import "../../styles/common/palette_lab.css";
-import "../../styles/library/library.css";
-import LikeButton from "../common/LikeButton";
+import "../../styles/common/palette_lab.css"
+import "../../styles/library/library.css"
 
-import CustomPalette from "../../assets/Icons/custom.svg?react";
+import MyPalette from "../../assets/Icons/MyPalette.svg?react"
 
-import { getContrastTextColor } from "../../utils/color_constrast";
 
-export default function LibraryPage(){
-    return(
-        <>
-            <div className="main-container">
-                <div className="wrap">
-                    <div className="palette-explore">
-                        <div className="palette-card comm-card">
-                            <div className="palette">
+type Status = "idle" | "loading" | "success" | "error";
 
-                                <div className="p-color" style={{background:"#f9f9f9"}}>
-                                    <div className="hex-code">
+/**
+ * 색상표 보관소
+ * - 어드민: 모든 카드에 좋아요 버튼
+ * - 사용자: 좋아요로 추가한 카드 → 좋아요 버튼 / 색상 만들기에서 직접 추가한 카드 → "내 팔레트"
+ */
+export default function LibraryPage() {
+  const { user, isAdmin, loading: authLoading } = useAuth();
+  const { version } = useLikes(); // 좋아요를 누르거나 취소하면 다시 불러옴
 
-                                    </div>
-                                </div>
-                                <div className="p-color" style={{background:"#181818"}}>
-                                    <div className="hex-code">
+  const [entries, setEntries] = useState<LibraryEntry[]>([]);
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState<string | null>(null);
+  const userId = user?.id ?? null;
 
-                                    </div>
-                                </div>
-                                <div className="p-color" style={{background:"#E46344"}}>
-                                    <div className="hex-code">
+  useEffect(() => {
+    if (!userId) return;
+    let cancelled = false;
 
-                                    </div>
-                                </div>
-                                <div className="p-color" style={{background:"#AC1DFF"}}>
-                                    <div className="hex-code">
+    fetchLibrary()
+      .then((items) => {
+        if (cancelled) return;
+        setEntries(items);
+        setStatus("success");
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setError(err instanceof Error ? err.message : "알 수 없는 오류");
+        setStatus("error");
+      });
 
-                                    </div>
-                                </div>
-                                <div className="p-color" style={{background:"#E4E4E4"}}>
-                                    <div className="hex-code">
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, version]);
 
-                                    </div>
-                                </div>
+  // 처음 불러오는 중인지 (다시 불러올 때는 기존 카드를 그대로 보여줌)
+  const firstLoad = Boolean(userId) && status === "idle";
 
+  const statusMessage = authLoading || firstLoad
+    ? "보관함을 불러오는 중입니다…"
+    : !userId
+    ? "로그인하면 색상표 보관소를 볼 수 있습니다."
+    : status === "error"
+    ? `보관함을 불러오지 못했습니다. (${error})`
+    : entries.length === 0
+    ? "아직 보관한 팔레트가 없습니다."
+    : null;
+
+  const visibleEntries = userId ? entries : [];
+
+  return (
+    <div className="main-container library-page">
+        <div className="wrap">
+              <div className="palette-lab">
+                  {statusMessage && <p className="palette-status">{statusMessage}</p>}
+
+                  <div className="palette-explore">
+                    {visibleEntries.map((entry) => (
+                      <PaletteCard
+                        key={entry.id}
+                        item={entry.palette}
+                        badge={
+                          isAdmin || entry.source === "liked" ? (
+                            <LikeButton
+                              id={entry.likeId}
+                              likes={entry.palette.likes}
+                              className="custom btn foot-box"
+                            />
+                          ) : (
+                            <div className="custom btn foot-box my-palette">
+                                <MyPalette/>
+                                <p className="my-palette-txt">내 팔레트</p>
                             </div>
-                            <div className="card-footer">
-                                <div className="foot-l">
-                                    <div className="palette-infor">
-                                        <div className="palette-name">
-                                            <p className="name">바다색·라임·카멜</p>
-                                        </div>
-                                        <div className="palette-tag">
-                                            <p className="tag">#UI/UX</p>
-                                            <p className="tag">#UI/UX</p>
-                                            <p className="tag">#UI/UX</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="foot-r">
-                                    
-                                    <div className="custom btn foot-box">
-                                      <CustomPalette />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </>
-    )
+                          )
+                        }
+                      />
+                    ))}
+                  </div>
+              </div>
+        </div>
+    </div>
+  );
 }

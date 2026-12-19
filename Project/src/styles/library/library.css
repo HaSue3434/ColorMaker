@@ -1,6 +1,5 @@
-
-.main-container {
-    padding: var(--init-padding);
+.main-container.library-page{
+    padding: 0 35px !important;
     width: 100%;
     display: flex;
     align-items: center;
@@ -10,4 +9,13 @@
 .main-container > .wrap{
     width: 100%;
     max-width: var(--container-width);
+}
+.my-palette{
+    background: #16AA2715 !important;
+    pointer-events: none;
+}
+.my-palette .my-palette-txt{
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    color: #2E805A;
 }

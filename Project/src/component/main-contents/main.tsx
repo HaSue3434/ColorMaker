@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { useCopyHex } from "../../hooks/useCopyHex";
 import LikeButton from "../common/LikeButton";
-
+import PaletteCard from "../common/paletteCard";
 import { useCuratedPalettes } from "../../hooks/useCuratedPalette";
-
 import type { PaletteItem } from "../../api/palettes";
-
 import { getContrastTextColor } from "../../utils/color_constrast";
 
 import "../../common.css";
@@ -19,33 +17,10 @@ import Icon1 from "../../assets/Icons/icon1.svg?react";
 import Icon2 from "../../assets/Icons/icon2.svg?react";
 import Icon3 from "../../assets/Icons/icon3.svg?react";
 
-export interface PaletteItem {
-  id: string | number;
-  colors: string[];
-  paletteName: string;
-  tags: string[];
-  likes: string | number;
-}
-
 interface Props {
+  /** 직접 넘기면 DB 대신 이 목록을 사용 (테스트용) */
   palettes?: PaletteItem[];
 }
-
-// Test
-/* 
-const samplePalettes: PaletteItem[] = [
-  {
-    id: 1,
-    colors: ["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"],
-    paletteName:"바다색·라임·카멜",
-    tags: ["#UI/UX", "#Brand", "#Minimal"],
-    likes: "0",
-  },
-];
-*/
-// Test
-
-
 
 const FALLBACK_COLORS = ["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"];
 const FALLBACK_PALETTE: PaletteItem = {
@@ -55,12 +30,10 @@ const FALLBACK_PALETTE: PaletteItem = {
   tags: [],
   likes: "",
 };
-export default function Main({ palettesProp }: Props) {
-    const [selectedIndex, setSelectedIndex] = useState<number>(0);
-    const { isCopied, copyHex } = useCopyHex({ resetDelay: 1500 });
+export default function Main({ palettes: palettesProp }: Props) {
+    // 팔레트 모음: Supabase palettes 테이블 (kind = 'curated')
     const { palettes: dbPalettes, status, error } = useCuratedPalettes();
     const palettes = palettesProp ?? dbPalettes;
-
     const statusMessage =
       !palettesProp && status === "loading"
         ? "팔레트를 불러오는 중입니다…"
@@ -69,6 +42,9 @@ export default function Main({ palettesProp }: Props) {
         : palettes.length === 0
         ? "아직 등록된 팔레트가 없습니다."
         : null;
+
+    const [selectedIndex, setSelectedIndex] = useState<number>(0);
+    const { isCopied, copyHex } = useCopyHex({ resetDelay: 1500 });
 
     const activeIndex =
       palettes.length === 0
@@ -323,67 +299,24 @@ export default function Main({ palettesProp }: Props) {
                 <h3 className="main-txt">더 많은 팔레트 탐색하기</h3>
                 <p className="sub-txt">작업 스타일에 꼭 맞는 배색을 쉽고 빠르게 찾아보세요.</p>
               </div>
-                {statusMessage && <p className="palette-status">{statusMessage}</p>}
+
+              {statusMessage && <p className="palette-status">{statusMessage}</p>}
+
               <div className="palette-explore">
                 {palettes.map((item, idx) => (
-                  <div
+                  <PaletteCard
                     key={item.id}
-                    className="palette-card comm-card"
-                    data-select={activeIndex === idx ? "selected" : ""}
-                    onClick={() => setSelectedIndex(idx)}
-                  >
-                    <div className="palette">
-                      {item.colors.map((hex, cIdx) => {
-                        const keyId = `${item.id}-${cIdx}`;
-                        const hexTextColor = getContrastTextColor(hex);
-                        return (
-                          <div
-                            key={keyId}
-                            className="p-color"
-                            style={{ backgroundColor: hex }}
-                            onClick={(e) => copyHex(hex, keyId, e)}
-                          >
-                                <div
-                                  className="hex-code"
-                                  style={{ color: hexTextColor }}
-                                >
-                                  {isCopied(keyId) ? "Copied!" : hex}
-                                </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    <div className="card-footer">
-                        <div className="foot-l">
-                            <div className="palette-infor">
-                                <div className="palette-name">
-                                    <p className="name">{item.paletteName}</p>
-                                </div>
-                                <div className="palette-tag">
-                                  {(item.tags ?? []).slice(0, 3).map((tag, tIdx) => (
-                                    <p key={`${item.id}-tag-${tIdx}`} className="tag">
-                                      {tag}
-                                    </p>
-                                  ))}
-                                  {(item.tags?.length ?? 0) > 3 && (
-                                    <p className="tag">...</p>
-                                  )}
-                                </div>
-                            </div>
-                        </div>
-                        <div className="foot-r">
-                          <LikeButton
-                            id={item.id}
-                            likes={item.likes}
-                            className="custom btn foot-box like-btn"
-                          />
-                          <div className="custom btn foot-box">
-                            <CustomPalette />
-                          </div>
-                        </div>
-                    </div>
-                  </div>
+                    item={item}
+                    selected={activeIndex === idx}
+                    onSelect={() => setSelectedIndex(idx)}
+                    badge={
+                      <LikeButton
+                        id={item.id}
+                        likes={item.likes}
+                        className="custom btn foot-box"
+                      />
+                    }
+                  />
                 ))}
               </div>
             </div>

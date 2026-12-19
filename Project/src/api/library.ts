@@ -1,0 +1,73 @@
+import { supabase } from "../utils/supabase";
+import { toPaletteItem, type PaletteItem, type PaletteRow } from "./palettes";
+
+/** 색상표 보관소 카드 한 장 */
+export interface LibraryEntry {
+  /** library_items.id */
+  id: string;
+  /** liked: 팔레트 모음에서 좋아요로 추가 / created: 색상 만들기에서 직접 추가 */
+  source: "liked" | "created";
+  /** 좋아요 버튼이 가리킬 팔레트 (좋아요한 원본) */
+  likeId: string;
+  palette: PaletteItem;
+}
+
+interface LibraryRow {
+  id: string;
+  source: "liked" | "created";
+  liked_palette_id: string | null;
+  palette: PaletteRow | null;
+}
+
+/**
+ * 내 색상표 보관소 불러오기 (휴지통 제외, 최근 추가순)
+ * 로그인한 사용자 본인 것만 RLS 로 내려옴
+ */
+export async function fetchLibrary(): Promise<LibraryEntry[]> {
+  if (!supabase) throw new Error("Supabase 연결 설정이 없습니다.");
+
+  const { data, error } = await supabase
+    .from("library_items")
+    .select(
+      "id, source, liked_palette_id, palette:palettes!library_items_palette_id_fkey(id, name, colors, like_count, palette_tags(tags(name)))"
+    )
+    .is("deleted_at", null)
+    .order("created_at", { ascending: false })
+    .returns<LibraryRow[]>();
+
+  if (error) throw new Error(error.message);
+
+  // 같은 팔레트가 두 번 들어있으면 한 장만 (어드민이 직접 올린 팔레트에 좋아요까지 누른 경우 등)
+  // → "직접 만든" 항목을 우선
+  const byPalette = new Map<string, LibraryEntry>();
+  for (const row of data ?? []) {
+    if (!row.palette) continue;
+    const entry: LibraryEntry = {
+      id: row.id,
+      source: row.source,
+      likeId: row.liked_palette_id ?? row.palette.id,
+      palette: toPaletteItem(row.palette),
+    };
+    const prev = byPalette.get(row.palette.id);
+    if (!prev || (prev.source === "liked" && entry.source === "created")) {
+      byPalette.set(row.palette.id, entry);
+    }
+  }
+  return [...byPalette.values()];
+}
+
+/**
+ * 내 보관함 팔레트 수 (휴지통 제외)
+ * 보관소 페이지처럼 같은 팔레트는 한 번만 셈
+ */
+export async function fetchLibraryCount(): Promise<number> {
+  if (!supabase) throw new Error("Supabase 연결 설정(.env)이 없습니다.");
+
+  const { data, error } = await supabase
+    .from("library_items")
+    .select("palette_id")
+    .is("deleted_at", null);
+
+  if (error) throw new Error(error.message);
+  return new Set((data ?? []).map((row) => row.palette_id)).size;
+}

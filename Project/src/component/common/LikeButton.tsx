@@ -31,8 +31,8 @@ export default function LikeButton({ id, likes, className = "" }: LikeButtonProp
   const [animKey, setAnimKey] = useState(0);
 
   const toggle = () => {
-    toggleLike(id);
-    setAnimKey((k) => k + 1);
+    // 로그인 안 함 등으로 막히면 애니메이션도 하지 않음
+    if (toggleLike(id, likes)) setAnimKey((k) => k + 1);
   };
 
   const handleClick = (e: MouseEvent<HTMLDivElement>) => {

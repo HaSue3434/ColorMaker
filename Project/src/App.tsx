@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Outlet, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, useLocation,Navigate  } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 import Header from "./component/header/header";
@@ -6,7 +6,6 @@ import Sidebar from "./component/sidebar/sidebar";
 import Main from "./component/main-contents/main";
 import LibraryPage from "./component/library/library";
 import CreatePage from "./component/create/create";
-import NotFound from "./component/404/404";
 
 import "./common.css";
 
@@ -37,7 +36,7 @@ function App() {
             <Route index element={<Main />} />
             <Route path="library" element={<LibraryPage />} />
             <Route path="create" element={<CreatePage />} />
-            <Route path="*" element={<NotFound />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
       </BrowserRouter>

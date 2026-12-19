@@ -12,10 +12,12 @@ import Palette from "../../assets/icons/Palette.svg?react";
 import Gradient from "../../assets/icons/substract.svg?react";
 import ImgEdit from "../../assets/icons/img_edit.svg?react";
 
+import { useLibraryCount } from "../../hooks/useLibraryCount";
+
 
 export default function Sidebar() {
   const { pathname } = useLocation();
-
+  const libraryCount = useLibraryCount(); // 색상표 보관소에 보관된 팔레트 수
   const isLibrary = pathname === "/library";
   const isTrend = pathname === "/";
   const isCreate = pathname === "/create";
@@ -39,9 +41,9 @@ export default function Sidebar() {
               </div>
 
             <div className="side-body">
-              <div className="new-palette-btn">
+              <Link to="/create" className="new-palette-btn">
                 <div><p className="new-palette">새 팔레트 만들기</p></div>
-              </div>
+              </Link>
 
               <div className="nav">
                 <ul>
@@ -55,7 +57,7 @@ export default function Sidebar() {
                       <p>색상표 보관소</p>
                     </div>
                     <div className="right r-c r-info">
-                      <span className="count">0</span>
+                      <span className="count">{libraryCount}</span>
                     </div>
                   </Link>
 
