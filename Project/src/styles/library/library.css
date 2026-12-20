@@ -1,14 +1,18 @@
 .main-container.library-page{
-    padding: 0 35px !important;
+    padding: 0px 35px !important;
     width: 100%;
     display: flex;
     align-items: center;
     flex-direction: column;
 
 }
+
 .main-container > .wrap{
     width: 100%;
     max-width: var(--container-width);
+}
+.main-container.library-page > .wrap .palette-lab{
+    margin-top: 120px !important;
 }
 .my-palette{
     background: #16AA2715 !important;

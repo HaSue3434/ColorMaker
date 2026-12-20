@@ -1,0 +1,75 @@
+.dropdown-wrap{
+    position: relative; /* 드롭다운 위치 기준 */
+}
+.custom-dropdown{
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 20;
+    display: none;
+}
+.custom-dropdown.is-open{
+    display: block;
+}
+.custom-dropdown .custom-dropdown-list{
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: -1px 2px 5px 1px rgba(27,27,27,.15);
+    width: 100%;
+    padding: 10px;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm {
+    margin-top: 1px;
+} 
+.custom-dropdown .custom-dropdown-list > .list-comm:first-child{
+    margin-top: 0;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm .list{
+    padding: 10px 12px;
+    display: flex;
+    border-radius: 8px;
+    min-width: 200px;
+    transition: var(--common-trans);
+    justify-content: space-between;
+    align-items: center;
+
+}
+.custom-dropdown .custom-dropdown-list > .list-comm .left{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm .left .icon{
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm .list-txt{
+    white-space: nowrap;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--small-font);
+    transition: var(--common-trans);
+    color: var(--black-color);
+}
+.custom-dropdown .custom-dropdown-list > .list-comm .left .icon svg path{
+    transition: var(--common-trans);
+    fill: var(--black-color);
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu{
+    position: relative;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu .sub-menu-wrap{
+    position: absolute;
+}
+
+.custom-dropdown .custom-dropdown-list > .list-comm:hover .list{
+    background: #FBE8E3;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm:hover .list-txt{
+    color: var(--point);
+}
+.custom-dropdown .custom-dropdown-list > .list-comm:hover .left .icon svg path{
+    fill: var(--point);
+}

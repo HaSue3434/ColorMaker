@@ -51,16 +51,7 @@ const CATEGORY_TAGS: TagOption[] = [
   { id: "cat-calm", label: "차분한" },
   { id: "cat-uiux", label: "UI/UX" },
   { id: "cat-minimal", label: "미니멀" },
-  { id: "cat-brand", label: "브랜드" },
-  { id: "cat-brand", label: "브랜드" },
-  { id: "cat-brand", label: "브랜드" },
-  { id: "cat-brand", label: "브랜드" },
-  { id: "cat-brand", label: "브랜드" },
-  { id: "cat-brand", label: "브랜드" },
-  { id: "cat-brand", label: "브랜드" },
-  { id: "cat-brand", label: "브랜드" },
-  { id: "cat-brand", label: "브랜드" },
-  { id: "cat-brand", label: "브랜드" },
+  
 ];
 
 function parseCompletedHexColor(raw: string): string | null {

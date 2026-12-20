@@ -1,6 +1,6 @@
 .palette-lab {
     width: 100%;
-    margin-top: clamp(60px, 8vw, 120px);
+    margin-top: clamp(60px, 8vw, 80px);
 }
 .palette-lab .curated {
     padding-bottom: 20px;
@@ -140,6 +140,7 @@
 .main-container > .wrap .comm-card .card-footer .foot-r .count {
     font-size: var(--small-font);
     transition: var(--common-trans);
+    font-weight: var(--font-weight-medium);
 }
 .main-container > .wrap .comm-card .card-footer .foot-box {
     height:35px;
@@ -171,3 +172,9 @@
 .main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover .count{
     color: var(--point);
 }
+
+/*custom dropdown*/
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box .custom{
+    
+}
+/*custom dropdown*/

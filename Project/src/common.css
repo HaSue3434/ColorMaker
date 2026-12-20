@@ -11,7 +11,7 @@
     --white-color: #f9f9f9;
     --large-font: 18px;
     --medium-font: 15px;
-    --small-font: 13px;
+    --small-font: 14px;
 
     --button-height: 35px;
     --hover-btn-color:#ED8D78;
@@ -45,6 +45,7 @@
     margin: 0;
     list-style: none;
     box-sizing: border-box;
+    vertical-align:baseline
 }
 
 html, body {

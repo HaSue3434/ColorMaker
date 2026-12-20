@@ -25,6 +25,7 @@
     color: var(--sub-txt-color);
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing);
+    line-height: 140%;
 }
 .main-container > .wrap .banner-container{
     width: inherit;
