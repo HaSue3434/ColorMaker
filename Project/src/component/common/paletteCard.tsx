@@ -10,8 +10,14 @@ import LinePalette from "../../assets/Icons/line_palette.svg?react";
 import CardArrow from "../../assets/Icons/card_arrow.svg?react";
 import Copy from "../../assets/Icons/copy.svg?react";
 import ImgSave from "../../assets/Icons/img_save.svg?react";
-import PaletteSave from "../../assets/Icons/save.svg?react";
+import ImgPicker from "../../assets/Icons/img_picker.svg?react";
 import NonSave from "../../assets/Icons/non_save.svg?react";
+import Pen from "../../assets/Icons/pen.svg?react";
+
+import ICSS from "../../assets/Icons/css.svg?react";
+import ISCSS from "../../assets/Icons/scss.svg?react";
+import ITailwind from "../../assets/Icons/tailwind.svg?react";
+
 
 interface PaletteCardProps {
   item: PaletteItem;
@@ -80,7 +86,7 @@ export default function PaletteCard({ item, badge, menu, selected = false, onSel
             >
               {menu ?? (
 
-                  <ul className="custom-dropdown-list">
+                  <ul className="custom-dropdown-list dropdown-list">
                         <ul className="depth1 list-comm sub-menu">
 
                             <div className="list">
@@ -96,11 +102,40 @@ export default function PaletteCard({ item, badge, menu, selected = false, onSel
                                 </div>
                             </div>
 
-                            <div className="sub-menu-wrap">
-                                <li className="depth2 list-comm"></li>
-                                <li className="depth2 list-comm"></li>
-                                <li className="depth2 list-comm"></li>
-                            </div>
+                            <ul className="sub-menu-wrap dropdown-list">
+
+                                <li className="depth2 list-comm">
+                                    <div className="list">
+                                        <div className="left">
+                                            <div className="icon">
+                                                <LinePalette/>
+                                            </div>
+                                            <p className="list-txt">색상 편집</p>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li className="depth2 list-comm">
+                                    <div className="list">
+                                        <div className="left">
+                                            <div className="icon">
+                                                <Pen/>
+                                            </div>
+                                            <p className="list-txt">그라데이션 편집</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li className="depth2 list-comm">
+                                    <div className="list">
+                                        <div className="left">
+                                            <div className="icon">
+                                                <ImgPicker/>
+                                            </div>
+                                            <p className="list-txt">이미지 피커</p>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
                         </ul>
                         <li className="depth1 list-comm">
                             <div className="list">
@@ -114,7 +149,7 @@ export default function PaletteCard({ item, badge, menu, selected = false, onSel
                         </li>
 
                         <li className="depth1 list-comm sub-menu">
-                            <div className="list">
+                            <div className="list list-hover">
                                 <div className="left">
                                     <div className="icon">
                                         <Copy/>
@@ -127,11 +162,40 @@ export default function PaletteCard({ item, badge, menu, selected = false, onSel
                                 </div>
                             </div>
 
-                            <div className="sub-menu-wrap">
-                                <li className="depth2 list-comm"></li>
-                                <li className="depth2 list-comm"></li>
-                                <li className="depth2 list-comm"></li>
-                            </div>
+                            <ul className="sub-menu-wrap dropdown-list">
+
+                                <li className="depth2 list-comm">
+                                    <div className="list">
+                                        <div className="left">
+                                            <div className="icon">
+                                                <ICSS/>
+                                            </div>
+                                            <p className="list-txt">CSS</p>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li className="depth2 list-comm">
+                                    <div className="list">
+                                        <div className="left">
+                                            <div className="icon">
+                                                <ISCSS/>
+                                            </div>
+                                            <p className="list-txt">SCSS</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li className="depth2 list-comm">
+                                    <div className="list">
+                                        <div className="left">
+                                            <div className="icon">
+                                                <ITailwind/>
+                                            </div>
+                                            <p className="list-txt">Tailwind</p>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
                         </li>
                         <span className="hr"></span>
                         <li className="depth1 list-comm">
