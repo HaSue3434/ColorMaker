@@ -10,49 +10,12 @@ import "../../common.css";
 import "../../styles/header/header.css";
 import Search from "../../assets/Icons/search.svg?react";
 import Cancel from "../../assets/Icons/cancel.svg?react";
-
-interface TagOption {
-  id: string;
-  label: string;
-  color?: string;
-}
+import { COLOR_TAGS, CATEGORY_TAGS, type TagOption } from "../../constants/tagOption";
+import { useAnimatedPresence } from "../../hooks/useAnimatedPresence";
 
 const MAX_WIDTH_RATIO = 0.8;
 const TAG_GAP = 6;
 const SAFETY_MARGIN = 12;
-
-const COLOR_TAGS: TagOption[] = [
-  { id: "color-black", label: "블랙", color: "#181818" },
-  { id: "color-white", label: "화이트", color: "#fff" },
-  { id: "color-blue", label: "블루", color: "#1271FF" },
-  { id: "color-royalblue", label: "로열블루", color: "#4169E1" },
-  { id: "color-skyblue", label: "스카이블루", color: "#87CEEB" },
-  { id: "color-pink", label: "핑크", color: "#F45DEA" },
-  { id: "color-plum", label: "플럼", color: "#DDA0DD" },
-  { id: "color-purple", label: "퍼플", color: "#9B2AFF" },
-  { id: "color-lavender", label: "라벤더", color: "#E6E6FA" },
-  { id: "color-olive", label: "올리브", color: "#979700" },
-  { id: "color-crimson", label: "크림슨", color: "#DC143C" },
-  { id: "color-navy", label: "네이비", color: "#000080" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-  { id: "color-mint", label: "민트", color: "#01DDB8" },
-];
-
-const CATEGORY_TAGS: TagOption[] = [
-  { id: "cat-calm", label: "차분한" },
-  { id: "cat-uiux", label: "UI/UX" },
-  { id: "cat-minimal", label: "미니멀" },
-  
-];
 
 function parseCompletedHexColor(raw: string): string | null {
   const trimmed = raw.trim();
@@ -63,13 +26,24 @@ function parseCompletedHexColor(raw: string): string | null {
 }
 
 export default function Header() {
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  // 검색 드롭다운: 닫혀 있을 때는 요소가 아예 없고, 열 때 새로 생김 (애니메이션은 header.css 주석 참고)
+  const {
+    ref: searchDropdownRef,
+    isMounted: isSearchDropdownMounted,
+    isVisible: isSearchDropdownVisible,
+    dataState: searchDropdownState,
+    open: openSearchDropdown,
+    close: closeSearchDropdown,
+  } = useAnimatedPresence<HTMLDivElement>();
   const [searchValue, setSearchValue] = useState("");
   const [selectedTags, setSelectedTags] = useState<TagOption[]>([]);
   const [visibleCount, setVisibleCount] = useState(0);
   const [hasHorizontalScrollbar, setHasHorizontalScrollbar] = useState(false);
 
   const containHeaderRef = useRef<HTMLDivElement>(null);
+  // .contain-header 높이 애니메이션: 안쪽 내용 높이를 재서 px 로 넣음 (height: auto 는 transition 불가)
+  const containInnerRef = useRef<HTMLDivElement>(null);
+  const [containHeight, setContainHeight] = useState<number | null>(null);
   const searchFormRef = useRef<HTMLFormElement>(null);
   const addTagRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
@@ -192,7 +166,7 @@ export default function Header() {
         containHeaderRef.current &&
         !containHeaderRef.current.contains(e.target as Node)
       ) {
-        setIsDropdownOpen(false);
+        closeSearchDropdown();
       }
     };
 
@@ -200,7 +174,7 @@ export default function Header() {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [closeSearchDropdown]);
 
   const updateSelectedTags = useCallback(
     (updater: (prev: TagOption[]) => TagOption[]) => {
@@ -268,10 +242,24 @@ export default function Header() {
   const hiddenCount = Math.max(0, selectedTags.length - visibleCount);
   const showException = hiddenCount > 0;
 
+  useEffect(() => {
+    const inner = containInnerRef.current;
+    if (!inner) return;
+    const observer = new ResizeObserver(() => setContainHeight(inner.offsetHeight));
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <div className="fixed-header">
-        <div className="contain-header" ref={containHeaderRef}>
+        <div
+          className={`contain-header${isSearchDropdownVisible ? " open-header" : ""}`}
+          data-state={isSearchDropdownMounted ? searchDropdownState : "closed"}
+          ref={containHeaderRef}
+          style={{ height: containHeight ?? undefined }}
+        >
+          <div className="contain-header-inner" ref={containInnerRef}>
           <div className="visible-head">
             <form
               ref={searchFormRef}
@@ -389,14 +377,16 @@ export default function Header() {
                 onChange={handleSearchChange}
                 onKeyDown={handleSearchKeyDown}
                 autoComplete="off"
-                onFocus={() => setIsDropdownOpen(true)}
+                onFocus={openSearchDropdown}
               />
             </form>
           </div>
 
+          {isSearchDropdownMounted && (
           <div
-            className="dropdown-container"
-            style={{ display: isDropdownOpen ? "block" : "none" }}
+            ref={searchDropdownRef}
+            className={`dropdown-container${isSearchDropdownVisible ? " is-open" : ""}`}
+            data-state={searchDropdownState}
           >
             <div className="color-type types">
               <p className="dr-section">Color Type</p>
@@ -447,6 +437,8 @@ export default function Header() {
                 })}
               </div>
             </div>
+          </div>
+          )}
           </div>
         </div>
       </div>

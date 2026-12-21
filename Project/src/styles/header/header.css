@@ -20,8 +20,20 @@
     box-shadow: 0 2px 5px rgba(18, 18, 18, 0.2);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    transition: var(--common-trans);
+    position: relative;
 }
+/* 높이는 header.tsx 가 안쪽 내용 높이를 재서 px 로 넣음 → height transition 가능 */
+.fixed-header .contain-header .contain-header-inner{
+    display: flex;
+    flex-direction: column;
+}
+/*
+  .contain-header 애니메이션 예시
+    .fixed-header .contain-header         { transition: height .3s ease, box-shadow .3s ease; }
+    .fixed-header .contain-header.is-open { box-shadow: 0 8px 24px rgba(18, 18, 18, 0.18); }
+  data-state: "closed" → "opening" → "open" → "closing"
+*/
 .fixed-header .contain-header .visible-head{
     padding: 0 var(--box-padding);
     display: flex;
@@ -75,9 +87,6 @@
     cursor: pointer;
     border: 1px solid #e3e3e3;
 }
-.fixed-header .contain-header .sort-box .sort-form > select option{
-    
-}
 /*focus*/
 .fixed-header .contain-header .search-form #header-search-input:focus ~ svg{
     display: none;
@@ -85,10 +94,29 @@
 
 
 /*dropdown*/
+.fixed-header .contain-header.open-header{
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
 .fixed-header .contain-header .dropdown-container {
     width: 100%;
     border-top: 1px solid #C3C3C3;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(18, 18, 18, 0.2);
     padding: var(--box-padding);
+    border-bottom-left-radius: calc(var(--common-radius) + 5px);
+    border-bottom-right-radius: calc(var(--common-radius) + 5px);
+    opacity: 0;
+    clip-path: inset(0 -20px 100% -20px);
+    transition: clip-path .25s ease, opacity .2s ease;
+}
+
+.fixed-header .contain-header .dropdown-container.is-open {
+    opacity: 1;
+    clip-path: inset(0 -20px -20px -20px);
 }
 
 .fixed-header .contain-header .dropdown-container .dr-section{

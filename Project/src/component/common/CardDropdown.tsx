@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
-import "../../styles/common/card_dropdown.css";
-
+import "../../styles/common/palette_lab.css"
 interface DropdownProps {
   /** 버튼 안에 들어갈 내용 (아이콘 / 글자) */
   trigger: ReactNode;
@@ -34,21 +33,6 @@ function longestMotionMs(el: HTMLElement | null) {
   );
 }
 
-/**
- * 공통 드롭다운
- * - 닫혀 있을 때는 드롭다운 요소가 아예 없음 → 버튼을 누르면 새로 생김
- * - 드롭다운 안의 요소를 누르거나, 바깥을 누르거나, Esc 를 누르면 닫힘
- *
- * 애니메이션
- *   - 나타날 때: 생기는 순간 .custom-dropdown, 바로 다음 프레임에 .is-open 이 붙음
- *       → transition (.custom-dropdown → .custom-dropdown.is-open) 또는 @keyframes 사용
- *   - 사라질 때(선택): .is-open 이 빠지고 data-state="closing" 이 된 뒤,
- *       CSS 에 걸어 둔 transition / animation 이 끝나면 요소가 사라짐 (없으면 바로 사라짐)
- *
- * <Dropdown trigger={<CustomPalette />} triggerClassName="custom btn foot-box">
- *   <button>편집하기</button>
- * </Dropdown>
- */
 export default function Dropdown({
   trigger,
   children,
