@@ -264,7 +264,7 @@
 }
 
 .custom-dropdown .custom-dropdown-list > .list-comm.depth1 .list:hover{
-    background: #FBE8E3;
+    background: rgba(255, 82, 66, 0.1);
 }
 .custom-dropdown .custom-dropdown-list > .list-comm.depth1 .list:hover .list-txt{
     color: var(--point);
@@ -278,5 +278,14 @@
     opacity: 1;
     transform: scale(1);
     
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.is-saved .left .list-txt{
+    color: #FF5242;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.is-saved .left .icon svg path{
+    fill: #FF5242;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.is-saved:hover .left .list-txt{
+    color: #FF5242;
 }
 /*custom dropdown*/

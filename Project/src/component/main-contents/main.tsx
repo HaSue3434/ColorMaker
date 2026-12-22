@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useCopyHex } from "../../hooks/useCopyHex";
 import LikeButton from "../common/LikeButton";
 import PaletteCard from "../common/paletteCard";
 import { useCuratedPalettes } from "../../hooks/useCuratedPalette";
 import type { PaletteItem } from "../../api/palettes";
 import { getContrastTextColor } from "../../utils/color_constrast";
-
+import { sortByLikes } from "../../utils/Likes";
 import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/common/palette_lab.css";
@@ -31,9 +31,17 @@ const FALLBACK_PALETTE: PaletteItem = {
   likes: "",
 };
 export default function Main({ palettes: palettesProp }: Props) {
+
+    
+
     // 팔레트 모음: Supabase palettes 테이블 (kind = 'curated')
     const { palettes: dbPalettes, status, error } = useCuratedPalettes();
-    const palettes = palettesProp ?? dbPalettes;
+
+    const palettes = useMemo<PaletteItem[]>(
+      () => sortByLikes(palettesProp ?? dbPalettes, (p: PaletteItem) => p.likes),
+      [palettesProp, dbPalettes]
+    );
+    
     const statusMessage =
       !palettesProp && status === "loading"
         ? "팔레트를 불러오는 중입니다…"
@@ -307,6 +315,7 @@ export default function Main({ palettes: palettesProp }: Props) {
                   <PaletteCard
                     key={item.id}
                     item={item}
+                    likeId={item.id}
                     selected={activeIndex === idx}
                     onSelect={() => setSelectedIndex(idx)}
                     badge={

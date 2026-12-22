@@ -1,16 +1,15 @@
-import { useEffect, useState } from "react"
-import LikeButton from "../common/LikeButton"
-import PaletteCard from "../common/paletteCard"
-import { useAuth } from "../../hooks/useAuth"
-import { useLikes } from "../../hooks/useLikes"
-import { fetchLibrary, type LibraryEntry } from "../../api/library"
+import { useEffect, useState } from "react";
+import LikeButton from "../common/LikeButton";
+import PaletteCard from "../common/paletteCard";
+import { useAuth } from "../../hooks/useAuth";
+import { useLikes } from "../../hooks/useLikes";
+import { fetchLibrary, type LibraryEntry } from "../../api/library";
 
 import "../../common.css";
-import "../../styles/common/palette_lab.css"
-import "../../styles/library/library.css"
-
-import MyPalette from "../../assets/Icons/MyPalette.svg?react"
-
+import "../../styles/main/styles.css";
+import "../../styles/common/palette_lab.css";
+import "../../styles/main/media/media_style.css";
+import "../../styles/library/library.css";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -32,7 +31,7 @@ export default function LibraryPage() {
     if (!userId) return;
     let cancelled = false;
 
-    fetchLibrary()
+    fetchLibrary(userId)
       .then((items) => {
         if (cancelled) return;
         setEntries(items);
@@ -66,34 +65,40 @@ export default function LibraryPage() {
 
   return (
     <div className="main-container library-page">
-        <div className="wrap">
-              <div className="palette-lab">
-                  {statusMessage && <p className="palette-status">{statusMessage}</p>}
+      <div className="wrap">
+        <div className="palette-lab">
+          <div className="curated">
+            <p className="eyebrow">My Library</p>
+            <h3 className="main-txt">색상표 보관소</h3>
+            <p className="sub-txt">좋아요한 팔레트와 직접 만든 팔레트를 모아 볼 수 있어요.</p>
+          </div>
 
-                  <div className="palette-explore">
-                    {visibleEntries.map((entry) => (
-                      <PaletteCard
-                        key={entry.id}
-                        item={entry.palette}
-                        badge={
-                          isAdmin || entry.source === "liked" ? (
-                            <LikeButton
-                              id={entry.likeId}
-                              likes={entry.palette.likes}
-                              className="custom btn foot-box"
-                            />
-                          ) : (
-                            <div className="custom btn foot-box my-palette">
-                                <MyPalette/>
-                                <p className="my-palette-txt">내 팔레트</p>
-                            </div>
-                          )
-                        }
-                      />
-                    ))}
-                  </div>
-              </div>
+          {statusMessage && <p className="palette-status">{statusMessage}</p>}
+
+          <div className="palette-explore">
+            {visibleEntries.map((entry) => (
+              <PaletteCard
+                key={entry.id}
+                item={entry.palette}
+                likeId={isAdmin || entry.source === "liked" ? entry.likeId : undefined}
+                badge={
+                  isAdmin || entry.source === "liked" ? (
+                    <LikeButton
+                      id={entry.likeId}
+                      likes={entry.palette.likes}
+                      className="custom btn foot-box"
+                    />
+                  ) : (
+                    <div className="custom btn foot-box my-palette">
+                      <p className="my-palette-txt">내 팔레트</p>
+                    </div>
+                  )
+                }
+              />
+            ))}
+          </div>
         </div>
+      </div>
     </div>
   );
 }

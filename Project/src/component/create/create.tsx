@@ -18,7 +18,10 @@ import ColorPickerRightPanel from "./colorpickerPanel"
 import { normalizeHex, toCssColor } from "../../utils/color";
 import { getContrastTextColor } from "../../utils/color_constrast";
 import { useAuth } from "../../hooks/useAuth";
+import { useLocation } from "react-router-dom";
+import { readEditColors } from "../../utils/editPaletteNavigation";
 import { addCuratedPalette, createPersonalPalette } from "../../api/palettes";
+import { notifyLibraryChanged } from "../../hooks/useLikes";
 
 type ColorKey =
   | "main-background"
@@ -61,8 +64,12 @@ const CATEGORY_TAGS = [
 // 프리뷰 배지 색상 선택용 circle 순서
 const BADGE_KEYS: ColorKey[] = ["main-point", "sub-point", "sub-background"];
 
-const createDefaultColors = (): PaletteColor[] =>
-  DEFAULT_COLORS.map((c) => ({ ...c, draft: c.hex, alpha: 1 }));
+/** 기본 5색 (initialHexes 가 있으면 그 색으로 — "색상 편집"으로 넘어온 팔레트) */
+const createDefaultColors = (initialHexes?: string[] | null): PaletteColor[] =>
+  DEFAULT_COLORS.map((c, i) => {
+    const hex = initialHexes?.[i] ?? c.hex;
+    return { ...c, hex, draft: hex, alpha: 1 };
+  });
 
 const sanitizeHex = (v: string) =>
   v.replace(/[^0-9a-fA-F]/g, "").toUpperCase().slice(0, 6);
@@ -141,7 +148,10 @@ export default function CreatePage() {
       setSelectedTags((prev) => prev.filter((t) => t !== tag));
     };
 
-    const [colors, setColors] = useState<PaletteColor[]>(createDefaultColors);
+    // 팔레트 카드의 "색상 편집"으로 들어오면 그 팔레트 색상이 기본값 (초기화해도 이 색으로)
+    const location = useLocation();
+    const [initialHexes] = useState(() => readEditColors(location.state));
+    const [colors, setColors] = useState<PaletteColor[]>(() => createDefaultColors(initialHexes));
     // 현재 선택된(클릭된) 색상 → 오른쪽 컬러피커 패널과 연동
     const [activeIndex, setActiveIndex] = useState(0);
     // 프리뷰 배지(background-hex)의 배경색으로 쓸 색상
@@ -167,7 +177,7 @@ export default function CreatePage() {
     };
 
     const handleReset = () => {
-      setColors(createDefaultColors());
+      setColors(createDefaultColors(initialHexes));
       setActiveIndex(0);
       setBadgeKey("sub-background");
     };
@@ -211,6 +221,7 @@ export default function CreatePage() {
           // 일반 사용자: 보관함에만 (메인에는 안 나옴)
           await createPersonalPalette(input);
         }
+        notifyLibraryChanged(); // 사이드바 보관함 개수 / 보관소 페이지 갱신
         toast(isAdmin ? "팔레트 모음과 보관함에 추가되었습니다" : "보관함에 추가되었습니다", {
           icon: (
             <span style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}>

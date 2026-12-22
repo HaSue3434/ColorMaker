@@ -3,11 +3,6 @@ import { fetchLibraryCount } from "../api/library";
 import { useAuth } from "./useAuth";
 import { useLikes } from "./useLikes";
 
-/**
- * 색상표 보관소에 보관된 팔레트 수 (사이드바 표시용)
- * - 로그인하지 않았으면 0
- * - 좋아요 / 좋아요 취소 / 색상 만들기 저장 시 다시 계산
- */
 export function useLibraryCount() {
   const { user } = useAuth();
   const { version } = useLikes();
@@ -18,11 +13,11 @@ export function useLibraryCount() {
     if (!userId) return;
     let cancelled = false;
 
-    fetchLibraryCount()
+    fetchLibraryCount(userId)
       .then((n) => {
         if (!cancelled) setCount(n);
       })
-      .catch((err: unknown) => console.error(err));
+      .catch((err: unknown) => console.error("보관함 개수를 불러오지 못했습니다.", err));
 
     return () => {
       cancelled = true;

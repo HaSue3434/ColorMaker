@@ -1,5 +1,6 @@
 import { supabase } from "../utils/supabase";
 import { toPaletteItem, type PaletteItem, type PaletteRow } from "./palettes";
+import { sortByLikes } from "../utils/Likes";
 
 /** 색상표 보관소 카드 한 장 */
 export interface LibraryEntry {
@@ -20,17 +21,18 @@ interface LibraryRow {
 }
 
 /**
- * 내 색상표 보관소 불러오기 (휴지통 제외, 최근 추가순)
- * 로그인한 사용자 본인 것만 RLS 로 내려옴
+ * 내 색상표 보관소 불러오기 (휴지통 제외, 좋아요 많은 순 → 최근 추가순)
+ * 로그인한 사용자 본인 것만 (RLS + user_id 조건 이중으로)
  */
-export async function fetchLibrary(): Promise<LibraryEntry[]> {
-  if (!supabase) throw new Error("Supabase 연결 설정이 없습니다.");
+export async function fetchLibrary(userId: string): Promise<LibraryEntry[]> {
+  if (!supabase) throw new Error("Supabase 연결 설정(.env)이 없습니다.");
 
   const { data, error } = await supabase
     .from("library_items")
     .select(
       "id, source, liked_palette_id, palette:palettes!library_items_palette_id_fkey(id, name, colors, like_count, palette_tags(tags(name)))"
     )
+    .eq("user_id", userId) // 안전장치: RLS 와 별개로 내 것만
     .is("deleted_at", null)
     .order("created_at", { ascending: false })
     .returns<LibraryRow[]>();
@@ -53,19 +55,21 @@ export async function fetchLibrary(): Promise<LibraryEntry[]> {
       byPalette.set(row.palette.id, entry);
     }
   }
-  return [...byPalette.values()];
+  // 좋아요 수가 많은 순 (같으면 최근에 보관한 순)
+  return sortByLikes([...byPalette.values()], (entry) => entry.palette.likes);
 }
 
 /**
  * 내 보관함 팔레트 수 (휴지통 제외)
  * 보관소 페이지처럼 같은 팔레트는 한 번만 셈
  */
-export async function fetchLibraryCount(): Promise<number> {
+export async function fetchLibraryCount(userId: string): Promise<number> {
   if (!supabase) throw new Error("Supabase 연결 설정(.env)이 없습니다.");
 
   const { data, error } = await supabase
     .from("library_items")
     .select("palette_id")
+    .eq("user_id", userId) // 안전장치: RLS 와 별개로 내 것만
     .is("deleted_at", null);
 
   if (error) throw new Error(error.message);
