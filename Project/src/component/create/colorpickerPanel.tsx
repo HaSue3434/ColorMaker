@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useRef, useState } from "react";
+import { useRef, useState,useEffect } from "react";
 
 import "../../common.css";
 import "../../styles/create/colorpickerPanel.css";
@@ -10,9 +10,9 @@ import DropdownArrow from "../../assets/Icons/dropdown-tag.svg?react";
 import Reset from "../../assets/Icons/return.svg?react";
 import RightArrow from "../../assets/Icons/RightArrow.svg?react";
 
-import { useDropdown } from "../../hooks/useDropdown";
 import { useCopyHex } from "../../hooks/useCopyHex";
 import { usePointerDrag } from "../../hooks/usePointerDrag";
+import { useAnimatedPresence } from "../../hooks/useAnimatedPresence";
 import {
   clamp,
   formatColor,
@@ -120,11 +120,31 @@ export default function ColorPickerRightPanel({
   // ----- 4. 포맷 선택 + 입력 -----
   const [format, setFormat] = useState<ColorFormat>("hex");
   const {
+    ref: formatListRef,
     isOpen: isFormatOpen,
+    isMounted: isFormatMounted,
+    isVisible: isFormatVisible,
+    dataState: formatState,
     toggle: toggleFormat,
     close: closeFormat,
-    containerRef: formatRef,
-  } = useDropdown<HTMLDivElement>();
+  } = useAnimatedPresence<HTMLUListElement>();
+  const formatRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isFormatOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (formatRef.current && !formatRef.current.contains(e.target as Node)) closeFormat();
+    };
+    const handleKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") closeFormat();
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isFormatOpen, closeFormat]);
   const formatted = formatColor(hex, alpha, format);
   const [draft, setDraft] = useState<string | null>(null);
   const { copyHex } = useCopyHex();
@@ -291,8 +311,12 @@ export default function ColorPickerRightPanel({
                         <p className="type">{format}</p>
                         <DropdownArrow/>
                     </div>
-                    {isFormatOpen && (
-                      <ul className="dropdown">
+                    {isFormatMounted && (
+                      <ul
+                        ref={formatListRef}
+                        className={`dropdown${isFormatVisible ? " is-open" : ""}`}
+                        data-state={formatState}
+                      >
                           {FORMATS.map((f) => (
                             <li
                               key={f}

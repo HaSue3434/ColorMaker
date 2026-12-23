@@ -67,11 +67,6 @@ export default function LibraryPage() {
     <div className="main-container library-page">
       <div className="wrap">
         <div className="palette-lab">
-          <div className="curated">
-            <p className="eyebrow">My Library</p>
-            <h3 className="main-txt">색상표 보관소</h3>
-            <p className="sub-txt">좋아요한 팔레트와 직접 만든 팔레트를 모아 볼 수 있어요.</p>
-          </div>
 
           {statusMessage && <p className="palette-status">{statusMessage}</p>}
 

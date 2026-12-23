@@ -175,6 +175,9 @@
     transition: var(--common-trans);
 }
 /*hover event*/
+.sidebar-content .side-main .side-body .new-palette-btn:hover{
+    background: #F07659;
+}
 .sidebar-content .side-main .side-body .nav .side-tap:hover{
     background: #3C3C3D;
 }

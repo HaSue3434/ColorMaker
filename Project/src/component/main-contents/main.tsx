@@ -6,12 +6,12 @@ import { useCuratedPalettes } from "../../hooks/useCuratedPalette";
 import type { PaletteItem } from "../../api/palettes";
 import { getContrastTextColor } from "../../utils/color_constrast";
 import { sortByLikes } from "../../utils/Likes";
+import PaletteCustomDropdown from "../common/PaletteCustomDropdown";
+
 import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/common/palette_lab.css";
 import "../../styles/main/media/media_style.css";
-
-import CustomPalette from "../../assets/Icons/custom.svg?react";
 
 import Icon1 from "../../assets/Icons/icon1.svg?react";
 import Icon2 from "../../assets/Icons/icon2.svg?react";
@@ -41,7 +41,7 @@ export default function Main({ palettes: palettesProp }: Props) {
       () => sortByLikes(palettesProp ?? dbPalettes, (p: PaletteItem) => p.likes),
       [palettesProp, dbPalettes]
     );
-    
+
     const statusMessage =
       !palettesProp && status === "loading"
         ? "팔레트를 불러오는 중입니다…"
@@ -168,15 +168,18 @@ export default function Main({ palettes: palettesProp }: Props) {
                     </div>
                     <div className="foot-r">
                         {activeIndex >= 0 && (
-                          <LikeButton
-                            id={palettes[activeIndex].id}
-                            likes={palettes[activeIndex].likes}
-                            className="custom btn foot-box"
-                          />
+                            <LikeButton
+                              id={palettes[activeIndex].id}
+                              likes={palettes[activeIndex].likes}
+                              className="custom btn foot-box"
+                            />
                         )}
-                        <div className="custom btn foot-box">
-                          <CustomPalette />
-                        </div>
+                        {activeIndex >= 0 && (
+                            <PaletteCustomDropdown
+                              item={palettes[activeIndex]}
+                              likeId={palettes[activeIndex].id}
+                            />
+                        )}
                     </div>
                   </div>
                 </div>

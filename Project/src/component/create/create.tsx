@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import toast from "react-hot-toast";
 import "../../common.css";
 import "../../styles/create/create.css";
@@ -13,7 +13,7 @@ import Icon3 from "../../assets/Icons/icon3.svg?react";
 import Plus from "../../assets/Icons/circle_plus_white.svg?react";
 import Success from "../../assets/Icons/success.svg?react";
 
-import { useDropdown } from "../../hooks/useDropdown";
+import { useAnimatedPresence } from "../../hooks/useAnimatedPresence";
 import ColorPickerRightPanel from "./colorpickerPanel"
 import { normalizeHex, toCssColor } from "../../utils/color";
 import { getContrastTextColor } from "../../utils/color_constrast";
@@ -117,11 +117,36 @@ function HexInput({
 }
 
 export default function CreatePage() {
+    // 카테고리 드롭다운: 닫혀 있을 때는 요소가 없고, 열 때 생긴 뒤 다음 프레임에 .is-open → 애니메이션 가능
     const {
+      ref: tagDropdownRef,
       isOpen: isDropdownOpen,
+      isMounted: isTagDropdownMounted,
+      isVisible: isTagDropdownVisible,
+      dataState: tagDropdownState,
       toggle: handleToggleDropdown,
-      containerRef: dropdownContainerRef,
-    } = useDropdown<HTMLDivElement>();
+      close: closeTagDropdown,
+    } = useAnimatedPresence<HTMLDivElement>();
+    const dropdownContainerRef = useRef<HTMLDivElement>(null);
+
+    // 열려 있을 때만: 바깥 클릭 / Esc 로 닫기 (안의 태그를 눌러도 닫히지 않음 → 여러 개 선택 가능)
+    useEffect(() => {
+      if (!isDropdownOpen) return;
+      const handleClickOutside = (e: globalThis.MouseEvent) => {
+        if (dropdownContainerRef.current && !dropdownContainerRef.current.contains(e.target as Node)) {
+          closeTagDropdown();
+        }
+      };
+      const handleKeyDown = (e: globalThis.KeyboardEvent) => {
+        if (e.key === "Escape") closeTagDropdown();
+      };
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("keydown", handleKeyDown);
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+        document.removeEventListener("keydown", handleKeyDown);
+      };
+    }, [isDropdownOpen, closeTagDropdown]);
   
     // 팔레트 이름 / 색상 톤 입력
     const [paletteName, setPaletteName] = useState("");
@@ -293,8 +318,12 @@ export default function CreatePage() {
                       <span>카테고리 선택 (필수)</span>
                       <DropdownArrow />
                     </div>
-                    {isDropdownOpen && (
-                        <div className="tag-dropdown">
+                    {isTagDropdownMounted && (
+                        <div
+                          ref={tagDropdownRef}
+                          className={`tag-dropdown${isTagDropdownVisible ? " is-open" : ""}`}
+                          data-state={tagDropdownState}
+                        >
                           <ul className="tag-list">
                             {CATEGORY_TAGS.map((tag) => {
                               const isSelected = selectedTags.includes(tag);
@@ -479,7 +508,7 @@ export default function CreatePage() {
                                 >
                                     <Plus/>
                                     <p className='add-btn'>
-                                      {saving ? "저장 중…" : isAdmin ? "팔레트 모음에 추가" : "색상 추가"}
+                                      {saving ? "저장 중…" : isAdmin ? "팔레트 추가" : "색상 추가"}
                                     </p>
                                 </div>
                             </div>

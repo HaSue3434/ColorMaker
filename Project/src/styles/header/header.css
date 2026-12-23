@@ -17,23 +17,16 @@
     height: auto;
     max-width: calc(var(--container-width) + 35px);
     border-radius: calc(var(--common-radius) + 5px);
-    box-shadow: 0 2px 5px rgba(18, 18, 18, 0.2);
+    box-shadow: 0 2px 4px rgba(27, 27, 27, 0.15);
     display: flex;
     flex-direction: column;
     transition: var(--common-trans);
     position: relative;
 }
-/* 높이는 header.tsx 가 안쪽 내용 높이를 재서 px 로 넣음 → height transition 가능 */
 .fixed-header .contain-header .contain-header-inner{
     display: flex;
     flex-direction: column;
 }
-/*
-  .contain-header 애니메이션 예시
-    .fixed-header .contain-header         { transition: height .3s ease, box-shadow .3s ease; }
-    .fixed-header .contain-header.is-open { box-shadow: 0 8px 24px rgba(18, 18, 18, 0.18); }
-  data-state: "closed" → "opening" → "open" → "closing"
-*/
 .fixed-header .contain-header .visible-head{
     padding: 0 var(--box-padding);
     display: flex;
@@ -105,7 +98,7 @@
     top: 100%;
     left: 0;
     background: #fff;
-    box-shadow: 0 2px 5px rgba(18, 18, 18, 0.2);
+    box-shadow: 0 2px 4px rgba(27, 27, 27, 0.15);
     padding: var(--box-padding);
     border-bottom-left-radius: calc(var(--common-radius) + 5px);
     border-bottom-right-radius: calc(var(--common-radius) + 5px);

@@ -58,10 +58,10 @@ export default function PaletteCard({ item, badge, menu, likeId, selected = fals
           </div>
         </div>
         <div className="foot-r">
-          {badge}
-          <PaletteCustomDropdown item={item} likeId={likeId}>
-            {menu}
-          </PaletteCustomDropdown>
+            {badge}
+            <PaletteCustomDropdown item={item} likeId={likeId}>
+                {menu}
+            </PaletteCustomDropdown>
         </div>
       </div>
     </div>

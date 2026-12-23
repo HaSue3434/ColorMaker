@@ -12,12 +12,11 @@
     --large-font: 18px;
     --medium-font: 15px;
     --small-font: 14px;
-
+    --button-hover:#CC5235;
     --button-height: 35px;
-    --hover-btn-color:#ED8D78;
 
     --border-line-dark: 1px solid #424242;
-    --border-line-white: 1px solid #e3e3e3;
+    --border-line-white: 1px solid #eaeaea;
     --letter-spacing: -0.1px;
     --color-white: #f9f9f9;
     --common-radius: 10px;

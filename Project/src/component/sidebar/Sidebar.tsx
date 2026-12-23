@@ -31,12 +31,12 @@ export default function Sidebar() {
           <div className="side-main side-wrap">
               <div className="side-head-wrap">
                   <div className="side-header">
-                      <Link to={"/"} className="logo">
-                        <Logo />
-                      </Link>
-                      <div className="tab">
-                        <Tap />
-                      </div>
+                        <Link to={"/"} className="logo">
+                              <Logo />
+                        </Link>
+                        <div className="tab">
+                              <Tap />
+                        </div>
                   </div>
               </div>
 

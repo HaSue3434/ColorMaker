@@ -64,6 +64,8 @@
 .edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag span{
     white-space: nowrap;
 }
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag ~.tag-dropdown         { opacity: 0; transform: translateY(-6px); transition: opacity .2s, transform .2s; }
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag ~.tag-dropdown.is-open { opacity: 1; transform: translateY(0); }
 .edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag
 ~.tag-dropdown{
     position: absolute;
@@ -173,7 +175,7 @@
 }
 .edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box > .txt{
     color: var(--sub-color);
-    font-size: var(--medium-font);
+    font-size: var(--small-font);
     font-weight: var(--font-weight-medium);
 }
 .edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset{
@@ -520,21 +522,25 @@
 .selection-tag~.tag-dropdown .tag-list .tag:hover p{
     color: var(--point);
 }
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag:hover svg path{
+    fill: var(--point);
+}
 .edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg .cancel:hover{
     background: #dddddd;
 }
 .edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset:hover .txt{
-    color: var(--point);
+    color: var(--black-color);
 }
 .edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset:hover svg path{
-    fill: var(--point);
+    fill: var(--black-color);
 }
 .edit-container .edit-wrap .left .color-control .color-preview-wrap 
 .styles-wrap .left-styles .compatible .compatible-sample .circle:hover{
-    transform: scale(1.08);
+    transform: scale(1.1);
 }
 .edit-container .edit-wrap .left .color-control .color-preview-wrap 
 .styles-wrap .right-styles .bottom .add-library:hover{
-    background: var(--hover-btn-color);
+    background: #F07659;
 }
 /*hover*/

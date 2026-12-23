@@ -126,15 +126,6 @@
     border-radius: 10px;
     transition: var(--common-trans);
 }
-.cp-value-row .format-select .selected svg{
-    transition: var(--common-trans);
-}
-.cp-value-row .format-select .selected.is-opened{
-    border: 1px solid var(--point);
-}
-.cp-value-row .format-select .selected.is-opened svg{
-    transform: rotate(180deg);
-}
 .cp-value-row .format-select .type{
     font-size: var(--small-font);
     color: var(--black-color);
@@ -149,10 +140,10 @@
     top: calc(100% + 5px);
     z-index: 1;
     background: #fff;
-    overflow: hidden;
     border-radius: 7px;
-        box-shadow: -1px 1px 6px rgba(114, 114, 114, 0.1), 0 0px 3px rgba(100, 100, 100, 0.15);
-
+    overflow: hidden;
+    box-shadow: 0px 0px 3px rgba(27, 27, 27, 0.1);
+    transition: var(--common-trans);
 }
 .cp-value-row .format-select .dropdown .type{
     cursor: pointer;
@@ -370,4 +361,15 @@
     height:100%;
     border-radius: var(--right-comm-radius);
 
+}
+
+/*dropdown event*/
+.cp-value-row .format-select .dropdown {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .2s, transform .2s;
+}
+.cp-value-row .format-select .dropdown.is-open {
+  opacity: 1;
+  transform: translateY(0);
 }
