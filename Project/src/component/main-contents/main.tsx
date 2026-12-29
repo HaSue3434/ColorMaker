@@ -12,6 +12,7 @@ import { sortByLikes } from "../../utils/Likes";
 import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/common/palette_lab.css";
+import "../../styles/common/paletteLoading.css";
 
 interface Props {
   /** 직접 넘기면 DB 대신 이 목록을 사용 (테스트용) */
@@ -57,14 +58,24 @@ export default function Main({ palettes: palettesProp }: Props) {
                 {/* main */}
                 <div className="palette-main">  
                     <div className="left flex">
-                        <div></div>
-                        <div></div>
-                        <div></div>
+                        <div className="title-group">
+                            <h1>
+                                Build bold new brand palettes in seconds!
+                            </h1>
+                        </div>
+                        <div className="sub-title-group">
+                            <p>Still searching for your brand colors?</p>
+                            <p>Get inspired and find the right palette with ColorMaker.</p>
+                        </div>
+                        <div className="btn-group">
+                            <div className="btn this-edit"><p>Edit this Palette</p></div>
+                            <div className="btn shuffle"><p>Shuffle</p></div>
+                        </div>
                     </div>
                     <div className="right flex"></div>
                 </div>
                 {/* other palettes */}
-                <section className="palette-lab">
+                <section className="palette-lab section-margin">
                     <div className="curated">
                           <h3 className="main-txt">Palette Collection</h3>
                           <p className="sub-txt">The right palette sets the mood and keeps your design readable.</p>
