@@ -8,6 +8,7 @@ import { deleteCuratedPalette } from "../../api/palettes";
 import toast from "react-hot-toast";
 import type { PaletteItem } from "../../api/palettes";
 import { sortByLikes } from "../../utils/Likes";
+import RandomColorTitle from "../common/RandomColorTitle";
 
 import "../../common.css";
 import "../../styles/main/styles.css";
@@ -59,9 +60,11 @@ export default function Main({ palettes: palettesProp }: Props) {
                 <div className="palette-main">  
                     <div className="left flex">
                         <div className="title-group">
-                            <h1>
-                                Build bold new brand palettes in seconds!
-                            </h1>
+                            <RandomColorTitle
+                              as="h1"
+                              className="hero-title"
+                              lines={["Build bold new", "brand palettes", "in seconds!"]}
+                            />
                         </div>
                         <div className="sub-title-group">
                             <p>Still searching for your brand colors?</p>
@@ -72,7 +75,35 @@ export default function Main({ palettes: palettesProp }: Props) {
                             <div className="btn shuffle"><p>Shuffle</p></div>
                         </div>
                     </div>
-                    <div className="right flex"></div>
+                    <div className="right flex">
+                        <div className="palette-view">
+                            <div className="view-side-penel">
+                                <div className="ui ui-profile">
+                                    <div className="vector-profile sub-point"
+                                    style={{background:"#AA1EFF"}}></div>
+                                    <div className="vector-rect">
+                                        <div className="rect rect1"></div>
+                                        <div className="rect rect2"></div>
+                                    </div>
+                                </div>
+
+                                <div className="ui ui-side-tab">
+                                    <div className="rect-tab"><div className="in-rect"></div></div>
+                                    <div className="rect"></div>
+                                </div>
+
+                            </div>
+
+                            {/* palette card */}
+                            <div className="palettes-container">
+                                
+                                <div className="dimmed"></div>
+                                <div className="palettes">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 {/* other palettes */}
                 <section className="palette-lab section-margin">
