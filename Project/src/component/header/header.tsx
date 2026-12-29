@@ -372,7 +372,7 @@ export default function Header() {
                 type="search"
                 className="search-input"
                 style={{ flex: 1, minWidth: 150 }}
-                placeholder="색상 이름 또는 태그로 검색 (예: 383838)"
+                placeholder="Search by color name or Hexcode (#383838)"
                 value={searchValue}
                 onChange={handleSearchChange}
                 onKeyDown={handleSearchKeyDown}

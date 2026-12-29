@@ -8,7 +8,6 @@ import Tap from "../../assets/icons/tap.svg?react";
 
 import Books from "../../assets/icons/books.svg?react";
 import Fire from "../../assets/icons/fire.svg?react";
-import Palette from "../../assets/icons/Palette.svg?react";
 import Gradient from "../../assets/icons/substract.svg?react";
 import ImgEdit from "../../assets/icons/img_edit.svg?react";
 
@@ -20,7 +19,6 @@ export default function Sidebar() {
   const libraryCount = useLibraryCount(); // 색상표 보관소에 보관된 팔레트 수
   const isLibrary = pathname === "/library";
   const isTrend = pathname === "/";
-  const isCreate = pathname === "/create";
   const isGradient = pathname === "/gradient";
   const isEdit = pathname === "/edit";
 
@@ -42,7 +40,7 @@ export default function Sidebar() {
 
             <div className="side-body">
               <Link to="/create" className="new-palette-btn">
-                <div><p className="new-palette">새 팔레트 만들기</p></div>
+                <div><p className="new-palette">Create Palette</p></div>
               </Link>
 
               <div className="nav">
@@ -54,7 +52,7 @@ export default function Sidebar() {
                   >
                     <div className="left">
                       <Books />
-                      <p>색상표 보관소</p>
+                      <p>Library</p>
                     </div>
                     <div className="right r-c r-info">
                       <span className="count">{libraryCount}</span>
@@ -68,22 +66,11 @@ export default function Sidebar() {
                   >
                     <div className="left">
                       <Fire />
-                      <p>팔레트 모음 <span className="year">2026</span></p>
-                    </div>
-                  </Link>
-
-                  <Link
-                    to="/create"
-                    className={`side-tap new-color ${isCreate ? "current" : ""}`}
-                    data-page={isCreate ? "current" : ""}
-                  >
-                    <div className="left">
-                      <Palette />
-                      <p>색상 만들기</p>
+                      <p>Color Palttes <span className="year">2027</span></p>
                     </div>
                   </Link>
                   <Link
-                    to="/gradient"
+                    to="/gradients"
                     className={`side-tap new-color ${isGradient ? "current" : ""}`}
                     data-page={isGradient ? "current" : ""}
                   >
@@ -99,7 +86,7 @@ export default function Sidebar() {
                   >
                     <div className="left">
                       <ImgEdit />
-                      <p>이미지 편집</p>
+                      <p>Image Picker</p>
                     </div>
                   </Link>
                 </ul>

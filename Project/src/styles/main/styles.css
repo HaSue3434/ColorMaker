@@ -36,7 +36,7 @@
     padding: var(--box-padding);
     background:#fff;
     border:var(--border-line-white);
-    height: 380px;
+    height: 420px;
     overflow-y: hidden;
 }
 .main-container > .wrap .main-handler{

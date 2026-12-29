@@ -61,7 +61,7 @@ export default function GoogleLogin() {
                 </div>
                 <div className="logout-btn" onClick={handleLogout}>
                     <button type="button" className="auth-btn logout">
-                      로그아웃
+                      Exit
                       <Logout/>
                     </button>
                 </div>

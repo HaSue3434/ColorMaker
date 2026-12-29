@@ -21,7 +21,7 @@
 .main-container > .wrap .comm-card {
     min-width: 0;
     display: flex;
-    max-height: 300px;
+    max-height: 280px;
     flex-direction: column;
     background: #fff;
     border-radius: var(--card-radius);
@@ -63,7 +63,7 @@
     justify-content: center;
     height: 100%;
     width: 100%;
-    font-size: clamp(10px, 0.72vw, 12px);
+    font-size: clamp(12px, 0.72vw, 13px);
     font-weight: var(--font-weight-medium);
     letter-spacing: -0.03em;
     opacity: 0;
@@ -122,7 +122,7 @@
     flex-shrink: 0;
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .foot-box.like-btn{
-    min-width: 50px
+    min-width: 50px;
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .foot-box {
     display: flex;
@@ -131,7 +131,7 @@
     gap: clamp(2px, 0.32vw, 5px);
     cursor: pointer;
     background: var(--tag-bg-color);
-    padding: 0 clamp(5px, 0.65vw, 10px);
+    padding: 0 clamp(8px, 0.65vw, 10px);
     border-radius: var(--tag-border-radius);
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .foot-box svg {
@@ -141,11 +141,11 @@
     font-size: var(--small-font);
     transition: var(--common-trans);
     font-weight: var(--font-weight-medium);
+    color: var(--black-color);
 }
 .main-container > .wrap .comm-card .card-footer .foot-box {
     height:35px;
 }
-
 /* 선택 & 호버 테두리 */
 .palette-lab .palette-explore .comm-card.palette-card[data-select="selected"],
 .palette-lab .palette-explore .comm-card.palette-card:hover {

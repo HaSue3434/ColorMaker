@@ -82,7 +82,7 @@ export default function PaletteCustomDropdown({ item, likeId, children }: Palett
                     <div className="icon">
                       <Pen />
                     </div>
-                    <p className="list-txt">그라데이션 편집</p>
+                    <p className="list-txt">그라데이션 생성</p>
                   </div>
                 </div>
               </li>

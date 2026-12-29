@@ -3,7 +3,7 @@
     --common-padding: 20px;
 }
 #sidebar{
-    background: var(--sub-background);
+    background: #1E1B2E;
     width: var(--side-width);
     min-width: var(--side-width);
     height: 100vh;
