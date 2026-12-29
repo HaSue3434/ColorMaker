@@ -14,7 +14,7 @@ interface PaletteMosaicProps {
 }
 
 /** 열이 움직일 때 빈 곳이 안 보이도록 위 / 아래에 더 깔아 두는 칸 수 (CSS --mosaic-pad 와 같게) */
-const PAD = 3;
+const PAD = 6;
 
 /** CSS 변수(px) 읽기 */
 const readPx = (el: HTMLElement, name: string, fallback: number) =>
@@ -23,7 +23,8 @@ const readPx = (el: HTMLElement, name: string, fallback: number) =>
 /**
  * 메인 페이지 전용: 랜덤 팔레트가 영역을 빈틈없이 채우고, 하나가 기울어져 떠 있는 장식
  * - 영역 크기에 맞춰 팔레트 개수를 자동으로 계산 (창 크기가 바뀌면 다시 계산)
- * - 페이지에 들어올 때마다 팔레트 색이 바뀌고, 열이 번갈아 위 / 아래로 움직이며 자리 잡음
+ * - 페이지에 들어올 때마다 팔레트 색이 바뀌고, 열이 번갈아 위 / 아래로 빠르게 움직이며 자리 잡은 뒤
+ *   계속 천천히 흐름 (강조 팔레트가 있는 열은 멈춰 있음)
  *
  * <PaletteMosaic featured={["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"]} />
  */
@@ -76,22 +77,31 @@ export default function PaletteMosaic({
       aria-hidden="true"
     >
       <div className="mosaic-grid">
-        {columns.map((tiles, c) => (
-          <div key={c} className="mosaic-column">
-            {tiles.map((colors, r) => (
-              <div
-                key={r}
-                // 강조 팔레트가 놓이는 칸: 움직이는 동안엔 보이고, 자리 잡으면 숨김 (뒤에 겹쳐 보이지 않게)
-                className={`mosaic-tile${featured && c === spotCol && r === featuredRow + PAD ? " is-under-featured" : ""}`}
-              >
-                {colors.map((hex, i) => (
-                  <span key={i} className="mosaic-color" style={{ backgroundColor: hex }} />
-                ))}
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
+            {columns.map((tiles, c) => {
+                const isFeaturedColumn = Boolean(featured) && c === spotCol;
+                // 계속 흐르는 열은 같은 팔레트를 두 번 이어 붙여 끊김 없이 반복
+                const looped = isFeaturedColumn ? tiles : [...tiles, ...tiles];
+                return (
+                    <div
+                      key={c}
+                      className={`mosaic-column${isFeaturedColumn ? " is-featured-column" : ""}`}
+                      style={{ ["--column-rows" as string]: tiles.length }}
+                    >
+                        {looped.map((colors, r) => (
+                          <div
+                            key={r}
+                            // 강조 팔레트가 놓이는 칸: 움직이는 동안엔 보이고, 자리 잡으면 숨김 (뒤에 겹쳐 보이지 않게)
+                            className={`mosaic-tile${isFeaturedColumn && r === featuredRow + PAD ? " is-under-featured" : ""}`}
+                          >
+                            {colors.map((hex, i) => (
+                              <span key={i} className="mosaic-color" style={{ backgroundColor: hex }} />
+                            ))}
+                          </div>
+                        ))}
+                    </div>
+                );
+            })}
+        </div>
 
       {featured && (
         <div

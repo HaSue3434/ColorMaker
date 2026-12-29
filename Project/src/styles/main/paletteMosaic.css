@@ -1,20 +1,18 @@
 
 .palette-mosaic{
     --mosaic-gap: 10px;
-    --mosaic-tile-w: 100px;
+    --mosaic-tile-w: 120px;
     --mosaic-tile-h: 50px;
     --mosaic-radius: 7px;
-    --mosaic-duration: 2s;
-    --mosaic-travel: 3;
+    --mosaic-duration: 1.3s;
+    --mosaic-travel:6;
+    --mosaic-loop-duration: 40s;
     --mosaic-step: calc(var(--mosaic-tile-h) + var(--mosaic-gap));
-
+    --mosaic-ease: cubic-bezier(0.45, 0.05, 0.25, 1);
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    /* 아래로 갈수록 흐려짐 */
-    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
 }
 
 .palette-mosaic .mosaic-grid{
@@ -31,11 +29,34 @@
     flex-direction: column;
     gap: var(--mosaic-gap);
     width: var(--mosaic-tile-w);
-    /* 1열 위로, 2열 아래로, 3열 위로 ... 빠르게 움직이다 멈춤 */
-    animation: mosaic-column-up var(--mosaic-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform;
+    /* 한 세트(복사 전) 높이 = 계속 흐를 때 한 바퀴 거리 */
+    --column-loop: calc(var(--column-rows) * var(--mosaic-step));
+    /*
+      1열 위로, 2열 아래로 ... 빠르게 움직이다 멈춘 뒤(등장)
+      같은 방향으로 계속 천천히 흐름(반복)
+    */
+    animation:
+        mosaic-column-up var(--mosaic-duration) var(--mosaic-ease) var(--mosaic-entry-delay) both,
+        mosaic-loop-up var(--mosaic-loop-duration) linear calc(var(--mosaic-entry-delay) + var(--mosaic-duration)) infinite;
 }
 .palette-mosaic .mosaic-column:nth-child(even){
+    animation-name: mosaic-column-down, mosaic-loop-down;
+}
+/* 강조 팔레트가 있는 열: 등장할 때만 움직이고 그 뒤엔 멈춤 */
+.palette-mosaic .mosaic-column.is-featured-column{
+    animation: mosaic-column-up var(--mosaic-duration) var(--mosaic-ease) var(--mosaic-entry-delay) both;
+}
+.palette-mosaic .mosaic-column.is-featured-column:nth-child(even){
     animation-name: mosaic-column-down;
+}
+@keyframes mosaic-loop-up{
+    from { transform: translateY(0); }
+    to   { transform: translateY(calc(var(--column-loop) * -1)); }
+}
+@keyframes mosaic-loop-down{
+    from { transform: translateY(calc(var(--column-loop) * -1)); }
+    to   { transform: translateY(0); }
 }
 @keyframes mosaic-column-up{
     from { transform: translateY(calc(var(--mosaic-travel) * var(--mosaic-step))); }
@@ -77,7 +98,7 @@
 
 /* 강조 팔레트가 놓이는 칸: 열이 움직이는 동안엔 보이고, 멈추면 숨김 */
 .palette-mosaic .mosaic-tile.is-under-featured{
-    animation: mosaic-hide-under var(--mosaic-duration) step-end forwards;
+    animation: mosaic-hide-under calc(var(--mosaic-entry-delay) + var(--mosaic-duration)) step-end forwards;
 }
 @keyframes mosaic-hide-under{
     from { visibility: visible; }
@@ -85,12 +106,3 @@
 }
 
 /* "동작 줄이기" 설정 사용자는 움직이지 않음 */
-@media (prefers-reduced-motion: reduce){
-    .palette-mosaic .mosaic-column{
-        animation: none;
-    }
-    .palette-mosaic .mosaic-tile.is-under-featured{
-        animation: none;
-        visibility: hidden;
-    }
-}
