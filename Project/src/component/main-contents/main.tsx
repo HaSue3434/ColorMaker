@@ -95,7 +95,6 @@ export default function Main({ palettes: palettesProp }: Props) {
 
                             </div>
 
-                            {/* palette card */}
                             <div className="palettes-container">
                                 
                                 <div className="dimmed"></div>
@@ -103,6 +102,11 @@ export default function Main({ palettes: palettesProp }: Props) {
                                     <PaletteMosaic featured={["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"]} />
                                 </div>
                             </div>
+                        </div>
+                        
+                        {/* palette card */}
+                        <div className="view-palette-card">
+                            
                         </div>
                     </div>
                 </div>
