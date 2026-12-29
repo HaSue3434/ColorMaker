@@ -1,0 +1,34 @@
+.palette-mosaic .mosaic-grid{
+    position: absolute;
+    /* 가장자리 팔레트가 잘려 보이도록 살짝 바깥에서 시작 */
+    top: calc(var(--mosaic-tile-h) * -0.35);
+    left: calc(var(--mosaic-tile-w) * -0.5);
+    display: grid;
+    grid-template-columns: repeat(var(--mosaic-columns), var(--mosaic-tile-w));
+    grid-auto-rows: var(--mosaic-tile-h);
+    gap: var(--mosaic-gap);
+}
+
+.palette-mosaic .mosaic-tile,
+.palette-mosaic .mosaic-featured{
+    display: flex;
+    overflow: hidden;
+    border-radius: var(--mosaic-radius);
+}
+.palette-mosaic .mosaic-color{
+    flex: 1;
+}
+
+.palette-mosaic .mosaic-featured{
+    position: absolute;
+    z-index: 1;
+    width: var(--mosaic-tile-w);
+    height: var(--mosaic-tile-h);
+    /* 격자의 (--spot-col, --spot-row) 칸 위치에 겹쳐 놓기 */
+    top: calc(var(--mosaic-tile-h) * -0.35 + var(--spot-row) * (var(--mosaic-tile-h) + var(--mosaic-gap)));
+    left: calc(var(--mosaic-tile-w) * -0.5 + var(--spot-col) * (var(--mosaic-tile-w) + var(--mosaic-gap)));
+    border: 8px solid #fff;
+    border-radius: calc(var(--mosaic-radius) + 6px);
+    box-shadow: 0 10px 28px rgba(18, 18, 18, 0.22);
+    transform: rotate(var(--spot-tilt)) scale(1.15);
+}

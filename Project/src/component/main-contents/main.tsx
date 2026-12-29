@@ -14,6 +14,7 @@ import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/common/palette_lab.css";
 import "../../styles/common/paletteLoading.css";
+import PaletteMosaic from "./PaletteMosaic";
 
 interface Props {
   /** 직접 넘기면 DB 대신 이 목록을 사용 (테스트용) */
@@ -99,7 +100,7 @@ export default function Main({ palettes: palettesProp }: Props) {
                                 
                                 <div className="dimmed"></div>
                                 <div className="palettes">
-                                    
+                                    <PaletteMosaic featured={["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"]} />
                                 </div>
                             </div>
                         </div>
