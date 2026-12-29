@@ -29,12 +29,15 @@ import type { EditPaletteState } from "../../utils/editPaletteNavigation";
 
 interface PaletteCustomDropdownProps {
   item: PaletteItem;
-  /** 저장(좋아요) 대상 id — 없으면 저장 항목을 숨김 */
+  /** 저장(좋아요) 대상 id — 없으면 저장 항목을 숨김 (예: 일반 사용자의 "내 팔레트") */
   likeId?: string | number;
+  /** 있으면 "팔레트 삭제" 항목이 보임 (색상표 보관소에서만 넘김) */
+  onDelete?: () => void;
+  /** 페이지마다 다른 메뉴를 넣고 싶을 때 (안 넘기면 기본 메뉴) */
   children?: ReactNode;
 }
 
-export default function PaletteCustomDropdown({ item, likeId, children }: PaletteCustomDropdownProps) {
+export default function PaletteCustomDropdown({ item, likeId, onDelete, children }: PaletteCustomDropdownProps) {
     const { isLiked, toggleLike } = useLikes();
     const saved = likeId !== undefined && isLiked(likeId);
 
@@ -44,6 +47,7 @@ export default function PaletteCustomDropdown({ item, likeId, children }: Palett
       const state: EditPaletteState = { colors: item.colors };
       navigate("/create", { state });
     };
+    
   return (
     <Dropdown
       trigger={<CustomPalette />}
@@ -174,24 +178,40 @@ export default function PaletteCustomDropdown({ item, likeId, children }: Palett
             </div>
           </li>
 
-          {likeId !== undefined && (
-            <li
-              className={`depth1 list-comm save${saved ? " is-saved" : ""}`}
-              onClick={() => toggleLike(likeId, item.likes)}
-            >
-              <div className="list">
-                <div className="left">
-                    <div className="icon">
-                        {saved ? <PaletteSaved />:<NonSave />}
+            {likeId !== undefined && (
+              <li
+                className={`depth1 list-comm save${saved ? " is-saved" : ""}`}
+                onClick={() => toggleLike(likeId, item.likes)}
+              >
+                <div className="list">
+                  <div className="left">
+                      <div className="icon">
+                          {saved ? <PaletteSaved />:<NonSave />}
 
-                    </div>
-                    <p className="list-txt">
-                        {saved ? "저장 취소" : "저장"}
-                    </p>
+                      </div>
+                      <p className="list-txt">
+                          {saved ? "저장 취소" : "저장"}
+                      </p>
+                  </div>
                 </div>
-              </div>
-            </li>
-          )}
+              </li>
+            )}
+
+            {onDelete && (
+                <li className="depth1 list-comm remove-depth">
+                    <div className="list remove" role="menuitem" 
+                      onClick={onDelete}>
+                        <div className="left">
+                            <div className="icon">
+                              <ImgSave />
+                            </div>
+                            <p className="list-txt">삭제</p>
+                        </div>
+                    </div>
+                </li>
+            )}
+                
+
         </ul>
       )}
     </Dropdown>

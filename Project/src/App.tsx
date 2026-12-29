@@ -16,14 +16,14 @@ function Layout() {
   const isNotFound = !KNOWN_PATHS.includes(pathname);
 
   return (
-    <section id="center">
-      <Sidebar />
-
-      <div className="container">
-        {!isNotFound && <Header />}
-        <Outlet />
-      </div>
-    </section>
+    <main id="center">
+        <Sidebar />
+    
+        <div className="container">
+          {!isNotFound && <Header />}
+          <Outlet />
+        </div>
+    </main>
   );
 }
 

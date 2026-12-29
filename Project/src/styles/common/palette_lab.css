@@ -2,14 +2,7 @@
     width: 100%;
     margin-top: clamp(60px, 8vw, 80px);
 }
-.palette-lab .curated {
-    padding-bottom: 20px;
-    border-bottom: var(--border-line-white);
-    padding-left: 5px;
-}
-.palette-lab .curated .main-txt {
-    font-size: 20px;
-}
+
 .palette-explore {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

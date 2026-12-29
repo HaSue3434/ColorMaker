@@ -6,15 +6,19 @@ import type { PaletteItem } from "../../api/palettes";
 
 interface PaletteCardProps {
   item: PaletteItem;
+  /** 카드 하단 오른쪽 첫 번째 칸 (좋아요 버튼 / "내 팔레트" 등) */
   badge: ReactNode;
+  /** 편집(custom) 버튼 드롭다운 안에 들어갈 내용 (안 넘기면 기본 메뉴) */
   menu?: ReactNode;
   /** 드롭다운 "저장" 대상 id (없으면 저장 항목 숨김) */
   likeId?: string | number;
+  /** 있으면 드롭다운에 "팔레트 삭제" 표시 (색상표 보관소용) */
+  onDelete?: () => void;
   selected?: boolean;
   onSelect?: () => void;
 }
 
-export default function PaletteCard({ item, badge, menu, likeId, selected = false, onSelect }: PaletteCardProps) {
+export default function PaletteCard({ item, badge, menu, likeId,onDelete, selected = false, onSelect }: PaletteCardProps) {
   const { isCopied, copyHex } = useCopyHex({ resetDelay: 1500 });
 
   return (
@@ -59,7 +63,7 @@ export default function PaletteCard({ item, badge, menu, likeId, selected = fals
         </div>
         <div className="foot-r">
             {badge}
-            <PaletteCustomDropdown item={item} likeId={likeId}>
+            <PaletteCustomDropdown item={item} likeId={likeId} onDelete={onDelete}>
                 {menu}
             </PaletteCustomDropdown>
         </div>

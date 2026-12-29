@@ -84,6 +84,16 @@ function init() {
 }
 
 /**
+ * 좋아요 목록을 DB에서 다시 불러오기 (보관함에서 삭제한 뒤 등)
+ * 휴지통으로 간 좋아요는 "안 누른 상태"로 바뀜
+ */
+export async function reloadLikes() {
+  const userId = state.userId;
+  loadedFor = null;
+  await load(userId);
+}
+
+/**
  * 보관함 내용이 바뀌었다고 알림 (좋아요 외에 보관함에 추가될 때 호출)
  * → 보관소 페이지 / 사이드바 개수가 다시 불러옴
  */

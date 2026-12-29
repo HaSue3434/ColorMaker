@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { fetchCuratedPalettes, type PaletteItem } from "../api/palettes";
 
 type Status = "loading" | "success" | "error";
@@ -35,5 +35,10 @@ export function useCuratedPalettes() {
     };
   }, []);
 
-  return { palettes, status, error };
+  /** 화면에서 팔레트 하나 빼기 (어드민이 삭제했을 때) */
+  const removePalette = useCallback((id: PaletteItem["id"]) => {
+    setPalettes((prev) => prev.filter((p) => p.id !== id));
+  }, []);
+
+  return { palettes, status, error, removePalette };
 }

@@ -10,6 +10,8 @@ export interface LibraryEntry {
   source: "liked" | "created";
   /** 좋아요 버튼이 가리킬 팔레트 (좋아요한 원본) */
   likeId: string;
+  /** curated: 팔레트 모음(메인)의 팔레트 / personal: 사용자가 만든 팔레트 */
+  kind: "curated" | "personal";
   palette: PaletteItem;
 }
 
@@ -30,7 +32,7 @@ export async function fetchLibrary(userId: string): Promise<LibraryEntry[]> {
   const { data, error } = await supabase
     .from("library_items")
     .select(
-      "id, source, liked_palette_id, palette:palettes!library_items_palette_id_fkey(id, name, colors, like_count, palette_tags(tags(name)))"
+      "id, source, liked_palette_id, palette:palettes!library_items_palette_id_fkey(id, kind, name, colors, like_count, palette_tags(tags(name)))"
     )
     .eq("user_id", userId) // 안전장치: RLS 와 별개로 내 것만
     .is("deleted_at", null)
@@ -48,6 +50,7 @@ export async function fetchLibrary(userId: string): Promise<LibraryEntry[]> {
       id: row.id,
       source: row.source,
       likeId: row.liked_palette_id ?? row.palette.id,
+      kind: row.palette.kind ?? "personal",
       palette: toPaletteItem(row.palette),
     };
     const prev = byPalette.get(row.palette.id);
@@ -74,4 +77,24 @@ export async function fetchLibraryCount(userId: string): Promise<number> {
 
   if (error) throw new Error(error.message);
   return new Set((data ?? []).map((row) => row.palette_id)).size;
+}
+
+/**
+ * 보관함에서 팔레트 삭제 (휴지통으로 이동: deleted_at 기록)
+ * 같은 팔레트가 "직접 만듦 + 좋아요"로 두 번 들어있어도 함께 삭제
+ */
+export async function trashLibraryPalette(paletteId: string | number, userId: string): Promise<void> {
+  if (!supabase) throw new Error("Supabase 연결 설정(.env)이 없습니다.");
+
+  const now = new Date().toISOString();
+  const { data, error } = await supabase
+    .from("library_items")
+    .update({ deleted_at: now, updated_at: now })
+    .eq("user_id", userId)
+    .eq("palette_id", String(paletteId))
+    .is("deleted_at", null)
+    .select("id");
+
+  if (error) throw new Error(error.message);
+  if (!data || data.length === 0) throw new Error("삭제할 수 없는 팔레트입니다.");
 }

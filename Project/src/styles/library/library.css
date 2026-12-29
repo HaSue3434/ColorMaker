@@ -15,11 +15,12 @@
     margin-top: 90px !important;
 }
 .my-palette{
-    background: #16AA2715 !important;
+    background: #e9feef !important;
+    padding: 0px 12px !important;
     pointer-events: none;
 }
 .my-palette .my-palette-txt{
     font-size: var(--small-font);
     font-weight: var(--font-weight-medium);
-    color: #2E805A;
+    color: #21af55;
 }

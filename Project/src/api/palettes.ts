@@ -14,6 +14,7 @@ export interface PaletteItem {
 /** palettes 테이블에서 받아오는 행 */
 export interface PaletteRow {
   id: string;
+  kind?: "curated" | "personal";
   name: string;
   colors: { key: string; hex: string; alpha: number }[];
   like_count: number;
@@ -106,4 +107,19 @@ export async function createPersonalPalette(input: NewPaletteInput): Promise<str
   });
   if (error) throw new Error(error.message);
   return data as string;
+}
+
+/**
+ * 어드민: 팔레트 모음의 팔레트를 DB에서 완전히 삭제
+ * (연결된 카테고리, 모든 사용자의 보관함 항목도 함께 삭제됨)
+ */
+export async function deleteCuratedPalette(id: string | number): Promise<void> {
+  const { data, error } = await requireClient()
+    .from("palettes")
+    .delete()
+    .eq("id", String(id))
+    .eq("kind", "curated")
+    .select("id");
+  if (error) throw new Error(error.message);
+  if (!data || data.length === 0) throw new Error("삭제할 수 없는 팔레트입니다. (관리자만 삭제 가능)");
 }

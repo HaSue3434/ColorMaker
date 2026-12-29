@@ -1,32 +1,28 @@
 :root {
     
     --init-padding: 110px 35px;
-    --main-background: #fafafa;
-    --sub-background: #181818;
-    --color: #272727;
-    --sub-color: #828282;
-    --black-color: #28282A;
-    --point: #E46344;
-    --sub-point: #AC1DFF;
-    --white-color: #f9f9f9;
-    --large-font: 18px;
-    --medium-font: 15px;
-    --small-font: 14px;
-    --button-hover:#CC5235;
-    --button-height: 35px;
 
-    --border-line-dark: 1px solid #424242;
-    --border-line-white: 1px solid #eaeaea;
-    --letter-spacing: -0.1px;
-    --color-white: #f9f9f9;
-    --common-radius: 10px;
-    
+
+    /*color*/
+    --black-color: #272727;
+    --white-color: #fafafa;
+    --sub-color: #6d6d6d;
+
+
+    /*transition*/
     --common-trans: all 0.1s ease-in-out;
     --card-trans: all 0.1s ease-in-out;
-    --font-weight-medium: 500;
-    --font-weight-bold: 800;
+
+    /*layout*/
     --container-width: 1480px;
     --side-width:280px;
+
+    /*border*/
+    --border-line-dark: 1px solid #424242;
+    --border-line-white: 1px solid #eaeaea;
+
+    --common-radius: 10px;
+    
     --gap-box: 25px;
     --box-padding: 20px;
     --box-gap:15px;
@@ -37,6 +33,29 @@
     --tag-bg-color:#f1f1f1;
     --tag-border-radius:7px;
     --tag-padding:8px 12px;
+
+    /*font*/
+
+    --section-title: 36px;
+    --large-font: 18px;
+    --medium-font: 15px;
+    --small-font: 14px;
+
+    --letter-spacing: -0.1px;
+    --letter-spacing-title: -0.3px;
+    --font-weight-medium: 500;
+    --font-weight-bold: 800;
+
+    /*branding*/
+    --main-background: #fafafa;
+    --sub-background: #181818;
+    --point: #E46344;
+    --sub-point: #AC1DFF;
+    --divider: #eaeaea;
+
+
+    /*button*/
+    --button-height: 35px;
 }
 
 * {
