@@ -14,7 +14,7 @@ import PageLoader from "./component/common/PageLoader";
 
 import "./common.css";
 
-const KNOWN_PATHS = ["/", "/library", "/create"];
+const KNOWN_PATHS = ["/", "/library", "/create","/gradients"];
 
 /** 페이지마다 바뀌는 부분: 헤더 + 본문 */
 function Layout() {

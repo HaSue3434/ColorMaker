@@ -1,9 +1,122 @@
+import { useMemo, useState } from "react";
+import "../../common.css";
+import "../../styles/gradients/gradients.css";
 
+/** 그라디언트 색 지점 */
+interface GradientStop {
+  color: string;    // #RRGGBB
+  position: number; // 0 ~ 100 (%)
+}
 
-export default function GradientMaker(){
-    return(
-        <>
-            
-        </>
-    )
+type GradientType = "linear" | "radial" | "conic";
+type RadialShape = "circle" | "ellipse";
+
+interface GradientOptions {
+  type: GradientType;
+  angle: number;       // linear 방향 / conic 시작 각도 (deg)
+  shape: RadialShape;  // radial 모양
+  centerX: number;     // radial / conic 중심 X (%)
+  centerY: number;     // radial / conic 중심 Y (%)
+}
+
+const STEP_COUNT = 8;
+
+const hexToRgb = (hex: string) => {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+const rgbToHex = (rgb: number[]) =>
+  "#" + rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
+
+const sortStops = (stops: GradientStop[]) => [...stops].sort((a, b) => a.position - b.position);
+
+/** 0~100 위치의 색을 그라디언트에서 계산 */
+function colorAt(stops: GradientStop[], position: number) {
+  const sorted = sortStops(stops);
+  if (position <= sorted[0].position) return sorted[0].color;
+  const last = sorted[sorted.length - 1];
+  if (position >= last.position) return last.color;
+
+  for (let i = 0; i < sorted.length - 1; i++) {
+    const a = sorted[i];
+    const b = sorted[i + 1];
+    if (position >= a.position && position <= b.position) {
+      const t = (position - a.position) / (b.position - a.position || 1);
+      const ca = hexToRgb(a.color);
+      const cb = hexToRgb(b.color);
+      return rgbToHex(ca.map((v, k) => v + (cb[k] - v) * t));
+    }
+  }
+  return last.color;
+}
+
+/** 종류별 CSS 그라디언트 문자열 */
+function buildGradient(stops: GradientStop[], o: GradientOptions) {
+  const list = sortStops(stops)
+    .map((s) => `${s.color} ${s.position}%`)
+    .join(", ");
+  const at = `at ${o.centerX}% ${o.centerY}%`;
+
+  switch (o.type) {
+    case "radial":
+      return `radial-gradient(${o.shape} ${at}, ${list})`;
+    case "conic":
+      return `conic-gradient(from ${o.angle}deg ${at}, ${list})`;
+    case "linear":
+    default:
+      return `linear-gradient(${o.angle}deg, ${list})`;
+  }
+}
+
+export default function GradientMaker() {
+  const [stops] = useState<GradientStop[]>([
+    { color: "#E46344", position: 0 },
+    { color: "#AC1DFF", position: 100 },
+  ]);
+
+  const [options, setOptions] = useState<GradientOptions>({
+    type: "linear",
+    angle: 90,
+    shape: "circle",
+    centerX: 50,
+    centerY: 50,
+  });
+
+  const updateOption = <K extends keyof GradientOptions>(key: K, value: GradientOptions[K]) =>
+    setOptions((prev) => ({ ...prev, [key]: value }));
+
+  const gradient = useMemo(() => buildGradient(stops, options), [stops, options]);
+
+  // 처음 색 ~ 끝 색을 8단계로 나눔
+  const steps = useMemo(
+    () =>
+      Array.from({ length: STEP_COUNT }, (_, i) =>
+        colorAt(stops, (i / (STEP_COUNT - 1)) * 100)
+      ),
+    [stops]
+  );
+
+  return (
+    <>
+      <div className="main-container">
+        <div className="wrap">
+            <div className="gradient-maker">
+
+                {/* left */}
+                <div className="view-gradient">
+                    <div className="gradient" style={{ background: gradient }}></div>
+                    <div className="gradient-step">
+                      {steps.map((color, i) => (
+                        <div key={i} className="step" style={{ background: color }}></div>
+                      ))}
+                    </div>
+                </div>
+                {/* right */}
+                <div className="gradient-controller"></div>
+            </div>
+        </div>
+      </div>
+    </>
+  );
 }

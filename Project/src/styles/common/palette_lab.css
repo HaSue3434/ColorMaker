@@ -7,7 +7,6 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(8px, 1.3vw, 20px);
-    margin-top: 20px;
 }
 
 /* 카드 전체 컨테이너: width와 height가 처음부터 1:1 비율로 함께 축소 */

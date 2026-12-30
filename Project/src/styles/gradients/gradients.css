@@ -1,0 +1,53 @@
+.main-container{
+    padding: var(--init-padding);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.main-container > .wrap{
+    width: 100%;
+    max-width: var(--container-width);
+    height: 100px;
+}
+.main-container > .wrap .gradient-maker{
+    padding: 25px;
+    background: #fff;
+    border-radius:  calc(var(--container-radius) + 5px);
+    display: flex;
+    gap: 25px;
+    border: var(--border-line-white);
+}
+.main-container > .wrap .gradient-maker .view-gradient{
+    width: 100%;
+    height: 100%;
+    max-width: 910px;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient{
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    border-radius: 15px;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step{
+    display: flex;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step{
+    min-height: 100px;
+    width: 100%;
+    height: 100%;
+    background: red;
+    margin-top: 16px;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step:first-child{
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step:last-child{
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+/*gradient controller*/
+.main-container > .wrap .gradient-maker .gradient-controller{
+    
+}
