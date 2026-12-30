@@ -51,7 +51,7 @@ export function randomPalette(): string[] {
         : [base, base + 40, base + 160, base + 200, base + 20];
 
     // 진한 색 → 밝은 색 순으로 명도를 퍼뜨림 (팔레트처럼 보이게)
-    const lightness = [rand(58, 88), rand(52, 52), rand(52, 63), rand(63, 75), rand(12, 88)];
+    const lightness = [rand(38, 88), rand(52, 52), rand(52, 63), rand(63, 75), rand(12, 88)];
     if (Math.random() < 0.5) lightness.reverse();
     return hues.map((h, i) => {
       const hue = wrapHue(h + rand(-6, 6));

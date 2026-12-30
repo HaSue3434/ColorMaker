@@ -14,7 +14,15 @@ import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/common/palette_lab.css";
 import "../../styles/common/paletteLoading.css";
+import "../../styles/main/paletteViewCard.css";
 import PaletteMosaic from "./PaletteMosaic";
+
+
+// svg 
+import More from "../../assets/Icons/custom.svg?react"
+import Heart from "../../assets/Icons/non_clicked_ht.svg?react"
+import Art from "../../assets/vector/art.svg?react"
+
 
 interface Props {
   /** 직접 넘기면 DB 대신 이 목록을 사용 (테스트용) */
@@ -106,7 +114,33 @@ export default function Main({ palettes: palettesProp }: Props) {
                         
                         {/* palette card */}
                         <div className="view-palette-card">
-                            
+                            <div className="view-wrap m-background"
+                            style={{background:"#fafafa"}}>
+                                <div className="art">
+                                    <Art/>
+                                </div>
+                                <div className="floor sub-background"
+                                style={{background:"#272727"}}>
+                                    <div className="palette-infor">
+                                        <p className="palette-name">Palette name</p>
+                                        <div className="palette-tag">
+                                            <span>Palette tag</span>
+                                            <span>Palette tag</span>
+                                            <span>Palette tag</span>
+                                        </div>
+                                    </div>
+                                    <div className="btn-group">
+                                        <div className="like-btn btn">
+                                            <Heart/>
+                                            <span className="like-cnt">1</span>
+                                        </div>
+                                        <div className="more-btn btn">
+                                            <More/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
                         </div>
                     </div>
                 </div>

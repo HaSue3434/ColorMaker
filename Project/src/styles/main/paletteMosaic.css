@@ -1,75 +1,44 @@
-
 .palette-mosaic{
     --mosaic-gap: 10px;
     --mosaic-tile-w: 120px;
-    --mosaic-tile-h: 50px;
-    --mosaic-radius: 7px;
-    --mosaic-duration: 1.3s;
-    --mosaic-travel:6;
-    --mosaic-loop-duration: 40s;
+    --mosaic-tile-h: 54px;
+    --mosaic-radius: 12px;
+    --mosaic-featured-w: 140px;
+    --mosaic-featured-h: 77px;
     --mosaic-step: calc(var(--mosaic-tile-h) + var(--mosaic-gap));
-    --mosaic-ease: cubic-bezier(0.45, 0.05, 0.25, 1);
+
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
+    /* 아래로 갈수록 흐려짐 */
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
 }
 
 .palette-mosaic .mosaic-grid{
     position: absolute;
-    /* 가장자리 팔레트가 잘려 보이도록 살짝 바깥에서 시작 + 위쪽 여분 칸만큼 더 위에서 */
-    top: calc(var(--mosaic-tile-h) * -0.35 - var(--mosaic-pad) * var(--mosaic-step));
+    /* 가장자리 팔레트가 잘려 보이도록 살짝 바깥에서 시작 */
+    top: calc(var(--mosaic-tile-h) * -0.35);
     left: calc(var(--mosaic-tile-w) * -0.5);
     display: flex;
     gap: var(--mosaic-gap);
 }
 
 .palette-mosaic .mosaic-column{
-    display: flex;
-    flex-direction: column;
-    gap: var(--mosaic-gap);
+    position: relative;
+    flex: none;
     width: var(--mosaic-tile-w);
     will-change: transform;
-    /* 한 세트(복사 전) 높이 = 계속 흐를 때 한 바퀴 거리 */
-    --column-loop: calc(var(--column-rows) * var(--mosaic-step));
-    /*
-      1열 위로, 2열 아래로 ... 빠르게 움직이다 멈춘 뒤(등장)
-      같은 방향으로 계속 천천히 흐름(반복)
-    */
-    animation:
-        mosaic-column-up var(--mosaic-duration) var(--mosaic-ease) var(--mosaic-entry-delay) both,
-        mosaic-loop-up var(--mosaic-loop-duration) linear calc(var(--mosaic-entry-delay) + var(--mosaic-duration)) infinite;
-}
-.palette-mosaic .mosaic-column:nth-child(even){
-    animation-name: mosaic-column-down, mosaic-loop-down;
-}
-/* 강조 팔레트가 있는 열: 등장할 때만 움직이고 그 뒤엔 멈춤 */
-.palette-mosaic .mosaic-column.is-featured-column{
-    animation: mosaic-column-up var(--mosaic-duration) var(--mosaic-ease) var(--mosaic-entry-delay) both;
-}
-.palette-mosaic .mosaic-column.is-featured-column:nth-child(even){
-    animation-name: mosaic-column-down;
-}
-@keyframes mosaic-loop-up{
-    from { transform: translateY(0); }
-    to   { transform: translateY(calc(var(--column-loop) * -1)); }
-}
-@keyframes mosaic-loop-down{
-    from { transform: translateY(calc(var(--column-loop) * -1)); }
-    to   { transform: translateY(0); }
-}
-@keyframes mosaic-column-up{
-    from { transform: translateY(calc(var(--mosaic-travel) * var(--mosaic-step))); }
-    to   { transform: translateY(0); }
-}
-@keyframes mosaic-column-down{
-    from { transform: translateY(calc(var(--mosaic-travel) * var(--mosaic-step) * -1)); }
-    to   { transform: translateY(0); }
 }
 
+/* 보이는 칸만 만들어지므로 각 칸은 자기 번호(--row) 위치에 직접 놓임 */
 .palette-mosaic .mosaic-tile{
+    position: absolute;
+    left: 0;
+    top: calc(var(--row) * var(--mosaic-step));
+    width: 100%;
     height: var(--mosaic-tile-h);
-    flex: none;
 }
 .palette-mosaic .mosaic-tile,
 .palette-mosaic .mosaic-featured{
@@ -84,25 +53,13 @@
 .palette-mosaic .mosaic-featured{
     position: absolute;
     z-index: 1;
-    width: 140px;
-    height: 77px;
-    /* 격자의 (--spot-col, --spot-row) 칸 위치에 겹쳐 놓기 */
-    top: calc(var(--mosaic-tile-h) * -0.35 + var(--spot-row) * var(--mosaic-step));
-    left: calc(var(--mosaic-tile-w) * -0.5 + var(--spot-col) * (var(--mosaic-tile-w) + var(--mosaic-gap)));
+    width: var(--mosaic-featured-w);
+    height: var(--mosaic-featured-h);
+    /* 격자의 (--spot-col, --spot-row) 칸 가운데에 놓기 */
+    top: calc(var(--mosaic-tile-h) * -0.35 + var(--spot-row) * var(--mosaic-step) + var(--mosaic-tile-h) / 2);
+    left: calc(var(--mosaic-tile-w) * -0.5 + var(--spot-col) * (var(--mosaic-tile-w) + var(--mosaic-gap)) + var(--mosaic-tile-w) / 2);
     border: 8px solid #fff;
     border-radius: calc(var(--mosaic-radius) + 6px);
     box-shadow: 0 10px 28px rgba(18, 18, 18, 0.22);
-    /* 다른 팔레트보다 1.3배 크게 */
-    transform: rotate(var(--spot-tilt));
+    transform: translate(-50%, -50%) rotate(var(--spot-tilt));
 }
-
-/* 강조 팔레트가 놓이는 칸: 열이 움직이는 동안엔 보이고, 멈추면 숨김 */
-.palette-mosaic .mosaic-tile.is-under-featured{
-    animation: mosaic-hide-under calc(var(--mosaic-entry-delay) + var(--mosaic-duration)) step-end forwards;
-}
-@keyframes mosaic-hide-under{
-    from { visibility: visible; }
-    to   { visibility: hidden; }
-}
-
-/* "동작 줄이기" 설정 사용자는 움직이지 않음 */

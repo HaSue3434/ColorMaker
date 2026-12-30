@@ -170,7 +170,7 @@
 }
 /* palette collection*/
 .main-container > .wrap .palette-lab.section-margin{
-    margin-top: var(--section-margin) !important;
+    margin-top: 165px !important;
 }
 .main-container > .wrap .palette-lab > .curated{
     padding-left: 5px; 

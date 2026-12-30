@@ -27,7 +27,7 @@
 
     /*radius*/
     --common-radius: 10px;
-    --btn-radius: 8px;
+    --btn-radius: 7px;
     --container-radius: 15px;
 
 
@@ -98,6 +98,7 @@ button {
 svg{
     display: flex;
     align-items: center;
+    justify-content: center;
 }
 a{
     text-decoration: none;
