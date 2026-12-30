@@ -13,6 +13,9 @@ import { gsap } from "gsap";
 import { whenPageRevealed } from "../../utils/pageLoaded";
 import { harmonyPalette } from "../../utils/harmonyPalette";
 import PaletteCustomDropdown from "../common/PaletteCustomDropdown";
+import PaletteLoading from "../common/PaletteLoading";
+import { debugLoading } from "../../utils/debugLoading";
+
 import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/common/palette_lab.css";
@@ -33,9 +36,9 @@ interface Props {
 
 export default function Main({ palettes: palettesProp }: Props) {
     // 팔레트 모음: Supabase palettes 테이블 (kind = 'curated')
-    const { palettes: dbPalettes, status, error, removePalette } = useCuratedPalettes();
+    const { palettes: dbPalettes, status, removePalette } = useCuratedPalettes();
     const { isAdmin } = useAuth();
-
+    
     const [selectedId, setSelectedId] = useState<string | number | null | undefined>(undefined);
     const [pickedColors, setPickedColors] = useState(DEFAULT_VIEW_COLORS);
 
@@ -112,14 +115,8 @@ export default function Main({ palettes: palettesProp }: Props) {
       tags: [],
       likes: 0,
     };
-    const statusMessage =
-      !palettesProp && status === "loading"
-        ? "팔레트를 불러오는 중입니다…"
-        : !palettesProp && status === "error"
-        ? `팔레트를 불러오지 못했습니다. (${error})`
-        : palettes.length === 0
-        ? "There are no palettes registered yet."
-        : null;
+    // const isLoading = !palettesProp && status === "loading";
+    const isLoading = debugLoading || (!palettesProp && status === "loading");
 
     return (
       <>
@@ -220,34 +217,37 @@ export default function Main({ palettes: palettesProp }: Props) {
                 {/* other palettes */}
                 <section className="palette-lab section-margin">
                     <div className="curated">
-                          <h3 className="main-txt">Palette Collection</h3>
-                          <p className="sub-txt">The right palette sets the mood and keeps your design readable.</p>
-                          <p className="sub-txt">Click any palette to see it come to life in real time.</p>
+                        <h3 className={`main-txt`}> Palette Collection</h3>
+                        <p className="sub-txt">The right palette sets the mood and keeps your design readable.</p>
+                        <p className="sub-txt">Click any palette to see it come to life in real time.</p>
                     </div>
 
-                    {statusMessage && <p className="palette-status">{statusMessage}</p>}
-
-                    <div className="palette-explore">
-                      {palettes.map((item) => (
-                        <PaletteCard
-                          key={item.id}
-                          item={item}
-                          likeId={item.id}
-                          selected={activeId === item.id}
-                          onSelect={() => {
-                            setSelectedId(item.id);
-                            setPickedColors(item.colors);
-                          }}
-                          onDelete={isAdmin ? () => handleAdminDelete(item) : undefined}
-                          badge={
-                            <LikeButton
-                              id={item.id}
-                              likes={item.likes}
-                              className="custom btn foot-box"
-                            />
-                          }
-                        />
-                      ))}
+                    
+                    <div className={`palette-explore ${isLoading ? "loading-explore":""}`}>
+                      {isLoading ? (
+                        <PaletteLoading />
+                      ) : (
+                        palettes.map((item) => (
+                          <PaletteCard
+                            key={item.id}
+                            item={item}
+                            likeId={item.id}
+                            selected={activeId === item.id}
+                            onSelect={() => {
+                              setSelectedId(item.id);
+                              setPickedColors(item.colors);
+                            }}
+                            onDelete={isAdmin ? () => handleAdminDelete(item) : undefined}
+                            badge={
+                              <LikeButton
+                                id={item.id}
+                                likes={item.likes}
+                                className="custom btn foot-box"
+                              />
+                            }
+                          />
+                        ))
+                      )}
                     </div>
                 </section>
                 {/* other palettes */}

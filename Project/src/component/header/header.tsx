@@ -26,7 +26,6 @@ function parseCompletedHexColor(raw: string): string | null {
 }
 
 export default function Header() {
-  // 검색 드롭다운: 닫혀 있을 때는 요소가 아예 없고, 열 때 새로 생김 (애니메이션은 header.css 주석 참고)
   const {
     ref: searchDropdownRef,
     isMounted: isSearchDropdownMounted,
@@ -41,7 +40,7 @@ export default function Header() {
   const [hasHorizontalScrollbar, setHasHorizontalScrollbar] = useState(false);
 
   const containHeaderRef = useRef<HTMLDivElement>(null);
-  // .contain-header 높이 애니메이션: 안쪽 내용 높이를 재서 px 로 넣음 (height: auto 는 transition 불가)
+  
   const containInnerRef = useRef<HTMLDivElement>(null);
   const [containHeight, setContainHeight] = useState<number | null>(null);
   const searchFormRef = useRef<HTMLFormElement>(null);

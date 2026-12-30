@@ -19,7 +19,7 @@ export default function Sidebar() {
   const libraryCount = useLibraryCount(); // 색상표 보관소에 보관된 팔레트 수
   const isLibrary = pathname === "/library";
   const isTrend = pathname === "/";
-  const isGradient = pathname === "/gradient";
+  const isGradient = pathname === "/gradients";
   const isEdit = pathname === "/edit";
 
   return (
