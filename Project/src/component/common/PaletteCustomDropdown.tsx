@@ -35,9 +35,16 @@ interface PaletteCustomDropdownProps {
   onDelete?: () => void;
   /** 페이지마다 다른 메뉴를 넣고 싶을 때 (안 넘기면 기본 메뉴) */
   children?: ReactNode;
+  triggerClassName: string;
 }
 
-export default function PaletteCustomDropdown({ item, likeId, onDelete, children }: PaletteCustomDropdownProps) {
+export default function PaletteCustomDropdown({ 
+    item, 
+    likeId, 
+    onDelete, 
+    children, 
+    triggerClassName = "custom btn foot-box" }: PaletteCustomDropdownProps) {
+
     const { isLiked, toggleLike } = useLikes();
     const saved = likeId !== undefined && isLiked(likeId);
 
@@ -51,7 +58,7 @@ export default function PaletteCustomDropdown({ item, likeId, onDelete, children
   return (
     <Dropdown
       trigger={<CustomPalette />}
-      triggerClassName="custom btn foot-box"
+      triggerClassName={triggerClassName}
       label={`${item.paletteName} 메뉴`}
     >
       {children ?? (

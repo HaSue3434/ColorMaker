@@ -92,6 +92,7 @@
     width: 25px;
     height: 25px;
     border-radius: 50%;
+    transition: var(--common-trans);
 }
 .main-container > .wrap .palette-main .right .palette-view .view-side-penel .ui-profile .vector-rect{
     display: flex;
@@ -125,8 +126,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: var(--point);
     border-radius: 5px;
+    transition: var(--common-trans);
 }
 .main-container > .wrap .palette-main .right .palette-view .view-side-penel .ui-side-tab .rect-tab .in-rect{
     width: 50%;
@@ -188,6 +189,12 @@
     font-size: var(--large-font);
     line-height: 1.2;
     letter-spacing: var(--letter-spacing);
+}
+.main-container > .wrap .palette-card{
+    margin-top: 20px;
+    height: 100%;
+    border-radius: var(--card-radius);
+    border: var(--border-line-white);
 }
 
 /*hover event*/

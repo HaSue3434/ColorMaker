@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useRef, useLayoutEffect, useState, type CSSProperties } from "react";
 import LikeButton from "../common/LikeButton";
 import PaletteCard from "../common/paletteCard";
 import { useCuratedPalettes } from "../../hooks/useCuratedPalette";
@@ -9,7 +9,10 @@ import toast from "react-hot-toast";
 import type { PaletteItem } from "../../api/palettes";
 import { sortByLikes } from "../../utils/Likes";
 import RandomColorTitle from "../common/RandomColorTitle";
-
+import { gsap } from "gsap";
+import { whenPageRevealed } from "../../utils/pageLoaded";
+import { harmonyPalette } from "../../utils/harmonyPalette";
+import PaletteCustomDropdown from "../common/PaletteCustomDropdown";
 import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/common/palette_lab.css";
@@ -17,12 +20,11 @@ import "../../styles/common/paletteLoading.css";
 import "../../styles/main/paletteViewCard.css";
 import PaletteMosaic from "./PaletteMosaic";
 
+// svg
+import Art from "../../assets/vector/art.svg?react";
 
-// svg 
-import More from "../../assets/Icons/custom.svg?react"
-import Heart from "../../assets/Icons/non_clicked_ht.svg?react"
-import Art from "../../assets/vector/art.svg?react"
-
+/** 처음 보여줄 색: 메인 배경, 서브 배경, 포인트, 서브 포인트, 윤곽선 */
+const DEFAULT_VIEW_COLORS = ["#fafafa", "#272727", "#E46344", "#AC1DFF", "#eaeaea"];
 
 interface Props {
   /** 직접 넘기면 DB 대신 이 목록을 사용 (테스트용) */
@@ -33,6 +35,40 @@ export default function Main({ palettes: palettesProp }: Props) {
     // 팔레트 모음: Supabase palettes 테이블 (kind = 'curated')
     const { palettes: dbPalettes, status, error, removePalette } = useCuratedPalettes();
     const { isAdmin } = useAuth();
+
+    const [selectedId, setSelectedId] = useState<string | number | null | undefined>(undefined);
+    const [pickedColors, setPickedColors] = useState(DEFAULT_VIEW_COLORS);
+
+
+    const viewCardRef = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+      const card = viewCardRef.current;
+      if (!card) return;
+      let tween: gsap.core.Tween | undefined;
+      let cancelled = false;
+
+      // 그리기 전에 아래로 내려 두고 숨김
+      gsap.set(card, { autoAlpha: 0, y: 20, x: 20 });
+
+      whenPageRevealed().then(() => {
+        if (cancelled) return;
+        tween = gsap.to(card, {
+          autoAlpha: 1,
+          y: 0,
+          x: 0,
+          duration: 1,
+          delay: 0.3,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+        });
+      });
+
+      return () => {
+        cancelled = true;
+        tween?.kill();
+        gsap.set(card, { clearProps: "transform,opacity,visibility" });
+      };
+    }, []);
 
     // 어드민만: 팔레트 모음에서 완전히 삭제 (DB 삭제 → 모든 사용자의 보관함에서도 사라짐)
     const handleAdminDelete = async (item: PaletteItem) => {
@@ -52,13 +88,37 @@ export default function Main({ palettes: palettesProp }: Props) {
       () => sortByLikes(palettesProp ?? dbPalettes, (p) => p.likes),
       [palettesProp, dbPalettes]
     );
+
+    const firstPalette = palettes[0];
+    const activeId = selectedId === undefined ? firstPalette?.id ?? null : selectedId;
+    const viewColors =
+      selectedId === undefined ? firstPalette?.colors ?? DEFAULT_VIEW_COLORS : pickedColors;
+    const [bg, subBg, point, subPoint, border] = viewColors;
+
+    // <Art/> 안에서 쓸 색 (art.svg 의 fill 을 var(--view-…) 로 바꾸면 같이 바뀜)
+    const viewVars = {
+      "--view-bg": bg,
+      "--view-sub-bg": subBg,
+      "--view-point": point,
+      "--view-sub-point": subPoint,
+      "--view-border": border,
+    } as CSSProperties;
+    const activePalette = palettes.find((p) => p.id === activeId);
+
+    const viewItem: PaletteItem = activePalette ?? {
+      id: "shuffle",
+      colors: viewColors,
+      paletteName: "Shuffled Palette",
+      tags: [],
+      likes: 0,
+    };
     const statusMessage =
       !palettesProp && status === "loading"
         ? "팔레트를 불러오는 중입니다…"
         : !palettesProp && status === "error"
         ? `팔레트를 불러오지 못했습니다. (${error})`
         : palettes.length === 0
-        ? "아직 등록된 팔레트가 없습니다."
+        ? "There are no palettes registered yet."
         : null;
 
     return (
@@ -66,7 +126,7 @@ export default function Main({ palettes: palettesProp }: Props) {
         <div className="main-container">
             <div className="wrap">
                 {/* main */}
-                <div className="palette-main">  
+                <div className="palette-main">
                     <div className="left flex">
                         <div className="title-group">
                             <RandomColorTitle
@@ -81,7 +141,15 @@ export default function Main({ palettes: palettesProp }: Props) {
                         </div>
                         <div className="btn-group">
                             <div className="btn this-edit"><p>Edit this Palette</p></div>
-                            <div className="btn shuffle"><p>Shuffle</p></div>
+                            <div
+                              className="btn shuffle"
+                              onClick={() => {
+                                setSelectedId(null); // 팔레트 모음 선택 해제
+                                setPickedColors(harmonyPalette());
+                              }}
+                            >
+                              <p>Shuffle</p>
+                            </div>
                         </div>
                     </div>
                     <div className="right flex">
@@ -89,7 +157,7 @@ export default function Main({ palettes: palettesProp }: Props) {
                             <div className="view-side-penel">
                                 <div className="ui ui-profile">
                                     <div className="vector-profile sub-point"
-                                    style={{background:"#AA1EFF"}}></div>
+                                    style={{ background: subPoint }}></div>
                                     <div className="vector-rect">
                                         <div className="rect rect1"></div>
                                         <div className="rect rect2"></div>
@@ -97,30 +165,31 @@ export default function Main({ palettes: palettesProp }: Props) {
                                 </div>
 
                                 <div className="ui ui-side-tab">
-                                    <div className="rect-tab"><div className="in-rect"></div></div>
+                                    <div className="rect-tab"
+                                    style={{background: point}}><div className="in-rect"></div></div>
                                     <div className="rect"></div>
                                 </div>
 
                             </div>
 
                             <div className="palettes-container">
-                                
+
                                 <div className="dimmed"></div>
                                 <div className="palettes">
-                                    <PaletteMosaic featured={["#F4F4F4", "#181818", "#E46344", "#AC1DFF", "#E4E4E4"]} />
+                                    <PaletteMosaic featured={viewColors} />
                                 </div>
                             </div>
                         </div>
-                        
+
                         {/* palette card */}
-                        <div className="view-palette-card">
+                        <div className="view-palette-card" ref={viewCardRef} style={viewVars}>
                             <div className="view-wrap m-background"
-                            style={{background:"#fafafa"}}>
+                            style={{ background: bg }}>
                                 <div className="art">
                                     <Art/>
                                 </div>
                                 <div className="floor sub-background"
-                                style={{background:"#272727"}}>
+                                style={{ background: subBg }}>
                                     <div className="palette-infor">
                                         <p className="palette-name">Palette name</p>
                                         <div className="palette-tag">
@@ -130,16 +199,20 @@ export default function Main({ palettes: palettesProp }: Props) {
                                         </div>
                                     </div>
                                     <div className="btn-group">
-                                        <div className="like-btn btn">
-                                            <Heart/>
-                                            <span className="like-cnt">1</span>
-                                        </div>
-                                        <div className="more-btn btn">
-                                            <More/>
-                                        </div>
+                                        <PaletteCustomDropdown
+                                            item={viewItem}
+                                            likeId={activePalette?.id}
+                                            triggerClassName="more-btn btn"
+                                        />
                                     </div>
                                 </div>
-
+                                <div className="color-palette">
+                                    <div className="background color" style={{ background: bg }}></div>
+                                    <div className="sub-background color" style={{ background: subBg }}></div>
+                                    <div className="point color" style={{ background: point }}></div>
+                                    <div className="sub-point color" style={{ background: subPoint }}></div>
+                                    <div className="border color" style={{ background: border }}></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -160,6 +233,11 @@ export default function Main({ palettes: palettesProp }: Props) {
                           key={item.id}
                           item={item}
                           likeId={item.id}
+                          selected={activeId === item.id}
+                          onSelect={() => {
+                            setSelectedId(item.id);
+                            setPickedColors(item.colors);
+                          }}
                           onDelete={isAdmin ? () => handleAdminDelete(item) : undefined}
                           badge={
                             <LikeButton
@@ -177,4 +255,4 @@ export default function Main({ palettes: palettesProp }: Props) {
         </div>
       </>
     );
-}   
+}

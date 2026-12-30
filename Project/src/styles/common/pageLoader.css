@@ -1,0 +1,46 @@
+/*
+  전체 로딩 화면 (PageLoader 컴포넌트)
+  ※ .page-loader 는 화면 전체를 덮는 틀 — 배경색 정도만 바꾸고 위치 / z-index 는 유지
+     안쪽(.page-loader-inner 아래)은 마음대로 디자인
+*/
+.page-loader{
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+}
+
+/* ───── 여기부터 자유롭게 디자인 ───── */
+.page-loader-inner{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.page-loader-logo{
+    width: 120px;
+    height: auto;
+}
+
+.page-loader-dots{
+    display: flex;
+    gap: 8px;
+}
+.page-loader-dots span{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--point, #E46344);
+    animation: page-loader-bounce 0.9s ease-in-out infinite;
+}
+.page-loader-dots span:nth-child(2){ animation-delay: 0.15s; background: #AC1DFF; }
+.page-loader-dots span:nth-child(3){ animation-delay: 0.3s;  background: #1C86FF; }
+
+@keyframes page-loader-bounce{
+    0%, 80%, 100% { transform: translateY(0);    opacity: 0.4; }
+    40%           { transform: translateY(-10px); opacity: 1; }
+}
