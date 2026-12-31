@@ -6,12 +6,15 @@ import toast from "react-hot-toast";
 import { notifyLibraryChanged, reloadLikes, useLikes } from "../../hooks/useLikes";
 import { fetchLibrary, trashLibraryPalette, type LibraryEntry } from "../../api/library";
 import { deleteCuratedPalette } from "../../api/palettes";
-import { debugLoading } from "../../utils/debugLoading";
+import { debugLoading, debugEmpty } from "../../utils/debugLoading";
+
+
 
 import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/library/library.css";
 import PaletteLoading from "../common/PaletteLoading";
+import LibraryEmpty from "./LibraryEmpty";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -67,53 +70,56 @@ export default function LibraryPage() {
 
     // 처음 불러오는 중인지 (다시 불러올 때는 기존 카드를 그대로 보여줌)
     const firstLoad = Boolean(userId) && status === "idle";
-    const isLoading = debugLoading || authLoading || firstLoad;
+    const isLoading = !debugEmpty && (debugLoading || authLoading || firstLoad);
 
-    const statusMessage = isLoading
+    const isEmpty = debugEmpty || (!isLoading && Boolean(userId) && status === "success" && entries.length === 0);
+    
+    const statusMessage = isLoading || isEmpty
       ? null
       : !userId
       ? "로그인하면 색상표 보관소를 볼 수 있습니다."
-      : status === "success" && entries.length === 0
-      ? "아직 보관한 팔레트가 없습니다."
       : null;
-
-    const visibleEntries = userId ? entries : [];
+    
+    const visibleEntries = userId && !debugEmpty ? entries : [];
 
     return (
       <div className="main-container library-page">
         <div className="wrap">
-          <div className="palette-lab">
-
-            {statusMessage && <p className="palette-status">{statusMessage}</p>}
-
-            <div className={`palette-explore${isLoading ? " loading-explore" : ""}`}>
-              {isLoading ? (
-                <PaletteLoading />
+            <div className="palette-lab">
+              {statusMessage && <p className="palette-status">{statusMessage}</p>}
+                
+              {isEmpty ? (
+                <LibraryEmpty />
               ) : (
-                visibleEntries.map((entry) => (
-                  <PaletteCard
-                    key={entry.id}
-                    item={entry.palette}
-                    likeId={isAdmin || entry.source === "liked" ? entry.likeId : undefined}
-                    onDelete={() => handleDelete(entry)}
-                    badge={
-                      isAdmin || entry.source === "liked" ? (
-                        <LikeButton
-                          id={entry.likeId}
-                          likes={entry.palette.likes}
-                          className="custom btn foot-box"
-                        />
-                      ) : (
-                        <div className="custom btn foot-box my-palette">
-                          <p className="my-palette-txt">내 팔레트</p>
-                        </div>
-                      )
-                    }
-                  />
-                ))
+                <div className={`palette-explore${isLoading ? " loading-explore" : ""}`}>
+                  {isLoading ? (
+                    <PaletteLoading />
+                  ) : (
+                    visibleEntries.map((entry) => (
+                      <PaletteCard
+                        key={entry.id}
+                        item={entry.palette}
+                        likeId={isAdmin || entry.source === "liked" ? entry.likeId : undefined}
+                        onDelete={() => handleDelete(entry)}
+                        badge={
+                          isAdmin || entry.source === "liked" ? (
+                            <LikeButton
+                              id={entry.likeId}
+                              likes={entry.palette.likes}
+                              className="custom btn foot-box"
+                            />
+                          ) : (
+                            <div className="custom btn foot-box my-palette">
+                              <p className="my-palette-txt">내 팔레트</p>
+                            </div>
+                          )
+                        }
+                      />
+                    ))
+                  )}
+                </div>
               )}
             </div>
-          </div>
         </div>
       </div>
     );

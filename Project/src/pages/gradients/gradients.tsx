@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
 import "../../common.css";
 import "../../styles/gradients/gradients.css";
+import "../../styles/gradients/angle.css";
+import toast from "react-hot-toast";
+
 
 /** 그라디언트 색 지점 */
 interface GradientStop {
@@ -70,53 +73,85 @@ function buildGradient(stops: GradientStop[], o: GradientOptions) {
 }
 
 export default function GradientMaker() {
-  const [stops] = useState<GradientStop[]>([
-    { color: "#E46344", position: 0 },
-    { color: "#AC1DFF", position: 100 },
-  ]);
+    const [stops] = useState<GradientStop[]>([
+      { color: "#E46344", position: 0 },
+      { color: "#AC1DFF", position: 100 },
+    ]);
+    const isLight = (hex: string) => {
+        const n = parseInt(hex.replace("#", ""), 16);
+        const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        return (r * 299 + g * 587 + b * 114) / 1000 > 160;
+    };
+    const [options, setOptions] = useState<GradientOptions>({
+      type: "linear",
+      angle: 90,
+      shape: "circle",
+      centerX: 50,
+      centerY: 50,
+    });
 
-  const [options, setOptions] = useState<GradientOptions>({
-    type: "linear",
-    angle: 90,
-    shape: "circle",
-    centerX: 50,
-    centerY: 50,
-  });
+    const updateOption = <K extends keyof GradientOptions>(key: K, value: GradientOptions[K]) =>
+      setOptions((prev) => ({ ...prev, [key]: value }));
 
-  const updateOption = <K extends keyof GradientOptions>(key: K, value: GradientOptions[K]) =>
-    setOptions((prev) => ({ ...prev, [key]: value }));
+    const gradient = useMemo(() => buildGradient(stops, options), [stops, options]);
 
-  const gradient = useMemo(() => buildGradient(stops, options), [stops, options]);
+    // 처음 색 ~ 끝 색을 8단계로 나눔
+    const steps = useMemo(
+      () =>
+        Array.from({ length: STEP_COUNT }, (_, i) =>
+          colorAt(stops, (i / (STEP_COUNT - 1)) * 100)
+        ),
+      [stops]
+    );
 
-  // 처음 색 ~ 끝 색을 8단계로 나눔
-  const steps = useMemo(
-    () =>
-      Array.from({ length: STEP_COUNT }, (_, i) =>
-        colorAt(stops, (i / (STEP_COUNT - 1)) * 100)
-      ),
-    [stops]
-  );
+    const copyHex = async (hex: string) => {
+      try {
+        await navigator.clipboard.writeText(hex);
+        toast.success(`${hex} 복사되었습니다`);
+      } catch {
+        toast.error("복사하지 못했습니다.");
+      }
+    };
 
-  return (
-    <>
-      <div className="main-container">
-        <div className="wrap">
-            <div className="gradient-maker">
+    return (
+      <>
+        <div className="main-container">
+          <div className="wrap">
+              <div className="gradient-maker">
 
-                {/* left */}
-                <div className="view-gradient">
-                    <div className="gradient" style={{ background: gradient }}></div>
-                    <div className="gradient-step">
-                      {steps.map((color, i) => (
-                        <div key={i} className="step" style={{ background: color }}></div>
-                      ))}
-                    </div>
-                </div>
-                {/* right */}
-                <div className="gradient-controller"></div>
-            </div>
+                  {/* left */}
+                  <div className="view-gradient">
+                      <div className="gradient" style={{ background: gradient }}></div>
+                      <div className="gradient-step">
+                          {steps.map((color, i) => (
+                              <div key={i} className="step" style={{ background: color }}  onClick={() => copyHex(color)}>
+                                  <p className="step-hex" style={{ color: isLight(color) ? "#272727" : "#fff" }}>
+                                    {color}
+                                  </p>
+                              </div>
+                          ))}
+                      </div>
+                  </div>
+                  {/* right */}
+                  <div className="gradient-controller">
+
+                        <div className="gradient-types">
+                            <div className="tab-type tab-active">Linear</div>
+                            <div className="tab-type">Radial</div>
+                            <div className="tab-type">Conic</div>
+                        </div>
+
+                        <div className="angle-wrap">
+                            <p className="label">Angle</p>
+                            <div className="controller">
+                                
+                            </div>
+                        </div>
+
+                  </div>
+              </div>
+          </div>
         </div>
-      </div>
-    </>
-  );
+      </>
+    );
 }

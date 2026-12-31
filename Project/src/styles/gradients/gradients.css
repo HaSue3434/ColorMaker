@@ -1,53 +1,102 @@
-.main-container{
-    padding: var(--init-padding);
-    width: 100%;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-}
-.main-container > .wrap{
-    width: 100%;
-    max-width: var(--container-width);
-    height: 100px;
-}
 .main-container > .wrap .gradient-maker{
     padding: 25px;
     background: #fff;
-    border-radius:  calc(var(--container-radius) + 5px);
+    border-radius: calc(var(--container-radius) + 5px);
     display: flex;
     gap: 25px;
     border: var(--border-line-white);
 }
 .main-container > .wrap .gradient-maker .view-gradient{
     width: 100%;
-    height: 100%;
     max-width: 910px;
+    min-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 .main-container > .wrap .gradient-maker .view-gradient .gradient{
+    flex: 1;
     width: 100%;
-    height: 100%;
     min-height: 380px;
     border-radius: 15px;
 }
 .main-container > .wrap .gradient-maker .view-gradient .gradient-step{
     display: flex;
+    border-radius: 15px;
+    overflow: hidden; 
 }
 .main-container > .wrap .gradient-maker .view-gradient .gradient-step .step{
+    flex: 1 1 0;
+    cursor: pointer;
     min-height: 100px;
-    width: 100%;
-    height: 100%;
-    background: red;
-    margin-top: 16px;
+    transition: flex-grow 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step:first-child{
-    border-top-left-radius: 15px;
-    border-bottom-left-radius: 15px;
-}
-.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step:last-child{
-    border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step > .step-hex{
+    font-size: var(--small-font);
+    letter-spacing: var(--letter-spacing);
+    opacity: 0;
+    transition: var(--common-trans);
 }
 /*gradient controller*/
 .main-container > .wrap .gradient-maker .gradient-controller{
+    width: 100%;
+    max-width: 480px;
     
+}
+.main-container > .wrap .gradient-maker .gradient-controller .gradient-types{
+    width: 100%;
+    height: auto;
+    background: var(--btn-color);
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    padding: 6px;
+    cursor: pointer;
+    align-items: center;
+}
+.main-container > .wrap .gradient-maker .gradient-controller .gradient-types .tab-type{
+    width: 100%;
+    padding: 7px 10px;
+    font-size: var(--small-font);
+    border-radius: 7px;
+    text-align: center;
+    font-weight: var(--medium-font);
+    color: #888;
+    font-weight: var(--font-weight-medium);
+}
+.main-container > .wrap .gradient-maker .gradient-controller .gradient-types .tab-type.tab-active{
+    background: #fff;
+    color: var(--black-color);
+}
+.main-container > .wrap .gradient-maker .gradient-controller .label{
+    padding-left: 5px;
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    color: #888;
+}
+.main-container > .wrap .gradient-maker .gradient-controller .controller{
+    margin-top: 16px;
+    width: 100%;
+}
+@media (max-width: 1480px){
+    .main-container > .wrap .gradient-maker{
+        flex-direction: column;
+    }
+    .main-container > .wrap .gradient-maker .view-gradient,
+    .main-container > .wrap .gradient-maker .gradient-controller{
+        max-width: none;
+        min-width: 0;
+        
+    }
+}
+
+/*hover event*/
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step:hover{
+    flex-grow: 1.5;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step:hover > .step-hex{
+    opacity: 1;
 }
