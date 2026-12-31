@@ -6,8 +6,8 @@ import AddStop from "../../assets/icons/Add-stop.svg?react"
 
 export interface GradientStop {
   id: number;
-  color: string;    // #RRGGBB
-  position: number; // 0 ~ 100
+  color: string;    
+  position: number; 
 }
 
 interface ColorStopProps {
@@ -52,65 +52,73 @@ function colorAt(stops: GradientStop[], position: number) {
 }
 
 export default function ColorStop({ stops, onChange, max = 6, min = 2 }: ColorStopProps) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activeId, setActiveId] = useState<number | null>(stops[0]?.id ?? null);
-
-  const trackGradient = `linear-gradient(90deg, ${sortStops(stops)
+    const trackRef = useRef<HTMLDivElement>(null);
+    const [activeId, setActiveId] = useState<number | null>(stops[0]?.id ?? null);
+    const [removingIds, setRemovingIds] = useState<number[]>([]);
+    const remainCount = stops.length - removingIds.length; // 삭제 중인 것 빼고 남은 개수
+    const trackGradient = `linear-gradient(90deg, ${sortStops(stops)
     .map((s) => `${s.color} ${s.position}%`)
     .join(", ")})`;
 
-  const update = (id: number, patch: Partial<GradientStop>) =>
-    onChange(stops.map((s) => (s.id === id ? { ...s, ...patch } : s)));
+    const update = (id: number, patch: Partial<GradientStop>) =>
+      onChange(stops.map((s) => (s.id === id ? { ...s, ...patch } : s)));
 
-  const remove = (id: number) => {
-    if (stops.length <= min) return;
-    const rest = stops.filter((s) => s.id !== id);
-    onChange(rest);
-    if (activeId === id) setActiveId(rest[0].id);
-  };
+// 1) 삭제 시작 → 줄어드는 애니메이션
+    const remove = (id: number) => {
+      if (remainCount <= min || removingIds.includes(id)) return;
+      setRemovingIds((prev) => [...prev, id]);
+    };
 
-  const add = (position?: number) => {
-    if (stops.length >= max) return;
-    let pos = position;
-    if (pos === undefined) {
-      // 가장 넓은 구간 가운데에 추가
-      const s = sortStops(stops);
-      let gap = -1;
-      for (let i = 0; i < s.length - 1; i++) {
-        const g = s[i + 1].position - s[i].position;
-        if (g > gap) {
-          gap = g;
-          pos = (s[i].position + s[i + 1].position) / 2;
+    // 2) 애니메이션 끝나면 실제로 삭제
+    const finishRemove = (id: number) => {
+      const rest = stops.filter((s) => s.id !== id);
+      onChange(rest);
+      setRemovingIds((prev) => prev.filter((x) => x !== id));
+      if (activeId === id) setActiveId(rest[0]?.id ?? null);
+    };
+
+    const add = (position?: number) => {
+      if (stops.length >= max) return;
+      let pos = position;
+      if (pos === undefined) {
+        // 가장 넓은 구간 가운데에 추가
+        const s = sortStops(stops);
+        let gap = -1;
+        for (let i = 0; i < s.length - 1; i++) {
+          const g = s[i + 1].position - s[i].position;
+          if (g > gap) {
+            gap = g;
+            pos = (s[i].position + s[i + 1].position) / 2;
+          }
         }
       }
-    }
-    const id = nextId++;
-    const p = clamp(pos ?? 50);
-    onChange([...stops, { id, color: colorAt(stops, p), position: p }]);
-    setActiveId(id);
-  };
+      const id = nextId++;
+      const p = clamp(pos ?? 50);
+      onChange([...stops, { id, color: colorAt(stops, p), position: p }]);
+      setActiveId(id);
+    };
 
-  /* 트랙 드래그 */
-  const posFromPointer = (clientX: number) => {
-    const rect = trackRef.current!.getBoundingClientRect();
-    return clamp(((clientX - rect.left) / rect.width) * 100);
-  };
+    /* 트랙 드래그 */
+    const posFromPointer = (clientX: number) => {
+      const rect = trackRef.current!.getBoundingClientRect();
+      return clamp(((clientX - rect.left) / rect.width) * 100);
+    };
 
-  const handleDown = (id: number) => (e: PointerEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setActiveId(id);
-  };
+    const handleDown = (id: number) => (e: PointerEvent<HTMLButtonElement>) => {
+      e.stopPropagation();
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setActiveId(id);
+    };
 
-  const handleMove = (id: number) => (e: PointerEvent<HTMLButtonElement>) => {
-    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-    update(id, { position: posFromPointer(e.clientX) });
-  };
+    const handleMove = (id: number) => (e: PointerEvent<HTMLButtonElement>) => {
+      if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+      update(id, { position: posFromPointer(e.clientX) });
+    };
 
   return (
     <>
       <p className="label">
-        Color Stop {stops.length}/{max}
+        Color Stop {remainCount}/{max}
       </p>
 
       <div className="controller">
@@ -125,7 +133,8 @@ export default function ColorStop({ stops, onChange, max = 6, min = 2 }: ColorSt
             <button
               key={s.id}
               type="button"
-              className={`stop-handle${activeId === s.id ? " active" : ""}`}
+              className={`stop-handle${activeId === s.id ? " active" : ""}
+              ${removingIds.includes(s.id) ? " is-removing" : ""}`}
               style={{ left: `${s.position}%`, "--stop-color": s.color } as CSSProperties}
               onPointerDown={handleDown(s.id)}
               onPointerMove={handleMove(s.id)}
@@ -139,8 +148,12 @@ export default function ColorStop({ stops, onChange, max = 6, min = 2 }: ColorSt
           {stops.map((s) => (
             <div
               key={s.id}
-              className={`stop-item${activeId === s.id ? " active" : ""}`}
+              className={`stop-item${activeId === s.id ? " active" : ""}
+              ${removingIds.includes(s.id) ? " is-removing".trim() : ""}`}
               onClick={() => setActiveId(s.id)}
+              onAnimationEnd={(e)=>{
+                if(e.animationName === "stopPopOut") finishRemove(s.id);
+              }}
             >
               <label className="stop-swatch" style={{ background: s.color }}>
                 <input
@@ -177,19 +190,19 @@ export default function ColorStop({ stops, onChange, max = 6, min = 2 }: ColorSt
               <button
                 type="button"
                 className="stop-remove"
-                disabled={stops.length <= min}
+                disabled={remainCount <= min}
                 onClick={(e) => {
                   e.stopPropagation();
                   remove(s.id);
                 }}
-                aria-label="스탑 삭제"
+                aria-label="remove stop"
               >
                 <Cancel/>
               </button>
             </div>
             ))}
             <div className="add-box">
-            {stops.length < max && (
+            {remainCount < max && (
               <button type="button" className="stop-add" onClick={() => add()}>
                   <AddStop/>
                   <p>Add Stop</p>

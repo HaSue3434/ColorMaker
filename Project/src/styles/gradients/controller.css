@@ -213,3 +213,38 @@
 .stop-remove:hover{
     background: #d9d9d9;
 }
+
+@keyframes stopPop{
+    from{ scale: 0; }
+    to{ scale: 1; }
+}
+@keyframes stopPopOut{
+    from{ scale: 1; }
+    to{ scale: 0; }
+}
+
+@keyframes handleFadeIn{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
+}
+@keyframes handleFadeOut{
+    from{ opacity: 1; }
+    to{ opacity: 0; }
+}
+
+.stop-item{
+    transform-origin: center center;
+    animation: stopPop .1s ease-out;
+}
+.stop-item.is-removing{
+    animation: stopPopOut .1s ease-in forwards;
+    pointer-events: none;
+}
+
+.stop-handle{
+    animation: handleFadeIn .1s ease-out;
+}
+.stop-handle.is-removing{
+    animation: handleFadeOut .1s ease-in forwards;
+    pointer-events: none;
+}
