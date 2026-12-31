@@ -83,16 +83,13 @@ export default function GradientMaker() {
         const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
         return (r * 299 + g * 587 + b * 114) / 1000 > 160;
     };
-    const [options, setOptions] = useState<GradientOptions>({
+    const [options] = useState<GradientOptions>({
       type: "linear",
       angle: 90,
       shape: "circle",
       centerX: 50,
       centerY: 50,
     });
-
-    const updateOption = <K extends keyof GradientOptions>(key: K, value: GradientOptions[K]) =>
-      setOptions((prev) => ({ ...prev, [key]: value }));
 
     const gradient = useMemo(() => buildGradient(stops, options), [stops, options]);
 
