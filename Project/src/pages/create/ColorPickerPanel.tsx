@@ -4,11 +4,11 @@ import { useRef, useState,useEffect } from "react";
 import "../../common.css";
 import "../../styles/create/colorpickerPanel.css";
 
-import CopyWhite from "../../assets/Icons/copy_white.svg?react"
-import CopyBlack from "../../assets/Icons/copy_black.svg?react"
-import DropdownArrow from "../../assets/Icons/dropdown-tag.svg?react";
-import Reset from "../../assets/Icons/return.svg?react";
-import RightArrow from "../../assets/Icons/RightArrow.svg?react";
+import CopyWhite from "../../assets/icons/copy_white.svg?react"
+import CopyBlack from "../../assets/icons/copy_black.svg?react"
+import DropdownArrow from "../../assets/icons/dropdown-tag.svg?react";
+import Reset from "../../assets/icons/return.svg?react";
+import RightArrow from "../../assets/icons/RightArrow.svg?react";
 
 import { useCopyHex } from "../../hooks/useCopyHex";
 import { usePointerDrag } from "../../hooks/usePointerDrag";

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useCopyHex } from "../../hooks/useCopyHex";
-import { getContrastTextColor } from "../../utils/color_constrast";
+import { getContrastTextColor } from "../../utils/colorContrast";
 import PaletteCustomDropdown from "./PaletteCustomDropdown";
 import type { PaletteItem } from "../../api/palettes";
 

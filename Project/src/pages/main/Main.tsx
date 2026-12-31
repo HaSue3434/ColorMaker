@@ -1,19 +1,19 @@
 import { useMemo, useRef, useLayoutEffect, useState, type CSSProperties } from "react";
-import LikeButton from "../common/LikeButton";
-import PaletteCard from "../common/paletteCard";
+import LikeButton from "../../component/common/LikeButton";
+import PaletteCard from "../../component/common/PaletteCard";
 import { useCuratedPalettes } from "../../hooks/useCuratedPalette";
 import { useAuth } from "../../hooks/useAuth";
 import { notifyLibraryChanged, reloadLikes } from "../../hooks/useLikes";
 import { deleteCuratedPalette } from "../../api/palettes";
 import toast from "react-hot-toast";
 import type { PaletteItem } from "../../api/palettes";
-import { sortByLikes } from "../../utils/Likes";
-import RandomColorTitle from "../common/RandomColorTitle";
+import { sortByLikes } from "../../utils/likes";
+import RandomColorTitle from "../../component/common/RandomColorTitle";
 import { gsap } from "gsap";
 import { whenPageRevealed } from "../../utils/pageLoaded";
 import { harmonyPalette } from "../../utils/harmonyPalette";
-import PaletteCustomDropdown from "../common/PaletteCustomDropdown";
-import PaletteLoading from "../common/PaletteLoading";
+import PaletteCustomDropdown from "../../component/common/PaletteCustomDropdown";
+import PaletteLoading from "../../component/common/PaletteLoading";
 import { debugLoading } from "../../utils/debugLoading";
 
 import "../../common.css";

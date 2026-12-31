@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import toast from "react-hot-toast";
 
-import Success from "../assets/Icons/success.svg?react";
+import Success from "../assets/icons/success.svg?react";
 
 interface UseCopyHexOptions {
   resetDelay?: number;

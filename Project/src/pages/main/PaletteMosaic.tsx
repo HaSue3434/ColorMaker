@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { randomPalette } from "./randomPalette";
+import { randomPalette } from "../../utils/randomPalette";
 import "../../styles/main/paletteMosaic.css";
 
 interface PaletteMosaicProps {

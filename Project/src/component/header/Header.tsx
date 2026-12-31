@@ -8,8 +8,8 @@ import {
 } from "react";
 import "../../common.css";
 import "../../styles/header/header.css";
-import Search from "../../assets/Icons/search.svg?react";
-import Cancel from "../../assets/Icons/cancel.svg?react";
+import Search from "../../assets/icons/search.svg?react";
+import Cancel from "../../assets/icons/cancel.svg?react";
 import { COLOR_TAGS, CATEGORY_TAGS, type TagOption } from "../../constants/tagOption";
 import { useAnimatedPresence } from "../../hooks/useAnimatedPresence";
 

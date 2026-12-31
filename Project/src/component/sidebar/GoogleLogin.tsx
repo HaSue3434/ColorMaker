@@ -2,8 +2,8 @@ import { useState } from "react";
 import { supabase } from "../../utils/supabase";
 import { useAuth } from "../../hooks/useAuth";
 
-import Google from "../../assets/Icons/google.svg?react";
-import Logout from "../../assets/Icons/logout.svg?react";
+import Google from "../../assets/icons/google.svg?react";
+import Logout from "../../assets/icons/logout.svg?react";
 
 import "../../styles/sidebar/sidebar.css"
 

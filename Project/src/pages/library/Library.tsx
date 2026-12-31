@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import LikeButton from "../common/LikeButton";
-import PaletteCard from "../common/paletteCard";
+import LikeButton from "../../component/common/LikeButton";
+import PaletteCard from "../../component/common/PaletteCard";
 import { useAuth } from "../../hooks/useAuth";
 import toast from "react-hot-toast";
 import { notifyLibraryChanged, reloadLikes, useLikes } from "../../hooks/useLikes";
@@ -13,7 +13,7 @@ import { debugLoading, debugEmpty } from "../../utils/debugLoading";
 import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/library/library.css";
-import PaletteLoading from "../common/PaletteLoading";
+import PaletteLoading from "../../component/common/PaletteLoading";
 import LibraryEmpty from "./LibraryEmpty";
 
 type Status = "idle" | "loading" | "success" | "error";

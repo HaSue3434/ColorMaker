@@ -1,6 +1,6 @@
 import { supabase } from "../utils/supabase";
 import { toPaletteItem, type PaletteItem, type PaletteRow } from "./palettes";
-import { sortByLikes } from "../utils/Likes";
+import { sortByLikes } from "../utils/likes";
 
 /** 색상표 보관소 카드 한 장 */
 export interface LibraryEntry {

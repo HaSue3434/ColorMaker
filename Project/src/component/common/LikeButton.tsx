@@ -1,11 +1,11 @@
 import { useState, type KeyboardEvent, type MouseEvent } from "react";
 import "../../styles/common/likeButton.css";
 
-import ClickedHeart from "../../assets/Icons/clicked_ht.svg?react";
-import NonClickedHt from "../../assets/Icons/non_clicked_ht.svg?react";
+import ClickedHeart from "../../assets/icons/clicked_ht.svg?react";
+import NonClickedHt from "../../assets/icons/non_clicked_ht.svg?react";
 
 import { useLikes } from "../../hooks/useLikes";
-import type { LikeId } from "../../utils/Likes";
+import type { LikeId } from "../../utils/likes";
 
 interface LikeButtonProps {
   /** 좋아요 대상 id (같은 id면 모든 페이지에서 상태 공유) */

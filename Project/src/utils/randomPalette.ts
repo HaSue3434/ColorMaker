@@ -1,4 +1,4 @@
-import { hslToHex } from "../../utils/color";
+import { hslToHex } from "./color";
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 const wrapHue = (h: number) => ((h % 360) + 360) % 360;

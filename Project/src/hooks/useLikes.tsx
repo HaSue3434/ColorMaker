@@ -1,9 +1,9 @@
 import { useCallback, useSyncExternalStore } from "react";
 import toast from "react-hot-toast";
 
-import Success from "../assets/Icons/success.svg?react";
+import Success from "../assets/icons/success.svg?react";
 import { supabase } from "../utils/supabase";
-import { formatLikes, parseLikes, type LikeId } from "../utils/Likes";
+import { formatLikes, parseLikes, type LikeId } from "../utils/likes";
 
 // ---------------------------------------------------------------------------
 // 좋아요 상태 저장소 (모든 페이지가 같은 상태를 공유)

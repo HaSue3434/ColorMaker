@@ -2,12 +2,12 @@ import { BrowserRouter, Routes, Route, Outlet, useLocation, Navigate } from "rea
 import { useRef } from "react";
 import { Toaster } from "react-hot-toast";
 
-import Header from "./component/header/header";
-import Sidebar from "./component/sidebar/sidebar";
-import Main from "./component/main-contents/main";
-import LibraryPage from "./component/library/library";
-import CreatePage from "./component/create/create";
-import GradientMaker from "./pages/gradients/gradients";
+import Header from "./component/header/Header";
+import Sidebar from "./component/sidebar/Sidebar";
+import Main from "./pages/main/Main";
+import LibraryPage from "./pages/library/Library";
+import CreatePage from "./pages/create/Create";
+import GradientMaker from "./pages/gradients/Gradients";
 import usePageFadeIn from "./hooks/usePageFadeIn";
 import useRouteTransition from "./hooks/useRouteTransition";
 import PageLoader from "./component/common/PageLoader";

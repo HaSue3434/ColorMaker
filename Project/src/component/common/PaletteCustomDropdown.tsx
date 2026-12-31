@@ -4,20 +4,20 @@ import Dropdown from "./CardDropdown";
 import { useLikes } from "../../hooks/useLikes";
 import type { PaletteItem } from "../../api/palettes";
 
-import CustomPalette from "../../assets/Icons/custom.svg?react";
-import ScaleUp from "../../assets/Icons/scale_up.svg?react";
-import LinePalette from "../../assets/Icons/line_palette.svg?react";
-import CardArrow from "../../assets/Icons/card_arrow.svg?react";
-import Copy from "../../assets/Icons/copy.svg?react";
-import ImgSave from "../../assets/Icons/img_save.svg?react";
-import ImgPicker from "../../assets/Icons/img_picker.svg?react";
-import NonSave from "../../assets/Icons/non_save.svg?react";
-import Pen from "../../assets/Icons/pen.svg?react";
-import PaletteSaved from "../../assets/Icons/palette-saved.svg?react";
+import CustomPalette from "../../assets/icons/custom.svg?react";
+import ScaleUp from "../../assets/icons/scale_up.svg?react";
+import LinePalette from "../../assets/icons/line_palette.svg?react";
+import CardArrow from "../../assets/icons/card_arrow.svg?react";
+import Copy from "../../assets/icons/copy.svg?react";
+import ImgSave from "../../assets/icons/img_save.svg?react";
+import ImgPicker from "../../assets/icons/img_picker.svg?react";
+import NonSave from "../../assets/icons/non_save.svg?react";
+import Pen from "../../assets/icons/pen.svg?react";
+import PaletteSaved from "../../assets/icons/palette-saved.svg?react";
 
-import ICSS from "../../assets/Icons/css.svg?react";
-import ISCSS from "../../assets/Icons/scss.svg?react";
-import ITailwind from "../../assets/Icons/tailwind.svg?react";
+import ICSS from "../../assets/icons/css.svg?react";
+import ISCSS from "../../assets/icons/scss.svg?react";
+import ITailwind from "../../assets/icons/tailwind.svg?react";
 
 
 import { copyText } from "../../utils/copyText";

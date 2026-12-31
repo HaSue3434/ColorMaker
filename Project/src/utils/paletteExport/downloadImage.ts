@@ -1,6 +1,6 @@
 import toast from "react-hot-toast";
 import type { PaletteItem } from "../../api/palettes";
-import { getContrastTextColor } from "../color_constrast";
+import { getContrastTextColor } from "../colorContrast";
 
 const WIDTH = 1200;
 const SWATCH_HEIGHT = 600;

@@ -3,20 +3,20 @@ import toast from "react-hot-toast";
 import "../../common.css";
 import "../../styles/create/create.css";
 import "../../styles/create/colorpickerPanel.css";
-import TagPlus from "../../assets/Icons/tag-plus.svg?react";
-import DropdownArrow from "../../assets/Icons/dropdown-tag.svg?react";
-import TagCancel from "../../assets/Icons/cancel.svg?react";
-import Return from "../../assets/Icons/return.svg?react";
-import Icon1 from "../../assets/Icons/icon1.svg?react";
-import Icon2 from "../../assets/Icons/icon2.svg?react";
-import Icon3 from "../../assets/Icons/icon3.svg?react";
-import Plus from "../../assets/Icons/circle_plus_white.svg?react";
-import Success from "../../assets/Icons/success.svg?react";
+import TagPlus from "../../assets/icons/tag-plus.svg?react";
+import DropdownArrow from "../../assets/icons/dropdown-tag.svg?react";
+import TagCancel from "../../assets/icons/cancel.svg?react";
+import Return from "../../assets/icons/return.svg?react";
+import Icon1 from "../../assets/icons/icon1.svg?react";
+import Icon2 from "../../assets/icons/icon2.svg?react";
+import Icon3 from "../../assets/icons/icon3.svg?react";
+import Plus from "../../assets/icons/circle_plus_white.svg?react";
+import Success from "../../assets/icons/success.svg?react";
 
 import { useAnimatedPresence } from "../../hooks/useAnimatedPresence";
-import ColorPickerRightPanel from "./colorpickerPanel"
+import ColorPickerRightPanel from "./ColorPickerPanel"
 import { normalizeHex, toCssColor } from "../../utils/color";
-import { getContrastTextColor } from "../../utils/color_constrast";
+import { getContrastTextColor } from "../../utils/colorContrast";
 import { useAuth } from "../../hooks/useAuth";
 import { useLocation } from "react-router-dom";
 import { readEditColors } from "../../utils/editPaletteNavigation";
