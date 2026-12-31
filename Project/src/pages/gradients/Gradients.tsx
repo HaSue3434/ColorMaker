@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import "../../common.css";
 import "../../styles/gradients/gradients.css";
-import "../../styles/gradients/angle.css";
 import toast from "react-hot-toast";
 
+
+import Angle from "./Angle"
 
 /** 그라디언트 색 지점 */
 interface GradientStop {
@@ -141,12 +142,11 @@ export default function GradientMaker() {
                             <div className="tab-type">Conic</div>
                         </div>
 
-                        <div className="angle-wrap">
-                            <p className="label">Angle</p>
-                            <div className="controller">
-                                
-                            </div>
+                        <div className="angle-wrap controller-section">
+                            <Angle/>
                         </div>
+
+                        <div className="color-wrap controller-section"></div>
 
                   </div>
               </div>

@@ -77,9 +77,11 @@
     font-weight: var(--font-weight-medium);
     color: #888;
 }
-.main-container > .wrap .gradient-maker .gradient-controller .controller{
+.controller-section{
+    margin-top: 20px;
+}
+.controller-section .controller{
     margin-top: 16px;
-    width: 100%;
 }
 @media (max-width: 1480px){
     .main-container > .wrap .gradient-maker{

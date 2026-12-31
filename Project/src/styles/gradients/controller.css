@@ -1,0 +1,21 @@
+/*angle*/
+.controller .flex{
+    display: flex;
+    gap: 8px;
+}
+.controller .range .input-angle{
+    width: 100%;
+    padding: 8px 12px;
+    max-width: 50px;
+    font-size: var(--small-font);
+    color: var(--black-color);
+    border: var(--border-line-white);
+    border-radius: var(--btn-radius);
+}
+.controller .range .range-bar{
+    width: 100%;
+    
+}
+.controller .range .range-bar .bar{
+    
+}
