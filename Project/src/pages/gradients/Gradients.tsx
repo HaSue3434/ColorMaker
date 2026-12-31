@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
-import "../../common.css";
+import { useMemo, useState, type CSSProperties } from "react";import "../../common.css";
+
 import "../../styles/gradients/gradients.css";
 import toast from "react-hot-toast";
 
 
 import Angle from "./Angle"
+import ColorStop, { type GradientStop } from "./ColorStop";
 
 interface GradientStop {
   color: string;    
@@ -73,12 +74,12 @@ function buildGradient(stops: GradientStop[], o: GradientOptions) {
 }
 
 export default function GradientMaker() {
-
+    
     const TAB_TYPES = ["Linear", "Radial", "Conic"] as const;
     
-    const [stops] = useState<GradientStop[]>([
-      { color: "#E46344", position: 0 },
-      { color: "#AC1DFF", position: 100 },
+    const [stops, setStops] = useState<GradientStop[]>([
+        { id: 1, color: "#E46344", position: 0 },
+        { id: 2, color: "#AC1DFF", position: 100 },
     ]);
     const isLight = (hex: string) => {
         const n = parseInt(hex.replace("#", ""), 16);
@@ -123,49 +124,59 @@ export default function GradientMaker() {
     return (
       <>
         <div className="main-container">
-          <div className="wrap">
-              <div className="gradient-maker">
+            <div className="wrap">
+                <div className="gradient-maker">
 
-                  {/* left */}
-                  <div className="view-gradient">
-                      <div className="gradient" style={{ background: gradient }}></div>
-                      <div className="gradient-step">
-                          {steps.map((color, i) => (
-                              <div key={i} className="step" style={{ background: color }}  onClick={() => copyHex(color)}>
-                                  <p className="step-hex" style={{ color: isLight(color) ? "#272727" : "#fff" }}>
-                                    {color}
-                                  </p>
-                              </div>
-                          ))}
-                      </div>
-                  </div>
-                  {/* right */}
-                  <div className="gradient-controller">
+                    {/* left */}
+                    <div className="view-gradient">
+                        <div className="gradient" style={{ background: gradient }}></div>
+                        <div className="gradient-step">
+                            {steps.map((color, i) => (
+                                <div key={i} className="step" style={{ background: color }}  onClick={() => copyHex(color)}>
+                                    <p className="step-hex" style={{ color: isLight(color) ? "#272727" : "#fff" }}>
+                                      {color}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    {/* right */}
+                    <div className="gradient-controller">
                         <div
                           className="gradient-types"
                           style={{ "--tab-count": TAB_TYPES.length, "--tab-index": activeTab } as React.CSSProperties}
                         >
-                          <div className="tab-indicator" aria-hidden="true"></div>
-                          {TAB_TYPES.map((label, i) => (
-                            <div
-                              key={label}
-                              className={`tab-type${activeTab === i ? " tab-active" : ""}`}
-                              onClick={() => setActiveTab(i)}
-                            >
-                              {label}
-                            </div>
-                          ))}
+                            <div className="tab-indicator" aria-hidden="true"></div>
+                            {TAB_TYPES.map((label, i) => (
+                                <div
+                                    key={label}
+                                    className={`tab-type${activeTab === i ? " tab-active" : ""}`}
+                                    onClick={() => {
+                                      setActiveTab(i);
+                                      updateOption("type", (["linear", "radial", "conic"] as const)[i]);
+                                    }}
+                                >
+                                  {label}
+                                </div>
+                            ))}
                         </div>
-
+                          
                         <div className="angle-wrap controller-section">
                             <Angle value={options.angle} onChange={(a) => updateOption("angle", a)} />
                         </div>
+                          
+                        <div className="color-wrap controller-section">
+                          <ColorStop stops={stops} onChange={setStops} />
+                        </div>
+                        <div className="codebox">
+                            
+                        </div>
+                    </div>
+                </div>
+                <div className="recommend-gradients">
 
-                        <div className="color-wrap controller-section"></div>
-
-                  </div>
-              </div>
-          </div>
+                </div>
+            </div>
         </div>
       </>
     );
