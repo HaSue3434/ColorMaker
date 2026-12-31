@@ -13,3 +13,19 @@ export function readEditColors(state: unknown): string[] | null {
   const hexes = colors.map((c) => (typeof c === "string" ? normalizeHex(c) : null));
   return hexes.every((h): h is string => h !== null) ? hexes : null;
 }
+
+export interface GradientPaletteState {
+  /** [메인 포인트, 서브 포인트] */
+  gradientColors: [string, string];
+}
+
+/** location.state 에서 그라데이션 색 2개 꺼내기 (잘못된 값이면 null) */
+export function readGradientColors(state: unknown): [string, string] | null {
+  const colors = (state as Partial<GradientPaletteState> | null)?.gradientColors;
+  if (!Array.isArray(colors) || colors.length !== 2) return null;
+  const [a, b] = colors.map((c) => {
+    const hex = typeof c === "string" ? normalizeHex(c) : null;
+    return hex ? `#${hex}` : null; // normalizeHex 는 # 없이 돌려줌
+  });
+  return a && b ? [a, b] : null;
+}

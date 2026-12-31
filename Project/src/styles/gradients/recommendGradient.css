@@ -1,0 +1,92 @@
+:root{
+    --frame-radius: 12px
+}
+.recommend-gradients{
+    margin-top: 50px;
+    
+}
+.recommend-gradients .recommend-header{
+    display: flex;
+    gap:16px;
+    padding-left: 5px;
+    align-items: center;
+}
+.recommend-gradients .recommend-header .recomm-title{
+    color: var(--black-color);
+    letter-spacing: var(--letter-spacing);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--medium-font);
+}
+.recommend-gradients .recommend-header .recomm-sub{
+    color: var(--sub-color);
+    font-size: var(--small-font);
+}
+.recommend-gradients .gradient-list{
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    min-height: 240px;
+}
+.recommend-gradients .gradient-list .gradient-card{
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+}
+.recommend-gradients .gradient-list .gradient-card .gradient-frame{
+    height: 100%;
+    width: 100%;
+    padding: 15px;
+    border-bottom: var(--border-line-white);
+}
+.recommend-gradients .gradient-list .gradient-card .gradient-frame .gradient{
+    width: inherit;
+    height: inherit;
+    border-radius: var(--frame-radius);
+
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer{
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor{
+    width: 100%;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor .gradient-name .name{
+    font-size: var(--medium-font);
+    color: var(--black-color);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor .gradient-attribute{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-top: 2px;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor .gradient-attribute .type > p{
+    color: #888;
+    font-size: var(--small-font);
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor .gradient-attribute .colors{
+    display: flex;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor .gradient-attribute .colors .color{
+    position: relative;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor 
+.gradient-attribute .colors .color:not(:first-child):before{
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    position: absolute;
+    left: -15px;
+    background: #fff;
+}

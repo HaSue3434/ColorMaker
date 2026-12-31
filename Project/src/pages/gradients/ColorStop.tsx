@@ -56,6 +56,9 @@ export default function ColorStop({ stops, onChange, max = 6, min = 2 }: ColorSt
     const [activeId, setActiveId] = useState<number | null>(stops[0]?.id ?? null);
     const [removingIds, setRemovingIds] = useState<number[]>([]);
     const remainCount = stops.length - removingIds.length; // 삭제 중인 것 빼고 남은 개수
+
+    const [addedIds, setAddedIds] = useState<number[]>([]);
+
     const trackGradient = `linear-gradient(90deg, ${sortStops(stops)
     .map((s) => `${s.color} ${s.position}%`)
     .join(", ")})`;
@@ -78,41 +81,42 @@ export default function ColorStop({ stops, onChange, max = 6, min = 2 }: ColorSt
     };
 
     const add = (position?: number) => {
-      if (stops.length >= max) return;
-      let pos = position;
-      if (pos === undefined) {
-        // 가장 넓은 구간 가운데에 추가
-        const s = sortStops(stops);
-        let gap = -1;
-        for (let i = 0; i < s.length - 1; i++) {
-          const g = s[i + 1].position - s[i].position;
-          if (g > gap) {
-            gap = g;
-            pos = (s[i].position + s[i + 1].position) / 2;
+        if (stops.length >= max) return;
+        let pos = position;
+        if (pos === undefined) {
+          // 가장 넓은 구간 가운데에 추가
+          const s = sortStops(stops);
+          let gap = -1;
+          for (let i = 0; i < s.length - 1; i++) {
+            const g = s[i + 1].position - s[i].position;
+            if (g > gap) {
+              gap = g;
+              pos = (s[i].position + s[i + 1].position) / 2;
+            }
           }
         }
-      }
-      const id = nextId++;
-      const p = clamp(pos ?? 50);
-      onChange([...stops, { id, color: colorAt(stops, p), position: p }]);
-      setActiveId(id);
+        const id = nextId++;
+        const p = clamp(pos ?? 50);
+        onChange([...stops, { id, color: colorAt(stops, p), position: p }]);
+        setAddedIds((prev) => [...prev, id]);
+        setActiveId(id);
     };
 
     /* 트랙 드래그 */
     const posFromPointer = (clientX: number) => {
-      const rect = trackRef.current!.getBoundingClientRect();
-      return clamp(((clientX - rect.left) / rect.width) * 100);
+        const rect = trackRef.current!.getBoundingClientRect();
+        return clamp(((clientX - rect.left) / rect.width) * 100);
     };
 
     const handleDown = (id: number) => (e: PointerEvent<HTMLButtonElement>) => {
-      e.stopPropagation();
-      e.currentTarget.setPointerCapture(e.pointerId);
-      setActiveId(id);
+        e.stopPropagation();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setActiveId(id);
     };
 
     const handleMove = (id: number) => (e: PointerEvent<HTMLButtonElement>) => {
-      if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-      update(id, { position: posFromPointer(e.clientX) });
+        if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+        update(id, { position: posFromPointer(e.clientX) });
     };
 
   return (
@@ -131,14 +135,17 @@ export default function ColorStop({ stops, onChange, max = 6, min = 2 }: ColorSt
         >
           {stops.map((s) => (
             <button
-              key={s.id}
-              type="button"
-              className={`stop-handle${activeId === s.id ? " active" : ""}
-              ${removingIds.includes(s.id) ? " is-removing" : ""}`}
-              style={{ left: `${s.position}%`, "--stop-color": s.color } as CSSProperties}
-              onPointerDown={handleDown(s.id)}
-              onPointerMove={handleMove(s.id)}
-              aria-label={`${s.color} ${s.position}%`}
+                key={s.id}
+                type="button"
+
+                className={`stop-handle${activeId === s.id ? " active" : ""}
+                ${addedIds.includes(s.id) ? " is-new" : ""}
+                ${removingIds.includes(s.id) ? " is-removing" : ""}`}
+
+                style={{ left: `${s.position}%`, "--stop-color": s.color } as CSSProperties}
+                onPointerDown={handleDown(s.id)}
+                onPointerMove={handleMove(s.id)}
+                aria-label={`${s.color} ${s.position}%`}
             />
           ))}
         </div>
@@ -147,11 +154,14 @@ export default function ColorStop({ stops, onChange, max = 6, min = 2 }: ColorSt
         <div className="stop-list">
           {stops.map((s) => (
             <div
-              key={s.id}
-              className={`stop-item${activeId === s.id ? " active" : ""}
-              ${removingIds.includes(s.id) ? " is-removing".trim() : ""}`}
-              onClick={() => setActiveId(s.id)}
-              onAnimationEnd={(e)=>{
+                key={s.id}
+
+                className={`stop-item${activeId === s.id ? " active" : ""}
+                ${addedIds.includes(s.id) ? " is-new" : ""}
+                ${removingIds.includes(s.id) ? " is-removing" : ""}`}
+                
+                onClick={() => setActiveId(s.id)}
+                onAnimationEnd={(e)=>{
                 if(e.animationName === "stopPopOut") finishRemove(s.id);
               }}
             >

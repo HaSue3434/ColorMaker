@@ -234,14 +234,15 @@
 
 .stop-item{
     transform-origin: center center;
+}
+.stop-item.is-new{
     animation: stopPop .1s ease-out;
 }
 .stop-item.is-removing{
     animation: stopPopOut .1s ease-in forwards;
     pointer-events: none;
 }
-
-.stop-handle{
+.stop-handle.is-new{
     animation: handleFadeIn .1s ease-out;
 }
 .stop-handle.is-removing{

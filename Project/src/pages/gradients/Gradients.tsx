@@ -1,18 +1,18 @@
-import { useMemo, useState, type CSSProperties } from "react";import "../../common.css";
+import { useMemo, useState, type CSSProperties } from "react";
+import { useLocation } from "react-router-dom";
+import { readGradientColors } from "../../utils/editPaletteNavigation";
+import { randomGradient } from "../../utils/randomGradient";
 
-import "../../styles/gradients/gradients.css";
 import toast from "react-hot-toast";
+import "../../common.css";
+import "../../styles/gradients/gradients.css";
 
-
-import Angle from "./Angle"
+import Angle from "./Angle";
 import ColorStop, { type GradientStop } from "./ColorStop";
 import CodeBox from "./CodeBox";
 import Recommend from "./RecommendGradient";
 
-interface GradientStop {
-  color: string;    
-  position: number; 
-}
+import Shuffle from "../../assets/icons/shuffle.svg?react"
 
 type GradientType = "linear" | "radial" | "conic";
 type RadialShape = "circle" | "ellipse";
@@ -76,13 +76,17 @@ function buildGradient(stops: GradientStop[], o: GradientOptions) {
 }
 
 export default function GradientMaker() {
-    
+
+    const { state: routeState } = useLocation();
     const TAB_TYPES = ["Linear", "Radial", "Conic"] as const;
     
-    const [stops, setStops] = useState<GradientStop[]>([
-        { id: 1, color: "#E46344", position: 0 },
-        { id: 2, color: "#AC1DFF", position: 100 },
-    ]);
+    const [stops, setStops] = useState<GradientStop[]>(() => {
+      const [from, to] = readGradientColors(routeState) ?? ["#E46344", "#AC1DFF"];
+      return [
+        { id: 1, color: from, position: 0 },
+        { id: 2, color: to, position: 100 },
+      ];
+    });
     const isLight = (hex: string) => {
         const n = parseInt(hex.replace("#", ""), 16);
         const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
@@ -131,7 +135,15 @@ export default function GradientMaker() {
 
                     {/* left */}
                     <div className="view-gradient">
-                        <div className="gradient" style={{ background: gradient }}></div>
+                        <div className="gradient" style={{ background: gradient }}>
+                            <div className="random" aria-label="random"
+                                onClick={() => {
+                                  setStops(randomGradient());
+                                  updateOption("angle", [0, 45, 90, 135, 180, 225, 270, 315][Math.floor(Math.random() * 8)]);
+                                }}>
+                                <Shuffle/>
+                            </div>
+                        </div>
                         <div className="gradient-step">
                             {steps.map((color, i) => (
                                 <div key={i} className="step" style={{ background: color }}  onClick={() => copyHex(color)}>
@@ -146,7 +158,7 @@ export default function GradientMaker() {
                     <div className="gradient-controller">
                         <div
                           className="gradient-types"
-                          style={{ "--tab-count": TAB_TYPES.length, "--tab-index": activeTab } as React.CSSProperties}
+                          style={{ "--tab-count": TAB_TYPES.length, "--tab-index": activeTab } as CSSProperties}
                         >
                             <div className="tab-indicator" aria-hidden="true"></div>
                             {TAB_TYPES.map((label, i) => (
@@ -175,9 +187,9 @@ export default function GradientMaker() {
 
                     </div>
                 </div>
-                <div className="recommend-gradients">
-                    <Recommend/>
-                </div>
+
+                <Recommend/>
+
             </div>
         </div>
       </>

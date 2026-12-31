@@ -19,6 +19,26 @@
     width: 100%;
     min-height: 380px;
     border-radius: 15px;
+    position: relative;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient .random{
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    background: rgba(27,27,27,.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: var(--common-trans);
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient:hover .random{
+    opacity: 1;
+    
 }
 .main-container > .wrap .gradient-maker .view-gradient .gradient-step{
     display: flex;

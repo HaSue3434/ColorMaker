@@ -172,7 +172,7 @@
 .fixed-header .contain-header .visible-head .search-form .add-tag .selected-tag{
     height: 30px;
     padding: 0px 12px;
-    background: var(--main-background);
+    background: #f4f4f4;
     display: flex;
     align-items: center;
     border-radius: 50px;

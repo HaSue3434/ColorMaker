@@ -3,6 +3,13 @@ import { useNavigate } from "react-router-dom";
 import Dropdown from "./CardDropdown";
 import { useLikes } from "../../hooks/useLikes";
 import type { PaletteItem } from "../../api/palettes";
+import { copyText } from "../../utils/copyText";
+import { toCss } from "../../utils/paletteExport/toCss";
+import { toScss } from "../../utils/paletteExport/toScss";
+import { toTailwind } from "../../utils/paletteExport/toTailwind";
+import { downloadPaletteImage } from "../../utils/paletteExport/downloadImage";
+import type { EditPaletteState, GradientPaletteState } from "../../utils/editPaletteNavigation";
+
 
 import CustomPalette from "../../assets/icons/custom.svg?react";
 import ScaleUp from "../../assets/icons/scale_up.svg?react";
@@ -20,12 +27,8 @@ import ISCSS from "../../assets/icons/scss.svg?react";
 import ITailwind from "../../assets/icons/tailwind.svg?react";
 
 
-import { copyText } from "../../utils/copyText";
-import { toCss } from "../../utils/paletteExport/toCss";
-import { toScss } from "../../utils/paletteExport/toScss";
-import { toTailwind } from "../../utils/paletteExport/toTailwind";
-import { downloadPaletteImage } from "../../utils/paletteExport/downloadImage";
-import type { EditPaletteState } from "../../utils/editPaletteNavigation";
+
+
 
 interface PaletteCustomDropdownProps {
   item: PaletteItem;
@@ -54,7 +57,11 @@ export default function PaletteCustomDropdown({
       const state: EditPaletteState = { colors: item.colors };
       navigate("/create", { state });
     };
-    
+    const makeGradient = () => {
+        const [, , point, subPoint] = item.colors;
+        const state: GradientPaletteState = { gradientColors: [point, subPoint] };
+        navigate("/gradients", { state });
+    };
   return (
     <Dropdown
       trigger={<CustomPalette />}
@@ -88,7 +95,7 @@ export default function PaletteCustomDropdown({
                 </div>
               </li>
               <li className="depth2 list-comm">
-                <div className="list">
+                <div className="list" role="menuitem" onClick={makeGradient}>
                   <div className="left">
                     <div className="icon">
                       <Pen />
