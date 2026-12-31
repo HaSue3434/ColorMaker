@@ -256,13 +256,7 @@
 }
 
 .custom-dropdown .custom-dropdown-list > .list-comm.depth1 .list:hover{
-    background: rgba(255, 82, 66, 0.1);
-}
-.custom-dropdown .custom-dropdown-list > .list-comm.depth1 .list:hover .list-txt{
-    color: var(--point);
-}
-.custom-dropdown .custom-dropdown-list > .list-comm.depth1 .list:hover svg path{
-    fill: var(--point);
+    background: #F3F4F5;
 }
 .custom-dropdown .custom-dropdown-list > .list-comm:hover 
 .sub-menu-wrap{

@@ -44,7 +44,18 @@
 .main-container > .wrap .gradient-maker .gradient-controller{
     width: 100%;
     max-width: 480px;
-    
+    display: flex;
+    flex-direction: column;
+}
+
+/* Color Stop 영역만 남은 공간 차지 + 넘치면 스크롤 */
+.main-container > .wrap .gradient-maker .gradient-controller .color-wrap{
+    flex: 1;
+}
+
+/* 코드박스는 항상 맨 아래 */
+.main-container > .wrap .gradient-maker .gradient-controller .codebox{
+    flex: 1;
 }
 .main-container > .wrap .gradient-maker .gradient-controller .gradient-types{
     width: 100%;

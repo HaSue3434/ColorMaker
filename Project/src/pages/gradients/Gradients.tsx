@@ -6,6 +6,8 @@ import toast from "react-hot-toast";
 
 import Angle from "./Angle"
 import ColorStop, { type GradientStop } from "./ColorStop";
+import CodeBox from "./CodeBox";
+import Recommend from "./RecommendGradient";
 
 interface GradientStop {
   color: string;    
@@ -168,13 +170,13 @@ export default function GradientMaker() {
                         <div className="color-wrap controller-section">
                           <ColorStop stops={stops} onChange={setStops} />
                         </div>
-                        <div className="codebox">
-                            
-                        </div>
+
+                        <CodeBox gradient={gradient} />
+
                     </div>
                 </div>
                 <div className="recommend-gradients">
-
+                    <Recommend/>
                 </div>
             </div>
         </div>
