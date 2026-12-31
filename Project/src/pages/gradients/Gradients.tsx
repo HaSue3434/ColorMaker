@@ -6,10 +6,9 @@ import toast from "react-hot-toast";
 
 import Angle from "./Angle"
 
-/** 그라디언트 색 지점 */
 interface GradientStop {
-  color: string;    // #RRGGBB
-  position: number; // 0 ~ 100 (%)
+  color: string;    
+  position: number; 
 }
 
 type GradientType = "linear" | "radial" | "conic";
@@ -17,10 +16,10 @@ type RadialShape = "circle" | "ellipse";
 
 interface GradientOptions {
   type: GradientType;
-  angle: number;       // linear 방향 / conic 시작 각도 (deg)
-  shape: RadialShape;  // radial 모양
-  centerX: number;     // radial / conic 중심 X (%)
-  centerY: number;     // radial / conic 중심 Y (%)
+  angle: number;      
+  shape: RadialShape; 
+  centerX: number;    
+  centerY: number;    
 }
 
 const STEP_COUNT = 8;
@@ -74,6 +73,9 @@ function buildGradient(stops: GradientStop[], o: GradientOptions) {
 }
 
 export default function GradientMaker() {
+
+    const TAB_TYPES = ["Linear", "Radial", "Conic"] as const;
+    
     const [stops] = useState<GradientStop[]>([
       { color: "#E46344", position: 0 },
       { color: "#AC1DFF", position: 100 },
@@ -83,13 +85,19 @@ export default function GradientMaker() {
         const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
         return (r * 299 + g * 587 + b * 114) / 1000 > 160;
     };
-    const [options] = useState<GradientOptions>({
-      type: "linear",
-      angle: 90,
-      shape: "circle",
-      centerX: 50,
-      centerY: 50,
+    
+    const [options, setOptions] = useState<GradientOptions>({
+        type: "linear",
+        angle: 90,
+        shape: "circle",
+        centerX: 50,
+        centerY: 50,
     });
+    const updateOption = <K extends keyof GradientOptions>(key: K, value: GradientOptions[K]) =>
+      setOptions((prev) => ({ ...prev, [key]: value }));
+
+    // 탭 선택 (인터렉션만)
+    const [activeTab, setActiveTab] = useState(0);
 
     const gradient = useMemo(() => buildGradient(stops, options), [stops, options]);
 
@@ -110,6 +118,7 @@ export default function GradientMaker() {
         toast.error("복사하지 못했습니다.");
       }
     };
+    
 
     return (
       <>
@@ -132,15 +141,24 @@ export default function GradientMaker() {
                   </div>
                   {/* right */}
                   <div className="gradient-controller">
-
-                        <div className="gradient-types">
-                            <div className="tab-type tab-active">Linear</div>
-                            <div className="tab-type">Radial</div>
-                            <div className="tab-type">Conic</div>
+                        <div
+                          className="gradient-types"
+                          style={{ "--tab-count": TAB_TYPES.length, "--tab-index": activeTab } as React.CSSProperties}
+                        >
+                          <div className="tab-indicator" aria-hidden="true"></div>
+                          {TAB_TYPES.map((label, i) => (
+                            <div
+                              key={label}
+                              className={`tab-type${activeTab === i ? " tab-active" : ""}`}
+                              onClick={() => setActiveTab(i)}
+                            >
+                              {label}
+                            </div>
+                          ))}
                         </div>
 
                         <div className="angle-wrap controller-section">
-                            <Angle/>
+                            <Angle value={options.angle} onChange={(a) => updateOption("angle", a)} />
                         </div>
 
                         <div className="color-wrap controller-section"></div>

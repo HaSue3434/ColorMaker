@@ -1,21 +1,87 @@
-/*angle*/
 .controller .flex{
     display: flex;
-    gap: 8px;
+    
 }
-.controller .range .input-angle{
+.controller .range{
+    align-items: center;
+    gap: 20px;
+}
+
+.controller .range-step{
+    margin-top: 8px;
+}
+/* 각도 입력 */
+.controller .input-angle{
+    max-width: 60px;
     width: 100%;
-    padding: 8px 12px;
-    max-width: 50px;
+    padding: 9px 0px;
+    flex: none;
+    border: var(--border-line-white);
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
     font-size: var(--small-font);
     color: var(--black-color);
-    border: var(--border-line-white);
-    border-radius: var(--btn-radius);
+    outline: none;
 }
-.controller .range .range-bar{
-    width: 100%;
-    
+.controller .input-angle:focus{
+    border-color: #E46344;
 }
-.controller .range .range-bar .bar{
-    
+
+/* 슬라이더 */
+.controller .range-bar{
+    flex: 1;
+    padding: 10px 0;         /* 누르기 쉽게 위아래 여유 */
+    cursor: pointer;
+    touch-action: none;
+    outline: none;
+}
+.controller .range-bar .bar{
+    position: relative;
+    height: 8px;
+    border-radius: 8px;
+    background: #eeeeee;
+}
+.controller .range-bar .bar-fill{
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background: #E46344;
+}
+.controller .range-bar .bar-thumb{
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #E46344;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+    transition: transform .15s ease;
+}
+.controller .range-bar:active .bar-thumb,
+.controller .range-bar:focus-visible .bar-thumb{
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* 프리셋 */
+.controller .range-step{
+    gap: 10px;
+}
+.controller .range-step .step-btn{
+    flex: 1;
+    padding: 9px 0px;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    background: #fff;
+    font-size: var(--small-font);
+    color: var(--black-color);
+    cursor: pointer;
+    transition: color .1s;
+    color: var(--black-color);
+}
+.controller .range-step .step-btn:hover,
+.controller .range-step .step-btn.active{
+    color: #E46344;
 }
