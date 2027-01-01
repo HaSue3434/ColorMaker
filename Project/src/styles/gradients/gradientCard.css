@@ -1,0 +1,148 @@
+:root{
+    --frame-radius: 12px;
+}
+
+/* 카드 목록 (4 → 3 → 2 → 1열) */
+.gradient-list{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* 카드 */
+.gradient-list .gradient-card{
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    min-width: 0;
+}
+.gradient-list .gradient-card .gradient-frame{
+    width: 100%;
+    padding: 15px;
+    border-bottom: var(--border-line-white);
+}
+.gradient-list .gradient-card .gradient-frame .gradient{
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--frame-radius);
+    transition: var(--common-trans);
+    cursor: pointer;
+}
+.gradient-list .gradient-card:hover .gradient{
+    box-shadow: 1px 3px 8px rgba(27, 27, 27, .25);
+    transform: translateY(-5px);
+}
+
+/* 하단 정보 */
+.gradient-list .gradient-card .card-footer{
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+.gradient-list .gradient-card .gradient-infor{
+    width: 100%;
+    min-width: 0;
+    padding-left: 5px;
+}
+.gradient-list .gradient-card .gradient-name .name{
+    font-size: var(--medium-font);
+    color: var(--black-color);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.gradient-list .gradient-card .gradient-attribute{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-top: 4px;
+}
+.gradient-list .gradient-card .gradient-attribute .type > p{
+    color: #888;
+    font-size: var(--small-font);
+}
+
+/* 색 원 (겹침 + 파임) */
+.gradient-list .colors{
+    --size: 15px;
+    --overlap: 2px;
+    --gap: 3.5px;
+    display: flex;
+    align-items: center;
+}
+.gradient-list .colors .color{
+    width: var(--size);
+    height: var(--size);
+    flex: none;
+    border-radius: 50%;
+}
+.gradient-list .colors .color + .color{
+    margin-left: calc(var(--overlap) * -1);
+}
+.gradient-list .colors .color:not(:last-child){
+    --cut-x: calc(var(--size) * 1.5 - var(--overlap));
+    --cut-r: calc(var(--size) / 2 + var(--gap));
+    -webkit-mask: radial-gradient(circle at var(--cut-x) 50%, transparent var(--cut-r), #000 calc(var(--cut-r) + .5px));
+            mask: radial-gradient(circle at var(--cut-x) 50%, transparent var(--cut-r), #000 calc(var(--cut-r) + .5px));
+}
+
+/* 버튼 */
+.gradient-list .btn-group{
+    flex: none;
+    display: flex;
+    align-items: center;
+}
+.gradient-list .btn-group .btn{
+    height: 32px;
+    width: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 7px;
+}
+.gradient-list .btn-group .dropdown-wrap{
+    border-radius: 7px;
+    cursor: pointer;
+}
+.gradient-list .btn-group .like-btn{
+    padding: 8px;
+}
+.gradient-list .btn-group .btn:hover{
+    background: #eaeaea;
+}
+.gradient-list .like-btn.is-liked{
+    background: transparent !important;
+}
+
+/* 좋아요 튕김 */
+@keyframes heartPop{
+    0%   { transform: scale(1); }
+    30%  { transform: scale(.75); }
+    60%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+.gradient-list .like-btn .like-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.gradient-list .like-btn .like-icon.heart-pop{
+    animation: heartPop .35s ease-out;
+}
+
+/* 반응형 */
+@media (max-width: 1280px){
+    .gradient-list{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px){
+    .gradient-list{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 640px){
+    .gradient-list{ grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .gradient-list .gradient-card .gradient-frame{ padding: 12px; }
+    .gradient-list .gradient-card .card-footer{ padding: 12px 15px; }
+    .gradient-list .gradient-card .gradient-frame .gradient{ aspect-ratio: 2 / 1; }
+}
