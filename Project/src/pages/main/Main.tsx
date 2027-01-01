@@ -17,6 +17,8 @@ import PaletteLoading from "../../component/common/PaletteLoading";
 import { debugLoading } from "../../utils/debugLoading";
 import { useVirtualGrid } from "../../hooks/useVirtualGrid";
 import Reveal from "../../component/common/Reveal";
+import { makePaletteName } from "../../utils/randomPaletteName";
+import { useCopyHex } from "../../hooks/useCopyHex";
 
 
 import "../../common.css";
@@ -42,10 +44,10 @@ export default function Main({ palettes: palettesProp }: Props) {
     // 팔레트 모음: Supabase palettes 테이블 (kind = 'curated')
     const { palettes: dbPalettes, status, removePalette } = useCuratedPalettes();
     const { isAdmin } = useAuth();
-    
+    const { copyHex, isCopied } = useCopyHex();
     const [selectedId, setSelectedId] = useState<string | number | null | undefined>(undefined);
     const [pickedColors, setPickedColors] = useState(DEFAULT_VIEW_COLORS);
-
+    const [shuffleName, setShuffleName] = useState("Shuffled Palette");
 
     const viewCardRef = useRef<HTMLDivElement>(null);
     useLayoutEffect(() => {
@@ -126,7 +128,7 @@ export default function Main({ palettes: palettesProp }: Props) {
     const viewItem: PaletteItem = activePalette ?? {
       id: "shuffle",
       colors: viewColors,
-      paletteName: "Shuffled Palette",
+      paletteName: shuffleName,
       tags: [],
       likes: 0,
     };
@@ -154,11 +156,13 @@ export default function Main({ palettes: palettesProp }: Props) {
                         <div className="btn-group">
                             <div className="btn this-edit"><p>Edit this Palette</p></div>
                             <div
-                              className="btn shuffle"
-                              onClick={() => {
-                                setSelectedId(null); // 팔레트 모음 선택 해제
-                                setPickedColors(harmonyPalette());
-                              }}
+                                className="btn shuffle"
+                                onClick={() => {
+                                    const colors = harmonyPalette();
+                                    setSelectedId(null);          // 팔레트 모음 선택 해제
+                                    setPickedColors(colors);
+                                    setShuffleName(makePaletteName(colors));   // 색에 맞는 이름
+                                }}
                             >
                               <p>Shuffle</p>
                             </div>
@@ -203,12 +207,9 @@ export default function Main({ palettes: palettesProp }: Props) {
                                 <div className="floor sub-background"
                                 style={{ background: subBg }}>
                                     <div className="palette-infor">
-                                        <p className="palette-name">Palette name</p>
-                                        <div className="palette-tag">
-                                            <span>Palette tag</span>
-                                            <span>Palette tag</span>
-                                            <span>Palette tag</span>
-                                        </div>
+                                        <p className="palette-name" title={viewItem.paletteName}>
+                                            {viewItem.paletteName}
+                                        </p>
                                     </div>
                                     <div className="btn-group">
                                         <PaletteCustomDropdown
@@ -219,11 +220,23 @@ export default function Main({ palettes: palettesProp }: Props) {
                                     </div>
                                 </div>
                                 <div className="color-palette">
-                                    <div className="background color" style={{ background: bg }}></div>
-                                    <div className="sub-background color" style={{ background: subBg }}></div>
-                                    <div className="point color" style={{ background: point }}></div>
-                                    <div className="sub-point color" style={{ background: subPoint }}></div>
-                                    <div className="border color" style={{ background: border }}></div>
+                                  {[
+                                    { role: "background", hex: bg },
+                                    { role: "sub-background", hex: subBg },
+                                    { role: "point", hex: point },
+                                    { role: "sub-point", hex: subPoint },
+                                    { role: "border", hex: border },
+                                  ].map(({ role, hex }) => (
+                                    <button
+                                      key={role}
+                                      type="button"
+                                      className={`${role} color${isCopied(`view-${role}`) ? " is-copied" : ""}`}
+                                      style={{ background: hex }}
+                                      title={hex.toUpperCase()}
+                                      aria-label={`${role} ${hex.toUpperCase()} 복사`}
+                                      onClick={(e) => copyHex(hex.toUpperCase(), `view-${role}`, e)}
+                                    />
+                                  ))}
                                 </div>
                             </div>
                         </div>

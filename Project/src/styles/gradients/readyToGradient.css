@@ -30,7 +30,9 @@
 .ready-to-gradient .gradient-list{
     row-gap: 60px;
 }
-
+.ready-to-gradient .gradient-card:hover{
+    border: 1px solid  var(--point);
+}
 @media (max-width: 1024px){
     .ready-to-gradient{ margin-top: 100px; }
     .ready-to-gradient .gradient-virtual{ margin-top: 28px; }
@@ -48,13 +50,16 @@
     transform: translateY(28px);
     transition:
         opacity .5s ease,
+        border .1s ease-in-out,
         transform .6s cubic-bezier(.22, 1, .36, 1);
 }
 .ready-to-gradient .gradient-card.reveal.is-visible{
     opacity: 1;
-    transform: none;
     transition-delay: var(--reveal-delay, 0ms);
 }
 .ready-to-gradient .gradient-card.reveal:has(.custom-dropdown){
     z-index: 20;
+}
+.ready-to-gradient .gradient-card.reveal.is-visible:hover{
+    border: 1px solid  var(--point);
 }

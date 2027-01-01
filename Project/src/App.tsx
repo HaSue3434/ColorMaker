@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Outlet, useLocation, Navigate } from "react-router-dom";
 import { useRef } from "react";
 import { Toaster } from "react-hot-toast";
+import Success from "./assets/icons/success.svg?react";
 
 import Header from "./component/header/Header";
 import Sidebar from "./component/sidebar/Sidebar";
@@ -69,6 +70,13 @@ function App() {
           reverseOrder={true}
           toastOptions={{
             duration: 3000,
+            className: "app-toast",                 // 모든 toast 공통 클래스
+            success: {
+              icon: <Success className="app-toast-icon" />,   // 성공은 전부 같은 체크 아이콘
+            },
+            error: {
+              className: "app-toast is-error",
+            },
           }}
         />
     </>

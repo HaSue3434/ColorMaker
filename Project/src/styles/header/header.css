@@ -1,7 +1,7 @@
 .fixed-header {
     position: sticky; 
     top: 0;  
-    width: calc(100vw - var(--side-width));  
+    width: 100%;  
     flex-shrink: 0;
     padding: 0 35px;
     z-index: 999;
@@ -15,7 +15,7 @@
     background: #fff;
     width: 100%;
     height: auto;
-    max-width: calc(var(--container-width) + 35px);
+    max-width: calc(var(--container-width) + 55px);
     /*border-radius: calc(var(--common-radius) + 5px);*/
     border-bottom-left-radius: calc(var(--common-radius) + 5px);
     border-bottom-right-radius: calc(var(--common-radius) + 5px);

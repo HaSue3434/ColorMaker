@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import toast from "react-hot-toast";
 
-import Success from "../assets/icons/success.svg?react";
-
 interface UseCopyHexOptions {
   resetDelay?: number;
   stopPropagation?: boolean;
@@ -60,21 +58,7 @@ export function useCopyHex(options?: UseCopyHexOptions) {
           timerRef.current = null;
         }, resetDelay);
 
-        toast(toastMessage(text), {
-            icon: (
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
-              >
-                <Success />
-              </span>
-            ),
-            className: "custom-copy-toast",
-        });
+        toast.success(toastMessage(text));
 
         return true;
       } catch {

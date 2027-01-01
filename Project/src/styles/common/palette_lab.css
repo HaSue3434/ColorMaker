@@ -131,7 +131,7 @@
     flex-shrink: 0;
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .count {
-    font-size: var(--small-font);
+    font-size: 14px;
     transition: var(--common-trans);
     font-weight: var(--font-weight-medium);
     color: var(--black-color);
@@ -289,6 +289,50 @@ body.dropdown-open .dropdown-wrap.is-open *{
 /* 스크롤 영역은 살려 둠 → 열린 상태에서도 휠 스크롤 가능 */
 body.dropdown-open #center > .container{
     pointer-events: auto !important;
+}
+
+/* ───────── 드롭다운 방향 (CardDropdown 이 data- 속성으로 정함) ───────── */
+
+/* depth1: 오른쪽이 모자라면 왼쪽으로 */
+.custom-dropdown[data-align="right"]{
+    left: auto;
+    right: 0;
+    transform-origin: top right;
+}
+/* depth1: 아래가 모자라면 위로 */
+.custom-dropdown[data-vpos="top"]{
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform-origin: bottom left;
+}
+.custom-dropdown[data-vpos="top"][data-align="right"]{
+    transform-origin: bottom right;
+}
+
+/* depth2: 오른쪽이 모자라면 항목 왼쪽으로 */
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-subh="left"] .sub-menu-wrap{
+    left: auto;
+    right: 100%;
+    transform-origin: top right;
+}
+/* depth2: 아래가 모자라면 항목 아래쪽 끝에 맞춰 위로 */
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-subv="up"] .sub-menu-wrap{
+    top: auto;
+    bottom: 0;
+    transform-origin: bottom left;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-subh="left"][data-subv="up"] .sub-menu-wrap{
+    transform-origin: bottom right;
+}
+
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-open="true"] .sub-menu-wrap{
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+}
+/* 열린 항목 표시 */
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-open="true"] > .list{
+    background: #F3F4F5;
 }
 
 @media (max-width: 1440px){

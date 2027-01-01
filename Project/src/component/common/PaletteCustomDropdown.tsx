@@ -32,11 +32,8 @@ import ITailwind from "../../assets/icons/tailwind.svg?react";
 
 interface PaletteCustomDropdownProps {
   item: PaletteItem;
-  /** 저장(좋아요) 대상 id — 없으면 저장 항목을 숨김 (예: 일반 사용자의 "내 팔레트") */
   likeId?: string | number;
-  /** 있으면 "팔레트 삭제" 항목이 보임 (색상표 보관소에서만 넘김) */
   onDelete?: () => void;
-  /** 페이지마다 다른 메뉴를 넣고 싶을 때 (안 넘기면 기본 메뉴) */
   children?: ReactNode;
   triggerClassName?: string;
 }

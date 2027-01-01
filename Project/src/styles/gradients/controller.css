@@ -106,11 +106,13 @@
     background: var(--stop-color);
     box-shadow: 0 0 0 1px #eaeaea, 0 2px 4px rgba(27, 27, 27, .15);
     transform: translate(-50%, -50%);
-    cursor: grab;
     touch-action: none;
-    transition: box-shadow .2s;
+    cursor: pointer;
+    transition: box-shadow .1s, transform .15s ease;
 }
-.stop-handle:active{ cursor: grabbing; }
+.stop-handle:hover{
+    transform: translate(-50%, -50%) scale(1.15);
+}
 
 /* 목록 (2열) */
 .stop-list{

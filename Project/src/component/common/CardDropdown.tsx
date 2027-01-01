@@ -1,5 +1,12 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
-import "../../styles/common/palette_lab.css"
+import { 
+    useEffect, 
+    useLayoutEffect, 
+    useRef, useState, 
+    type KeyboardEvent, 
+    type MouseEvent, 
+    type ReactNode } 
+from "react";import "../../styles/common/palette_lab.css"
+
 interface DropdownProps {
   /** 버튼 안에 들어갈 내용 (아이콘 / 글자) */
   trigger: ReactNode;
@@ -54,6 +61,64 @@ export default function Dropdown({
     frameRef.current = null;
     timerRef.current = null;
   };
+// 열릴 때: 메뉴(depth1) 방향 결정 / 하위 메뉴(depth2)는 마우스를 올릴 때 실제 위치로 결정
+useLayoutEffect(() => {
+  if (phase !== "open") return;
+  const wrap = wrapRef.current;
+  const menu = menuRef.current;
+  if (!wrap || !menu) return;
+
+  const GAP = 6;     // 버튼 ↔ 메뉴 간격 (CSS 의 6px 과 같게)
+  const MARGIN = 8;  // 화면 끝에서 띄울 여유
+
+  // 보이는 영역: 스크롤 영역(스크롤바 제외) 또는 화면
+  const getView = () => {
+    const scroller = wrap.closest("#center > .container") as HTMLElement | null;
+    if (!scroller) {
+      return { top: 0, right: document.documentElement.clientWidth, bottom: window.innerHeight };
+    }
+    const r = scroller.getBoundingClientRect();
+    return { top: r.top, right: r.left + scroller.clientWidth, bottom: r.top + scroller.clientHeight };
+  };
+
+  // ── depth1: 열릴 때 한 번 ──
+  const placeMenu = () => {
+    const view = getView();
+    const wrapRect = wrap.getBoundingClientRect();
+    const menuWidth = menu.offsetWidth;   
+    const menuHeight = menu.offsetHeight;
+
+    menu.dataset.align = wrapRect.left + menuWidth > view.right - MARGIN ? "right" : "left";
+
+    const spaceBelow = view.bottom - MARGIN - (wrapRect.bottom + GAP);
+    const spaceAbove = wrapRect.top - GAP - (view.top + MARGIN);
+    menu.dataset.vpos = menuHeight > spaceBelow && spaceAbove > spaceBelow ? "top" : "bottom";
+  };
+
+  // ── depth2: 항목에 마우스를 올린 순간의 실제 위치로 ──
+  const placeSub = (e: PointerEvent) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>(".sub-menu");
+    if (!li || !menu.contains(li)) return;
+    const sub = li.querySelector<HTMLElement>(".sub-menu-wrap");
+    if (!sub) return;
+
+    const view = getView();
+    const liRect = li.getBoundingClientRect();
+    const subWidth = sub.offsetWidth;
+    const subHeight = sub.offsetHeight;
+
+    li.dataset.subh = liRect.right + subWidth > view.right - MARGIN ? "left" : "right";
+    li.dataset.subv = liRect.top + subHeight > view.bottom - MARGIN ? "up" : "down";
+  };
+
+  placeMenu();
+  menu.addEventListener("pointerover", placeSub);
+  window.addEventListener("resize", placeMenu);
+  return () => {
+    menu.removeEventListener("pointerover", placeSub);
+    window.removeEventListener("resize", placeMenu);
+  };
+}, [phase]);
 
   const open = () => {
     clearPending();
@@ -127,8 +192,25 @@ export default function Dropdown({
     };
     // 드롭다운 안의 요소를 누르면 그 요소의 동작이 실행된 뒤 닫힘
     const handleMenuClick = (e: MouseEvent<HTMLDivElement>) => {
-      e.stopPropagation();
-      close();
+        e.stopPropagation();
+        const target = e.target as HTMLElement;
+        const subRow = target.closest<HTMLElement>(".sub-menu");
+        const inSubMenu = target.closest(".sub-menu-wrap");
+          
+        if (subRow && !inSubMenu) {
+          const willOpen = subRow.dataset.open !== "true";
+          // 다른 하위 메뉴는 닫기
+          menuRef.current
+            ?.querySelectorAll<HTMLElement>(".sub-menu[data-open='true']")
+            .forEach((el) => {
+              if (el !== subRow) delete el.dataset.open;
+            });
+          if (willOpen) subRow.dataset.open = "true";
+          else delete subRow.dataset.open;
+          return; // 드롭다운은 그대로 열어 둠
+        }
+      
+        close();
     };
 
   return (

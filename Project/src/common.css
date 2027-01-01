@@ -127,15 +127,22 @@ a{
 
 
 /*toast style*/
-.custom-copy-toast {
-  background: #181818 !important;
-  color: #f4f4f4 !important;
-  font-size: 15px !important;
-  padding: 10px 12px 10px 12px !important;
+.app-toast{
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+    background: #272727 !important;
+    color: #fff !important;
+    font-size: var(--small-font) !important;
+    font-weight: var(--font-weight-medium);
+    box-shadow: 0 8px 24px rgba(27, 27, 27, .18) !important;
 }
-.custom-copy-toast > div {
-  margin: 0 !important;
-  justify-content: flex-start !important;
-  padding-left: 8px;
+.app-toast.is-error{
+    background: #fff !important;
+    color: #E5484D !important;
+    border: 1px solid #f3d3d4;
+}
+.app-toast-icon{
+    flex: none;
+    display: inline-flex;
 }
 /*toast style*/

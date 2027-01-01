@@ -7,14 +7,17 @@ import { notifyLibraryChanged, reloadLikes, useLikes } from "../../hooks/useLike
 import { fetchLibrary, trashLibraryPalette, type LibraryEntry } from "../../api/library";
 import { deleteCuratedPalette } from "../../api/palettes";
 import { debugLoading, debugEmpty } from "../../utils/debugLoading";
-
-
+import { useVirtualGrid } from "../../hooks/useVirtualGrid";
+import Reveal from "../../component/common/Reveal";
 
 import "../../common.css";
 import "../../styles/main/styles.css";
 import "../../styles/library/library.css";
 import PaletteLoading from "../../component/common/PaletteLoading";
 import LibraryEmpty from "./LibraryEmpty";
+
+/** 보관소 열 개수 (palette_lab.css 의 repeat(3, ...) 와 같게) */
+const getLibraryColumns = () => 3;
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -24,6 +27,20 @@ export default function LibraryPage() {
     const [entries, setEntries] = useState<LibraryEntry[]>([]);
     const [status, setStatus] = useState<Status>("idle");
     const userId = user?.id ?? null;
+
+    // 화면에 그릴 목록 (가상 스크롤보다 먼저 있어야 함)
+    const visibleEntries = userId && !debugEmpty ? entries : [];
+
+    // 가상 스크롤: 보이는 줄만 그림
+    const {
+        wrapRef: libraryWrapRef,
+        gridRef: libraryGridRef,
+        cols: libraryCols,
+        start: libraryStart,
+        end: libraryEnd,
+        topSpace: libraryTopSpace,
+        bottomSpace: libraryBottomSpace,
+    } = useVirtualGrid(visibleEntries.length, getLibraryColumns);
 
     useEffect(() => {
       if (!userId) return;
@@ -73,50 +90,60 @@ export default function LibraryPage() {
     const isLoading = !debugEmpty && (debugLoading || authLoading || firstLoad);
 
     const isEmpty = debugEmpty || (!isLoading && Boolean(userId) && status === "success" && entries.length === 0);
-    
+
     const statusMessage = isLoading || isEmpty
       ? null
       : !userId
       ? "로그인하면 색상표 보관소를 볼 수 있습니다."
       : null;
-    
-    const visibleEntries = userId && !debugEmpty ? entries : [];
 
     return (
       <div className="main-container library-page">
         <div className="wrap">
             <div className="palette-lab">
               {statusMessage && <p className="palette-status">{statusMessage}</p>}
-                
+
               {isEmpty ? (
                 <LibraryEmpty />
+              ) : isLoading ? (
+                <div className="palette-explore loading-explore">
+                  <PaletteLoading />
+                </div>
               ) : (
-                <div className={`palette-explore${isLoading ? " loading-explore" : ""}`}>
-                  {isLoading ? (
-                    <PaletteLoading />
-                  ) : (
-                    visibleEntries.map((entry) => (
-                      <PaletteCard
+                <div className="palette-virtual" ref={libraryWrapRef}>
+                  {/* 위쪽 빈 공간 (안 그린 줄들) */}
+                  <div style={{ height: libraryTopSpace }} aria-hidden="true" />
+
+                  <div className="palette-explore" ref={libraryGridRef}>
+                    {visibleEntries.slice(libraryStart, libraryEnd).map((entry, i) => (
+                      <Reveal
                         key={entry.id}
-                        item={entry.palette}
-                        likeId={isAdmin || entry.source === "liked" ? entry.likeId : undefined}
-                        onDelete={() => handleDelete(entry)}
-                        badge={
-                          isAdmin || entry.source === "liked" ? (
-                            <LikeButton
-                              id={entry.likeId}
-                              likes={entry.palette.likes}
-                              className="custom btn foot-box"
-                            />
-                          ) : (
-                            <div className="custom btn foot-box my-palette">
-                              <p className="my-palette-txt">내 팔레트</p>
-                            </div>
-                          )
-                        }
-                      />
-                    ))
-                  )}
+                        delay={((libraryStart + i) % libraryCols) * 70}
+                      >
+                        <PaletteCard
+                          item={entry.palette}
+                          likeId={isAdmin || entry.source === "liked" ? entry.likeId : undefined}
+                          onDelete={() => handleDelete(entry)}
+                          badge={
+                            isAdmin || entry.source === "liked" ? (
+                              <LikeButton
+                                id={entry.likeId}
+                                likes={entry.palette.likes}
+                                className="custom btn foot-box"
+                              />
+                            ) : (
+                              <div className="custom btn foot-box my-palette">
+                                <p className="my-palette-txt">내 팔레트</p>
+                              </div>
+                            )
+                          }
+                        />
+                      </Reveal>
+                    ))}
+                  </div>
+
+                  {/* 아래쪽 빈 공간 */}
+                  <div style={{ height: libraryBottomSpace }} aria-hidden="true" />
                 </div>
               )}
             </div>
