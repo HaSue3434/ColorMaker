@@ -10,7 +10,8 @@ import "../../common.css";
 import "../../styles/header/header.css";
 import Search from "../../assets/icons/search.svg?react";
 import Cancel from "../../assets/icons/cancel.svg?react";
-import { COLOR_TAGS, CATEGORY_TAGS, type TagOption } from "../../constants/tagOption";
+import { type TagOption } from "../../constants/tagOption";
+import { useTags } from "../../hooks/useTags";
 import { useAnimatedPresence } from "../../hooks/useAnimatedPresence";
 
 const MAX_WIDTH_RATIO = 0.8;
@@ -26,6 +27,9 @@ function parseCompletedHexColor(raw: string): string | null {
 }
 
 export default function Header() {
+
+    
+  const { category: categoryTags, color: colorTags } = useTags();
   const {
     ref: searchDropdownRef,
     isMounted: isSearchDropdownMounted,
@@ -38,6 +42,7 @@ export default function Header() {
   const [selectedTags, setSelectedTags] = useState<TagOption[]>([]);
   const [visibleCount, setVisibleCount] = useState(0);
   const [hasHorizontalScrollbar, setHasHorizontalScrollbar] = useState(false);
+  
 
   const containHeaderRef = useRef<HTMLDivElement>(null);
   
@@ -390,7 +395,7 @@ export default function Header() {
             <div className="color-type types">
               <p className="dr-section">Color Type</p>
               <div className="tag-color tag-wrap">
-                {COLOR_TAGS.map((tag) => {
+                {colorTags.map((tag) => {
                   const isSelected = selectedTags.some(
                     (item) => item.id === tag.id
                   );
@@ -418,7 +423,7 @@ export default function Header() {
             <div className="category types">
               <p className="dr-section">Category</p>
               <div className="tag-category tag-wrap">
-                {CATEGORY_TAGS.map((tag) => {
+                {categoryTags.map((tag) => {
                   const isSelected = selectedTags.some(
                     (item) => item.id === tag.id
                   );
