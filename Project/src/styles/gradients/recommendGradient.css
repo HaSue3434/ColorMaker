@@ -131,7 +131,11 @@
 }
 .recommend-gradients .btn-group .like-btn{
     padding: 8px;
+    transition: var(--common-trans);
 
+}
+.recommend-gradients .btn-group .like-btn.is-liked:hover{
+    background-color: rgba(255, 82, 66, 0.1) !important;
 }
 .recommend-gradients .btn-group .btn:hover{
     background: #eaeaea;

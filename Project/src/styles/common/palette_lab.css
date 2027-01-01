@@ -102,7 +102,7 @@
 }
 .main-container > .wrap .comm-card .card-footer .foot-l .palette-infor .palette-tag > .tag {
     color: var(--sub-color);
-    font-size:12px;
+    font-size:var(--small-font);
     white-space: nowrap;
 }
 

@@ -24,7 +24,9 @@
     align-items: center;
     justify-content: center;
 }
-
+.like-btn.is-liked:hover{
+    background-color: #FBE8E3 !important;
+}
 /* 누를 때마다(좋아요 / 취소 모두) 실행 — 그라데이션 카드와 같은 모션 */
 .like-btn.is-animating .like-icon{
     animation: heartPop .35s ease-out;

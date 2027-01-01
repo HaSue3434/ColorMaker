@@ -51,6 +51,7 @@ export default function PaletteCard({ item, badge, menu, likeId,onDelete, select
             <div className="palette-name">
               <p className="name">{item.paletteName}</p>
             </div>
+            {/* 
             <div className="palette-tag">
               {item.tags.slice(0, 3).map((tag, tIdx) => (
                 <p key={`${item.id}-tag-${tIdx}`} className="tag">
@@ -59,6 +60,7 @@ export default function PaletteCard({ item, badge, menu, likeId,onDelete, select
               ))}
               {item.tags.length > 3 && <p className="tag">...</p>}
             </div>
+            */}
           </div>
         </div>
         <div className="foot-r">

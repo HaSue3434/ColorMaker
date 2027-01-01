@@ -9,6 +9,7 @@ import CssIcon from "../../assets/icons/css.svg?react";
 import ScssIcon from "../../assets/icons/scss.svg?react";
 import TailwindIcon from "../../assets/icons/tailwind.svg?react";
 import ImgSave from "../../assets/icons/img_save.svg?react";
+import Export from "../../assets/icons/exportArrow.svg?react";
 
 
 interface CodeBoxProps {
@@ -102,7 +103,7 @@ export default function CodeBox({ gradient }: CodeBoxProps) {
           aria-expanded={menuOpen}
         >
           Export
-          <span className={`copy-as-arrow${menuOpen ? " open" : ""}`}>›</span>
+          <span className={`copy-as-arrow${menuOpen ? " open" : ""}`}><Export/></span>
         </button>
 
         {menuMounted && (
