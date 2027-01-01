@@ -1,13 +1,14 @@
 .fixed-header {
-    position: fixed;
+    position: sticky; 
     top: 0;  
     width: calc(100vw - var(--side-width));  
+    flex-shrink: 0;
     padding: 0 35px;
     z-index: 999;
     display: flex;
     justify-content: center;
-    height: auto;
-    min-width: 400px;
+    height: 0;
+    align-self: stretch;
 }
 
 .fixed-header .contain-header {
@@ -216,3 +217,18 @@
     fill: #999999;
 }
 /*dropdown hover event*/
+@media (max-width: 1536px){
+    .fixed-header{
+        width: 100%;
+        background: #fff;
+        
+        padding: 0 0;
+    }
+    .fixed-header .contain-header{
+        max-width: 100%;
+        border-radius: 0;
+    }
+    .fixed-header .contain-header .dropdown-container {
+        border-radius: 0;
+    }
+}

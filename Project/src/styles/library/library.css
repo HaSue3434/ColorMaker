@@ -11,9 +11,6 @@
     width: 100%;
     max-width: var(--container-width);
 }
-.main-container.library-page > .wrap .palette-lab{
-    margin-top: 90px !important;
-}
 .my-palette{
     background: #e9feef !important;
     padding: 0px 12px !important;

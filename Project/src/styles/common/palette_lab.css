@@ -1,6 +1,6 @@
 .palette-lab {
     width: 100%;
-    margin-top: clamp(60px, 8vw, 80px);
+    margin-top: clamp(35px, 8vw, 35px);
 }
 
 .palette-explore {
@@ -289,4 +289,15 @@ body.dropdown-open .dropdown-wrap.is-open *{
 /* 스크롤 영역은 살려 둠 → 열린 상태에서도 휠 스크롤 가능 */
 body.dropdown-open #center > .container{
     pointer-events: auto !important;
+}
+
+@media (max-width: 1440px){
+    .palette-explore{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 360px){
+    .palette-explore{
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
 }
