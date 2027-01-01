@@ -1,0 +1,31 @@
+<svg width="232" height="231" viewBox="0 0 232 231" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_1308_3867)">
+<path d="M210 131C216.627 131 222 136.373 222 143V207C222 213.627 216.627 219 210 219H146C139.373 219 134 213.627 134 207V143C134 136.373 139.373 131 146 131H210Z" fill="url(#paint0_radial_1308_3867)"/>
+<path d="M171 47C175.418 47 179 50.5817 179 55V104C179 108.418 175.418 112 171 112H128.748C120.965 114.263 116.413 118.166 114 124.803V169C114 173.418 110.418 177 106 177H57C52.5817 177 49 173.418 49 169V120C49 115.582 52.5817 112 57 112H99.9785C107.1 109.416 111.395 105.188 114 98.1084V55C114 50.5817 117.582 47 122 47H171Z" fill="url(#paint1_radial_1308_3867)"/>
+<path d="M82 4C88.6274 4 94 9.37258 94 16V80C94 86.6274 88.6274 92 82 92H18C11.3726 92 6 86.6274 6 80V16C6 9.37258 11.3726 4 18 4H82Z" fill="url(#paint2_radial_1308_3867)"/>
+</g>
+<defs>
+<filter id="filter0_d_1308_3867" x="0" y="0" width="232" height="231" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2" dy="4"/>
+<feGaussianBlur stdDeviation="4"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.240385 0 0 0 0 0.240385 0 0 0 0 0.240385 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1308_3867"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1308_3867" result="shape"/>
+</filter>
+<radialGradient id="paint0_radial_1308_3867" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114 111.5) rotate(45) scale(112.45 112.973)">
+<stop stop-color="#E46344"/>
+<stop offset="1" stop-color="#AC1DFF"/>
+</radialGradient>
+<radialGradient id="paint1_radial_1308_3867" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114 111.5) rotate(45) scale(112.45 112.973)">
+<stop stop-color="#E46344"/>
+<stop offset="1" stop-color="#AC1DFF"/>
+</radialGradient>
+<radialGradient id="paint2_radial_1308_3867" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(114 111.5) rotate(45) scale(112.45 112.973)">
+<stop stop-color="#E46344"/>
+<stop offset="1" stop-color="#AC1DFF"/>
+</radialGradient>
+</defs>
+</svg>

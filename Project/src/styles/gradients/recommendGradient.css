@@ -16,6 +16,7 @@
     letter-spacing: var(--letter-spacing);
     font-weight: var(--font-weight-medium);
     font-size: var(--medium-font);
+    line-height: 1.2;
 }
 .recommend-gradients .recommend-header .recomm-sub{
     color: var(--sub-color);
@@ -24,15 +25,15 @@
 .recommend-gradients .gradient-list{
     margin-top: 16px;
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    min-height: 240px;
 }
 .recommend-gradients .gradient-list .gradient-card{
     background: #fff;
     display: flex;
     flex-direction: column;
     border-radius: 15px;
+    min-width: 0;
     transition: var(--common-trans);
     border: var(--border-line-white);
 }
@@ -48,6 +49,7 @@
     border-radius: var(--frame-radius);
     transition: var(--common-trans);
     cursor: pointer;
+    aspect-ratio: 16 / 9; 
 
 }
 .recommend-gradients .gradient-list .gradient-card .card-footer{
@@ -66,6 +68,7 @@
     line-height: 1.2;
     white-space: nowrap;
     text-overflow: ellipsis;
+    overflow: hidden;
 }
 .recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor .gradient-attribute{
     display: flex;
@@ -160,4 +163,47 @@
 }
 .recommend-gradients .btn-group .like-btn .like-icon.heart-pop{
     animation: heartPop .35s ease-out;
+}
+
+
+/* 노트북: 3열 */
+@media (max-width: 1280px){
+    .recommend-gradients .gradient-list{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* 태블릿: 2열 */
+@media (max-width: 1024px){
+    .recommend-gradients{
+        margin-top: 40px;
+    }
+    .recommend-gradients .gradient-list{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* 모바일: 1열 */
+@media (max-width: 640px){
+    .recommend-gradients{
+        margin-top: 32px;
+    }
+    .recommend-gradients .recommend-header{
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+    .recommend-gradients .gradient-list{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+    .recommend-gradients .gradient-list .gradient-card .gradient-frame{
+        padding: 12px;
+    }
+    .recommend-gradients .gradient-list .gradient-card .card-footer{
+        padding: 12px 15px;
+    }
+    .recommend-gradients .gradient-list .gradient-card .gradient-frame .gradient{
+        aspect-ratio: 2 / 1;   /* 한 줄에 하나라 조금 납작하게 */
+    }
 }
