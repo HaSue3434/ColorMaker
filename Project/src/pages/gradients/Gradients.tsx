@@ -11,6 +11,7 @@ import Angle from "./Angle";
 import ColorStop, { type GradientStop } from "./ColorStop";
 import CodeBox from "./CodeBox";
 import Recommend from "./RecommendGradient";
+import ReadyToGradient from "./ReadyToGradient";
 
 import Shuffle from "../../assets/icons/shuffle.svg?react"
 
@@ -188,8 +189,22 @@ export default function GradientMaker() {
                     </div>
                 </div>
 
-                <Recommend/>
-
+                <Recommend
+                    onSelect={(g) => {
+                      const colors = g.colors.length === 1 ? [g.colors[0], g.colors[0]] : g.colors;
+                      setStops((prev) =>
+                        colors.map((c, i) => ({
+                          id: prev[i]?.id ?? Date.now() + i,
+                          color: c,
+                          position: Math.round((i / (colors.length - 1)) * 100),
+                        }))
+                      );
+                      setOptions((prev) => ({ ...prev, type: g.type, angle: g.angle }));
+                      setActiveTab(["linear", "radial", "conic"].indexOf(g.type));
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                />
+                <ReadyToGradient />
             </div>
         </div>
       </>

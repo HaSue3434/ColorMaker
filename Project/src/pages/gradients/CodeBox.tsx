@@ -8,6 +8,8 @@ import "../../styles/gradients/codebox.css";
 import CssIcon from "../../assets/icons/css.svg?react";
 import ScssIcon from "../../assets/icons/scss.svg?react";
 import TailwindIcon from "../../assets/icons/tailwind.svg?react";
+import ImgSave from "../../assets/icons/img_save.svg?react";
+
 
 interface CodeBoxProps {
     /** linear-gradient(...) 같은 CSS 값 */
@@ -99,7 +101,7 @@ export default function CodeBox({ gradient }: CodeBoxProps) {
           onClick={toggleMenu}
           aria-expanded={menuOpen}
         >
-          Copy as…
+          Export
           <span className={`copy-as-arrow${menuOpen ? " open" : ""}`}>›</span>
         </button>
 
@@ -114,14 +116,22 @@ export default function CodeBox({ gradient }: CodeBoxProps) {
               return (
                 <li key={f.label} style={{ "--i": i } as CSSProperties}>
                   <button type="button" onClick={() => copy(f.value, f.label)}>
-                    <span className="copy-as-icon">
-                      <Icon />
-                    </span>
+                    <span className="copy-as-icon"><Icon /></span>
                     <span className="copy-as-label">{f.label}</span>
                   </button>
                 </li>
               );
             })}
+
+            <li className="copy-as-hr" aria-hidden="true"></li>
+        
+            {/* Save: 기능은 나중에 */}
+            <li style={{ "--i": formats.length } as CSSProperties}>
+              <button type="button" className="copy-as-save">
+                <span className="copy-as-icon"><ImgSave /></span>
+                <span className="copy-as-label">Save</span>
+              </button>
+            </li>
           </ul>
         )}
       </div>

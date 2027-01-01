@@ -120,12 +120,8 @@
     font-weight: var(--font-weight-medium);
 }
 .codebox .copy-as-menu .copy-as-icon{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    flex: none;
+    width: 15px;
+    height: 15px;
 }
 .codebox .copy-as-menu .copy-as-icon svg{
     width: 100%;
