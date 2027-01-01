@@ -2,6 +2,8 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { useLocation } from "react-router-dom";
 import { readGradientColors } from "../../utils/editPaletteNavigation";
 import { randomGradient } from "../../utils/randomGradient";
+import ReadyToGradient from "./ReadyToGradient";
+import type { RecommendItem } from "../../utils/recommendGradient";
 
 import toast from "react-hot-toast";
 import "../../common.css";
@@ -11,7 +13,6 @@ import Angle from "./Angle";
 import ColorStop, { type GradientStop } from "./ColorStop";
 import CodeBox from "./CodeBox";
 import Recommend from "./RecommendGradient";
-import ReadyToGradient from "./ReadyToGradient";
 
 import Shuffle from "../../assets/icons/shuffle.svg?react"
 
@@ -127,7 +128,20 @@ export default function GradientMaker() {
       }
     };
     
-
+    // 카드 클릭 / "그라데이션 편집" → 위 에디터에 적용
+    const applyGradient = (g: RecommendItem) => {
+      const colors = g.colors.length === 1 ? [g.colors[0], g.colors[0]] : g.colors;
+      setStops((prev) =>
+        colors.map((c, i) => ({
+          id: prev[i]?.id ?? Date.now() + i,
+          color: c,
+          position: Math.round((i / (colors.length - 1)) * 100),
+        }))
+      );
+      setOptions((prev) => ({ ...prev, type: g.type, angle: g.angle }));
+      setActiveTab(["linear", "radial", "conic"].indexOf(g.type));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
     return (
       <>
         <div className="main-container">
@@ -189,22 +203,8 @@ export default function GradientMaker() {
                     </div>
                 </div>
 
-                <Recommend
-                    onSelect={(g) => {
-                      const colors = g.colors.length === 1 ? [g.colors[0], g.colors[0]] : g.colors;
-                      setStops((prev) =>
-                        colors.map((c, i) => ({
-                          id: prev[i]?.id ?? Date.now() + i,
-                          color: c,
-                          position: Math.round((i / (colors.length - 1)) * 100),
-                        }))
-                      );
-                      setOptions((prev) => ({ ...prev, type: g.type, angle: g.angle }));
-                      setActiveTab(["linear", "radial", "conic"].indexOf(g.type));
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                />
-                <ReadyToGradient />
+                <Recommend onSelect={applyGradient} />
+                <ReadyToGradient onSelect={applyGradient} />
             </div>
         </div>
       </>

@@ -11,10 +11,11 @@ interface GradientRow {
 }
 
 /** 추천 그라데이션 불러오기 (좋아요 많은 순 → 최신순) */
-export async function fetchGradients(): Promise<RecommendItem[]> {
+export async function fetchGradients(section: "recommend" | "ready"): Promise<RecommendItem[]> {
   const { data, error } = await supabase
     .from("gradients")
     .select("id, name, type, angle, colors, created_at")
+    .eq("section", section)
     .order("like_count", { ascending: false })
     .order("created_at", { ascending: false })
     .returns<GradientRow[]>();

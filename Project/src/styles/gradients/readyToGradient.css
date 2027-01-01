@@ -18,96 +18,10 @@
     line-height: 1.2;
     padding-top:15px;
 }
-.curated-gradients{
-    margin-top:80px;
-    width:100%;
-}
-
-.gradient-grid .gradient-card{
-    background: #fff;
-    border-radius: var(--container-radius);
-}
-.gradient-grid .gradient-card.small{
-    min-height: 320px;
-}
-.gradient-grid .gradient-card.big{
-    min-height: 400px;
-}
-
-.gradient-grid{
-    display: flex;
-    align-items: flex-start; 
-    gap: 20px;
-}
-.gradient-grid .gradient-column{
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-.gradient-grid .gradient-card{
-    background: #fff;
-    border-radius: var(--container-radius);
-    display: flex;
-    flex-direction: column;
-}
-
-.gradient-grid .gradient-card.small{
-    aspect-ratio: 1.38 / 1;   
-}
-.gradient-grid .gradient-card.big{
-    aspect-ratio: 0.97 / 1;  
-}
-.gradient-grid .gradient-card .gradient-frame{
-    height: 100%;
-    width: 100%;
-    padding: 15px;
-    flex: 1;
-    border-bottom: var(--border-line-white);
-}
-.gradient-grid .gradient-card .gradient-frame .gradient{
-    position: relative;
-    width: inherit;
-    height: inherit;
-    border-radius: var(--frame-radius); 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.gradient-grid .gradient-card .card-footer{
-    padding: 15px;
-    display: flex;
-    justify-content: space-between;
-}
-.gradient-grid .gradient-card .card-footer .gradient-infor{
-    width: 100%;
-    padding-left: 5px;
-}
-.gradient-grid .gradient-card .card-footer .gradient-infor .name{
-    font-size: var(--medium-font);
-    color: var(--black-color);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.2;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-}
-.gradient-grid .gradient-card .card-footer .gradient-infor .attribute{
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding-top: 4px;
-}
-.gradient-grid .gradient-card .card-footer .gradient-infor .attribute{
-    
-}
 @media (max-width: 1024px){
-    .gradient-grid .gradient-card.small{ aspect-ratio: 1.5 / 1; }
-    .gradient-grid .gradient-card.big{ aspect-ratio: 1.1 / 1; }
+    .ready-to-gradient{ margin-top: 100px; }
 }
-
 @media (max-width: 640px){
+    .ready-to-gradient{ margin-top: 64px; }
     .ready-to-gradient .ready-title{ font-size: 32px; }
-    .gradient-grid .gradient-card.small{ aspect-ratio: 1.7 / 1; }
-    .gradient-grid .gradient-card.big{ aspect-ratio: 1.25 / 1; }
 }
