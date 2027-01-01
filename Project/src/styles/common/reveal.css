@@ -1,0 +1,27 @@
+.reveal{
+    position: relative;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity .5s ease,
+        transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+.reveal.is-visible{
+    opacity: 1;
+    transform: none;   /* translateY(0) 대신 none → 다 나타난 뒤엔 층이 사라짐 */
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* 드롭다운이 열린 카드는 옆 카드들보다 위로 */
+.reveal:has(.custom-dropdown){
+    z-index: 20;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .reveal{
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

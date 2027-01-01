@@ -43,24 +43,18 @@
 
 /* 스크롤에 따라 fade in / out */
 .ready-to-gradient .gradient-card.reveal{
+    position: relative;
     opacity: 0;
     transform: translateY(28px);
     transition:
         opacity .5s ease,
         transform .6s cubic-bezier(.22, 1, .36, 1);
-    will-change: opacity, transform;
 }
 .ready-to-gradient .gradient-card.reveal.is-visible{
     opacity: 1;
-    transform: translateY(0);
-    transition-delay: var(--reveal-delay, 0ms);   /* 나타날 때만 순서대로 */
+    transform: none;
+    transition-delay: var(--reveal-delay, 0ms);
 }
-
-/* 움직임 줄이기 설정을 켠 사용자는 애니메이션 없이 */
-@media (prefers-reduced-motion: reduce){
-    .ready-to-gradient .gradient-card.reveal{
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
+.ready-to-gradient .gradient-card.reveal:has(.custom-dropdown){
+    z-index: 20;
 }

@@ -5,12 +5,10 @@
 .like-btn{
     cursor: pointer;
     transition: background-color 0.4s ease;
-    /* 퍼지는 빛 색상 (r, g, b) : 취소할 때는 회색 */
 }
 /* 좋아요 상태: 버튼 배경도 옅은 빨강으로 물듦 */
 .like-btn.is-liked{
     background-color: rgba(255, 82, 66, 0.1) !important;
-    --like-glow-rgb: 255, 82, 66;
 }
 /* 페이지별 hover 색상보다 우선하도록 !important 사용 */
 .like-btn.is-liked svg path{
@@ -20,72 +18,33 @@
     color: var(--like-color) !important;
 }
 
-/* 하트 + 퍼지는 빛 */
+/* 하트 */
 .like-icon{
-    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    isolation: isolate; /* ::after 를 하트 뒤에 두기 위함 */
-}
-.like-icon::after{
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(var(--like-glow-rgb), 0.55) 0%,
-        rgba(var(--like-glow-rgb), 0.25) 40%,
-        rgba(var(--like-glow-rgb), 0) 70%
-    );
-    opacity: 0;
-    transform: scale(0.4);
-    pointer-events: none;
 }
 
-/* 누를 때마다(좋아요 / 취소 모두) 실행 */
-.like-btn.is-animating .like-icon svg{
-    animation: like-heart-pop 0.8s cubic-bezier(0.17, 0.89, 0.32, 1.28);
-}
-.like-btn.is-animating .like-icon::after{
-    animation: like-glow 0.8s ease-out;
+/* 누를 때마다(좋아요 / 취소 모두) 실행 — 그라데이션 카드와 같은 모션 */
+.like-btn.is-animating .like-icon{
+    animation: heartPop .35s ease-out;
 }
 
-/* 하트가 통 튀어오르듯 커졌다가 원래 크기로 */
-@keyframes like-heart-pop{
+@keyframes heartPop{
     0%   { transform: scale(1); }
-    30%  { transform: scale(1.15); }
-    55%  { transform: scale(0.88); }
-    75%  { transform: scale(1.1); }
-    100% { transform: scale(1); }
-}
-@keyframes like-glow{
-    0%   { opacity: 0;   transform: scale(0.4); }
-    25%  { opacity: 1;   transform: scale(1.8); }
-    100% { opacity: 0;   transform: scale(3.4); }
+    30%  { transform: scale(.75); }   /* 살짝 줄어들고 */
+    60%  { transform: scale(1.15); }  /* 약간 커졌다가 */
+    100% { transform: scale(1); }     /* 원래대로 */
 }
 
-/*
-  OS에서 "애니메이션 효과 끄기"(동작 줄이기)를 켠 경우에도
-  모션이 완전히 사라지지 않도록 작게 튀는 버전으로 대체
-*/
+/* 동작 줄이기를 켠 경우: 더 작게 */
 @media (prefers-reduced-motion: reduce){
-    .like-btn.is-animating .like-icon svg{
-        animation: like-heart-pop-soft 0.3s ease-out;
-    }
-    .like-btn.is-animating .like-icon::after{
-        animation: like-glow-soft 0.5s ease-out;
+    .like-btn.is-animating .like-icon{
+        animation: heartPopSoft .25s ease-out;
     }
 }
-@keyframes like-heart-pop-soft{
+@keyframes heartPopSoft{
     0%   { transform: scale(1); }
-    50%  { transform: scale(0.8); }
+    50%  { transform: scale(.9); }
     100% { transform: scale(1); }
-}
-@keyframes like-glow-soft{
-    0%   { opacity: 0;   transform: scale(1); }
-    40%  { opacity: 0.8; transform: scale(1.2); }
-    100% { opacity: 0;   transform: scale(1.4); }
 }

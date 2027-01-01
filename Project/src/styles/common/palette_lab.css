@@ -110,11 +110,7 @@
 .main-container > .wrap .comm-card .card-footer .foot-r {
     display: flex;
     align-items: center;
-    gap: clamp(3px, 0.5vw, 8px);
     flex-shrink: 0;
-}
-.main-container > .wrap .comm-card .card-footer .foot-r .foot-box.like-btn{
-    min-width: 50px;
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .foot-box {
     display: flex;
@@ -122,9 +118,14 @@
     justify-content: center;
     gap: clamp(2px, 0.32vw, 5px);
     cursor: pointer;
-    background: var(--tag-bg-color);
-    padding: 0 clamp(8px, 0.65vw, 10px);
+    padding: 8px;
+    height: 32px;
+    min-width: 32px;
     border-radius: var(--tag-border-radius);
+    transition: var(--common-trans);
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box.like-btn{
+    padding: 8px 12px !important;
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .foot-box svg {
     flex-shrink: 0;
@@ -135,13 +136,10 @@
     font-weight: var(--font-weight-medium);
     color: var(--black-color);
 }
-.main-container > .wrap .comm-card .card-footer .foot-box {
-    height:35px;
-}
 /* 선택 & 호버 테두리 */
 .palette-lab .palette-explore .comm-card.palette-card[data-select="selected"],
 .palette-lab .palette-explore .comm-card.palette-card:hover {
-    box-shadow: 0 0 0 2px #E46344;
+    box-shadow: 0 0 0 1px #E46344;
 }
 
 
@@ -156,24 +154,26 @@
     transition: var(--common-trans);
 }
 .main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover {
-    background: rgba(228,99,68,.15);
+    background: #EAEAEA;
 }
-.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover svg path{
-    fill: var(--point);
-}
-.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover .count{
-    color: var(--point);
-}
-
 /*custom dropdown*/
 .dropdown-wrap{
     position: relative; /* 드롭다운 위치 기준 */
+}
+.dropdown-wrap.is-open .custom{
+    background: #FBE8E3;
+}
+.dropdown-wrap.is-open .custom svg path{
+    fill: var(--point);
+}
+.dropdown-wrap.is-open .custom:hover{
+    background: #FBE8E3 !important;
 }
 .custom-dropdown{
     position: absolute;
     top: calc(100% + 6px);
     left: 0;
-    z-index: 20;
+    z-index: 999;
     transform-origin: top left;
     opacity: 0;
     transform: scale(0);
@@ -183,6 +183,7 @@
     transform: scale(1);
     opacity: 1;
 }
+
 .custom-dropdown .custom-dropdown-list{
     background: #fff;
     cursor: default;
@@ -275,3 +276,17 @@
     color: #FF5242;
 }
 /*custom dropdown*/
+body.dropdown-open *{
+    pointer-events: none !important;
+}
+
+/* 열린 드롭다운(버튼 + 메뉴)만 반응 */
+body.dropdown-open .dropdown-wrap.is-open,
+body.dropdown-open .dropdown-wrap.is-open *{
+    pointer-events: auto !important;
+}
+
+/* 스크롤 영역은 살려 둠 → 열린 상태에서도 휠 스크롤 가능 */
+body.dropdown-open #center > .container{
+    pointer-events: auto !important;
+}

@@ -15,6 +15,9 @@ import { harmonyPalette } from "../../utils/harmonyPalette";
 import PaletteCustomDropdown from "../../component/common/PaletteCustomDropdown";
 import PaletteLoading from "../../component/common/PaletteLoading";
 import { debugLoading } from "../../utils/debugLoading";
+import { useVirtualGrid } from "../../hooks/useVirtualGrid";
+import Reveal from "../../component/common/Reveal";
+
 
 import "../../common.css";
 import "../../styles/main/styles.css";
@@ -28,6 +31,7 @@ import Art from "../../assets/vector/art.svg?react";
 
 /** 처음 보여줄 색: 메인 배경, 서브 배경, 포인트, 서브 포인트, 윤곽선 */
 const DEFAULT_VIEW_COLORS = ["#fafafa", "#272727", "#E46344", "#AC1DFF", "#eaeaea"];
+const getPaletteColumns = () => 3;
 
 interface Props {
   /** 직접 넘기면 DB 대신 이 목록을 사용 (테스트용) */
@@ -91,6 +95,17 @@ export default function Main({ palettes: palettesProp }: Props) {
       () => sortByLikes(palettesProp ?? dbPalettes, (p) => p.likes),
       [palettesProp, dbPalettes]
     );
+
+    const {
+        wrapRef: paletteWrapRef,
+        gridRef: paletteGridRef,
+        cols: paletteCols,
+        start: paletteStart,
+        end: paletteEnd,
+        topSpace: paletteTopSpace,
+        bottomSpace: paletteBottomSpace,
+    } = useVirtualGrid(palettes.length, getPaletteColumns);
+
 
     const firstPalette = palettes[0];
     const activeId = selectedId === undefined ? firstPalette?.id ?? null : selectedId;
@@ -223,32 +238,46 @@ export default function Main({ palettes: palettesProp }: Props) {
                     </div>
 
                     
-                    <div className={`palette-explore ${isLoading ? "loading-explore":""}`}>
-                      {isLoading ? (
+                    {isLoading ? (
+                      <div className="palette-explore loading-explore">
                         <PaletteLoading />
-                      ) : (
-                        palettes.map((item) => (
-                          <PaletteCard
-                            key={item.id}
-                            item={item}
-                            likeId={item.id}
-                            selected={activeId === item.id}
-                            onSelect={() => {
-                              setSelectedId(item.id);
-                              setPickedColors(item.colors);
-                            }}
-                            onDelete={isAdmin ? () => handleAdminDelete(item) : undefined}
-                            badge={
-                              <LikeButton
-                                id={item.id}
-                                likes={item.likes}
-                                className="custom btn foot-box"
+                      </div>
+                    ) : (
+                      <div className="palette-virtual" ref={paletteWrapRef}>
+                        {/* 위쪽 빈 공간 (안 그린 줄들) */}
+                        <div style={{ height:paletteTopSpace }} aria-hidden="true" />
+                    
+                        <div className="palette-explore" ref={paletteGridRef}>
+                          {palettes.slice(paletteStart, paletteEnd).map((item, i) => (
+                            <Reveal
+                              key={item.id}
+                              delay={((paletteStart + i) % paletteCols) * 70}
+                            >
+                              <PaletteCard
+                                item={item}
+                                likeId={item.id}
+                                selected={activeId === item.id}
+                                onSelect={() => {
+                                  setSelectedId(item.id);
+                                  setPickedColors(item.colors);
+                                }}
+                                onDelete={isAdmin ? () => handleAdminDelete(item) : undefined}
+                                badge={
+                                  <LikeButton
+                                    id={item.id}
+                                    likes={item.likes}
+                                    className="custom btn foot-box"
+                                  />
+                                }
                               />
-                            }
-                          />
-                        ))
-                      )}
-                    </div>
+                            </Reveal>
+                          ))}
+                        </div>
+                      
+                        {/* 아래쪽 빈 공간 */}
+                        <div style={{ height: paletteBottomSpace }} aria-hidden="true" />
+                      </div>
+                    )}
                 </section>
                 {/* other palettes */}
             </div>

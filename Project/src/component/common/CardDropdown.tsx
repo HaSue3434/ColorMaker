@@ -83,44 +83,53 @@ export default function Dropdown({
   const toggle = () => (isOpen ? close() : open());
 
   // 열려 있을 때만: 바깥 클릭 / Esc 로 닫기
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleClickOutside = (e: globalThis.MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) close();
-    };
-    const handleKeyDown = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-    // close 는 매 렌더 새로 만들어지지만 동작은 같음
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen]);
+    useEffect(() => {
+        if (!isOpen) return;
+        document.body.classList.add("dropdown-open")
+        const isOutside = (e: Event) =>
+            wrapRef.current !== null && !wrapRef.current.contains(e.target as Node);
+
+      // capture: 다른 요소들보다 먼저 클릭을 받아서 막음
+        const blockOutsideClick = (e: globalThis.MouseEvent) => {
+          if (!isOutside(e)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          close();
+        };
+        const handleKeyDown = (e: globalThis.KeyboardEvent) => {
+          if (e.key === "Escape") close();
+        };
+      
+        document.addEventListener("click", blockOutsideClick, true);
+        document.addEventListener("keydown", handleKeyDown);
+        return () => {
+          document.removeEventListener("click", blockOutsideClick, true);
+          document.removeEventListener("keydown", handleKeyDown);
+          document.body.classList.remove("dropdown-open")
+        };
+        
+    }, [isOpen]);
 
   // 화면을 벗어날 때 예약된 작업 정리
-  useEffect(() => clearPending, []);
+    useEffect(() => clearPending, []);
 
-  // 카드 선택 등 부모의 클릭 동작이 같이 실행되지 않도록 막음
-  const handleTriggerClick = (e: MouseEvent<HTMLDivElement>) => {
-    e.stopPropagation();
-    toggle();
-  };
-  const handleTriggerKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
+    // 카드 선택 등 부모의 클릭 동작이 같이 실행되지 않도록 막음
+    const handleTriggerClick = (e: MouseEvent<HTMLDivElement>) => {
       e.stopPropagation();
       toggle();
-    }
-  };
-  // 드롭다운 안의 요소를 누르면 그 요소의 동작이 실행된 뒤 닫힘
-  const handleMenuClick = (e: MouseEvent<HTMLDivElement>) => {
-    e.stopPropagation();
-    close();
-  };
+    };
+    const handleTriggerKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        toggle();
+      }
+    };
+    // 드롭다운 안의 요소를 누르면 그 요소의 동작이 실행된 뒤 닫힘
+    const handleMenuClick = (e: MouseEvent<HTMLDivElement>) => {
+      e.stopPropagation();
+      close();
+    };
 
   return (
     <div
