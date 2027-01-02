@@ -1,0 +1,157 @@
+.main-container > .wrap .gradient-maker{
+    padding: 25px;
+    background: #fff;
+    border-radius: calc(var(--container-radius) + 5px);
+    display: flex;
+    gap: 25px;
+    border: var(--border-line-white);
+}
+.main-container > .wrap .gradient-maker .view-gradient{
+    width: 100%;
+    max-width: 910px;
+    min-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient{
+    flex: 1;
+    width: 100%;
+    min-height: 380px;
+    border-radius: 15px;
+    position: relative;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient .random{
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    background: rgba(27,27,27,.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: var(--common-trans);
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient:hover .random{
+    opacity: 1;
+    
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step{
+    display: flex;
+    border-radius: 15px;
+    overflow: hidden; 
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step{
+    flex: 1 1 0;
+    cursor: pointer;
+    min-height: 100px;
+    transition: flex-grow 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step > .step-hex{
+    font-size: var(--small-font);
+    letter-spacing: var(--letter-spacing);
+    opacity: 0;
+    transition: var(--common-trans);
+}
+/*gradient controller*/
+.main-container > .wrap .gradient-maker .gradient-controller{
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Color Stop 영역만 남은 공간 차지 + 넘치면 스크롤 */
+.main-container > .wrap .gradient-maker .gradient-controller .color-wrap{
+    flex: 1;
+}
+
+/* 코드박스는 항상 맨 아래 */
+.main-container > .wrap .gradient-maker .gradient-controller .codebox{
+    flex: 1;
+}
+.main-container > .wrap .gradient-maker .gradient-controller .gradient-types{
+    width: 100%;
+    height: auto;
+    background: var(--btn-color);
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    padding: 6px;
+    cursor: pointer;
+    align-items: center;
+}
+.main-container > .wrap .gradient-maker .gradient-controller .gradient-types .tab-type{
+    width: 100%;
+    padding: 7px 10px;
+    position: relative;
+    font-size: var(--small-font);
+    border-radius: 7px;
+    text-align: center;
+    color: #888;
+    transition: var(--common-trans);
+}
+.main-container > .wrap .gradient-maker .gradient-controller .label{
+    padding-left: 5px;
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    color: #888;
+}
+.controller-section{
+    margin-top: 20px;
+}
+.controller-section .controller{
+    margin-top: 16px;
+}
+@media (max-width: 1480px){
+    .main-container > .wrap .gradient-maker{
+        flex-direction: column;
+    }
+    .main-container > .wrap .gradient-maker .view-gradient,
+    .main-container > .wrap .gradient-maker .gradient-controller{
+        max-width: none;
+        min-width: 0;
+        
+    }
+}
+.main-container > .wrap .gradient-maker .gradient-controller .gradient-types{
+    --pad: 4px;
+    position: relative;
+    display: flex;
+    padding: var(--pad);
+    background: #f3f3f5;
+    border-radius: 10px;
+}
+
+/* 따라다니는 흰 상자 */
+.main-container > .wrap .gradient-maker .gradient-controller .gradient-types .tab-indicator{
+    position: absolute;
+    top: var(--pad);
+    bottom: var(--pad);
+    left: var(--pad);
+    width: calc((100% - var(--pad) * 2) / var(--tab-count));
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(27, 27, 27, .08);
+    transform: translateX(calc(100% * var(--tab-index)));
+    transition: transform .15s cubic-bezier(.65, 0, .35, 1);
+}
+
+
+.main-container > .wrap .gradient-maker .gradient-controller .gradient-types .tab-type.tab-active{
+    color: var(--black-color);
+}
+/*hover event*/
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step:hover{
+    flex-grow: 1.5;
+}
+.main-container > .wrap .gradient-maker .view-gradient .gradient-step .step:hover > .step-hex{
+    opacity: 1;
+}

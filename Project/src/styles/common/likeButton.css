@@ -1,0 +1,52 @@
+/* 좋아요 버튼 (LikeButton 컴포넌트 전용, 모든 페이지 공통) */
+:root{
+    --like-color: #FF5242;
+}
+.like-btn{
+    cursor: pointer;
+    transition: background-color 0.4s ease;
+}
+/* 좋아요 상태: 버튼 배경도 옅은 빨강으로 물듦 */
+.like-btn.is-liked{
+    background-color: rgba(255, 82, 66, 0.1) !important;
+}
+/* 페이지별 hover 색상보다 우선하도록 !important 사용 */
+.like-btn.is-liked svg path{
+    fill: var(--like-color) !important;
+}
+.like-btn.is-liked .count{
+    color: var(--like-color) !important;
+}
+
+/* 하트 */
+.like-icon{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.like-btn.is-liked:hover{
+    background-color: #FBE8E3 !important;
+}
+/* 누를 때마다(좋아요 / 취소 모두) 실행 — 그라데이션 카드와 같은 모션 */
+.like-btn.is-animating .like-icon{
+    animation: heartPop .35s ease-out;
+}
+
+@keyframes heartPop{
+    0%   { transform: scale(1); }
+    30%  { transform: scale(.75); }   /* 살짝 줄어들고 */
+    60%  { transform: scale(1.15); }  /* 약간 커졌다가 */
+    100% { transform: scale(1); }     /* 원래대로 */
+}
+
+/* 동작 줄이기를 켠 경우: 더 작게 */
+@media (prefers-reduced-motion: reduce){
+    .like-btn.is-animating .like-icon{
+        animation: heartPopSoft .25s ease-out;
+    }
+}
+@keyframes heartPopSoft{
+    0%   { transform: scale(1); }
+    50%  { transform: scale(.9); }
+    100% { transform: scale(1); }
+}

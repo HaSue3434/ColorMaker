@@ -1,0 +1,347 @@
+.palette-lab {
+    width: 100%;
+    margin-top: clamp(35px, 8vw, 35px);
+}
+
+.palette-explore {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 1.3vw, 20px);
+}
+
+/* 카드 전체 컨테이너: width와 height가 처음부터 1:1 비율로 함께 축소 */
+.main-container > .wrap .comm-card {
+    min-width: 0;
+    display: flex;
+    max-height: 280px;
+    flex-direction: column;
+    background: #fff;
+    border-radius: var(--card-radius);
+    transition: var(--card-trans);
+}
+
+.palette-explore .comm-card.palette-card {
+    width: 100%;
+    aspect-ratio: 1.56 / 1; /* 기존 390x250 비율 유지 → width가 줄어드는 즉시 height도 함께 축소 */
+    cursor: pointer;
+}
+
+/* 상단 5컬러 팔레트 영역 */
+.main-container > .wrap .comm-card .palette {
+    display: flex;
+    flex: 1;
+    padding: clamp(8px, 1.25vw, 15px) clamp(8px, 1.25vw, 15px) clamp(8px, 1.25vw, 15px);
+    width: 100%;
+}
+.main-container > .wrap .comm-card .p-color {
+    flex: 1;
+    min-width: 0;
+    transition: flex 0.1s ease;
+}
+.main-container > .wrap .comm-card .p-color:hover {
+    flex: 1.4;
+}
+.main-container > .wrap .comm-card .p-color:nth-child(1) {
+    border-top-left-radius: var(--card-radius);
+    border-bottom-left-radius: var(--card-radius);
+}
+.main-container > .wrap .comm-card .p-color:last-child {
+    border-top-right-radius: var(--card-radius);
+    border-bottom-right-radius: var(--card-radius);
+}
+.main-container > .wrap .comm-card .p-color .hex-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    font-size: clamp(12px, 0.72vw, 13px);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.03em;
+    opacity: 0;
+    overflow: hidden;
+    transition: var(--common-trans);
+}
+.main-container > .wrap .comm-card .p-color:hover .hex-code {
+    opacity: 1;
+}
+
+/* 하단 푸터 (팔레트 이름 + 태그 / 좋아요 + 커스텀 버튼) */
+.main-container > .wrap .comm-card .card-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: var(--border-line-white);
+    padding: clamp(8px, 1.25vw, 15px) clamp(8px, 1.25vw, 18px) clamp(7px, 1vw, 15px);
+    gap: clamp(4px, 0.65vw, 10px);
+    flex-shrink: 0;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l {
+    min-width: 0;
+    flex: 1;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l .palette-infor {
+    display: flex;
+    flex-direction: column;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l .palette-infor .palette-name > .name {
+    font-size:var(--medium-font);
+    color: var(--black-color);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l .palette-infor .palette-tag {
+    display: flex;
+    align-items: center;
+    gap: clamp(3px, 0.45vw, 8px);
+    overflow: hidden;
+}
+.main-container > .wrap .comm-card .card-footer .foot-l .palette-infor .palette-tag > .tag {
+    color: var(--sub-color);
+    font-size:var(--small-font);
+    white-space: nowrap;
+}
+
+/* 우측 좋아요 & 커스텀 버튼 */
+.main-container > .wrap .comm-card .card-footer .foot-r {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2px, 0.32vw, 5px);
+    cursor: pointer;
+    padding: 8px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: var(--tag-border-radius);
+    transition: var(--common-trans);
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box.like-btn{
+    padding: 8px 12px !important;
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box svg {
+    flex-shrink: 0;
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .count {
+    font-size: 14px;
+    transition: var(--common-trans);
+    font-weight: var(--font-weight-medium);
+    color: var(--black-color);
+}
+/* 선택 & 호버 테두리 */
+.palette-lab .palette-explore .comm-card.palette-card[data-select="selected"],
+.palette-lab .palette-explore .comm-card.palette-card:hover {
+    box-shadow: 0 0 0 1px #E46344;
+}
+
+
+.main-container > .wrap .comm-card .p-color:hover{
+    width: 200%;
+}
+.main-container > .wrap .comm-card .p-color:hover .hex-code{
+    visibility: visible;
+    opacity: 1;
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box svg path{
+    transition: var(--common-trans);
+}
+.main-container > .wrap .comm-card .card-footer .foot-r .foot-box:hover {
+    background: #EAEAEA;
+}
+/*custom dropdown*/
+.dropdown-wrap{
+    position: relative; /* 드롭다운 위치 기준 */
+}
+.dropdown-wrap.is-open .custom{
+    background: #FBE8E3;
+}
+.dropdown-wrap.is-open .custom svg path{
+    fill: var(--point);
+}
+.dropdown-wrap.is-open .custom:hover{
+    background: #FBE8E3 !important;
+}
+.custom-dropdown{
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 999;
+    transform-origin: top left;
+    opacity: 0;
+    transform: scale(0);
+    transition: var(--common-trans);
+}
+.custom-dropdown.is-open{
+    transform: scale(1);
+    opacity: 1;
+}
+
+.custom-dropdown .custom-dropdown-list{
+    background: #fff;
+    cursor: default;
+}
+.dropdown-list{
+
+    border-radius: 10px;
+    box-shadow: -1px 2px 5px 1px rgba(27,27,27,.15);
+}
+.custom-dropdown .custom-dropdown-list .list-comm {
+    margin-top: 1px;
+    padding: 0 10px;
+} 
+.custom-dropdown .custom-dropdown-list .list-comm:first-child{
+    padding-top: 10px;
+    margin-top: 0;
+}
+.custom-dropdown .custom-dropdown-list .list-comm:last-child{
+    padding-bottom: 10px;
+}
+.custom-dropdown .custom-dropdown-list .list-comm .list{
+    padding: 10px 12px;
+    display: flex;
+    border-radius: 8px;
+    min-width: 200px;
+    transition: var(--common-trans);
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+
+}
+.custom-dropdown .custom-dropdown-list > .list-comm .left{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm .left .icon{
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm .list-txt{
+    white-space: nowrap;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--small-font);
+    transition: var(--common-trans);
+    color: var(--black-color);
+}
+.custom-dropdown .custom-dropdown-list > .list-comm svg path{
+    transition: var(--common-trans);
+    fill: var(--black-color);
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu{
+    position: relative;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu .sub-menu-wrap{
+    position: absolute;
+    left: 100%;
+    top:0;
+    opacity: 0;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu .sub-menu-wrap{
+    position: absolute;
+    background: #fff;
+    visibility: hidden;
+    transform: scale(0);
+    transform-origin: top left;
+    transition: var(--common-trans);
+}
+
+.custom-dropdown .custom-dropdown-list > .list-comm.depth1 .list:hover{
+    background: #F3F4F5;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm:hover 
+.sub-menu-wrap{
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+    
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.is-saved .left .list-txt{
+    color: #FF5242;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.is-saved .left .icon svg path{
+    fill: #FF5242;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.is-saved:hover .left .list-txt{
+    color: #FF5242;
+}
+/*custom dropdown*/
+body.dropdown-open *{
+    pointer-events: none !important;
+}
+
+/* 열린 드롭다운(버튼 + 메뉴)만 반응 */
+body.dropdown-open .dropdown-wrap.is-open,
+body.dropdown-open .dropdown-wrap.is-open *{
+    pointer-events: auto !important;
+}
+
+/* 스크롤 영역은 살려 둠 → 열린 상태에서도 휠 스크롤 가능 */
+body.dropdown-open #center > .container{
+    pointer-events: auto !important;
+}
+
+/* ───────── 드롭다운 방향 (CardDropdown 이 data- 속성으로 정함) ───────── */
+
+/* depth1: 오른쪽이 모자라면 왼쪽으로 */
+.custom-dropdown[data-align="right"]{
+    left: auto;
+    right: 0;
+    transform-origin: top right;
+}
+/* depth1: 아래가 모자라면 위로 */
+.custom-dropdown[data-vpos="top"]{
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform-origin: bottom left;
+}
+.custom-dropdown[data-vpos="top"][data-align="right"]{
+    transform-origin: bottom right;
+}
+
+/* depth2: 오른쪽이 모자라면 항목 왼쪽으로 */
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-subh="left"] .sub-menu-wrap{
+    left: auto;
+    right: 100%;
+    transform-origin: top right;
+}
+/* depth2: 아래가 모자라면 항목 아래쪽 끝에 맞춰 위로 */
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-subv="up"] .sub-menu-wrap{
+    top: auto;
+    bottom: 0;
+    transform-origin: bottom left;
+}
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-subh="left"][data-subv="up"] .sub-menu-wrap{
+    transform-origin: bottom right;
+}
+
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-open="true"] .sub-menu-wrap{
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+}
+/* 열린 항목 표시 */
+.custom-dropdown .custom-dropdown-list > .list-comm.sub-menu[data-open="true"] > .list{
+    background: #F3F4F5;
+}
+
+@media (max-width: 1440px){
+    .palette-explore{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 767px){
+    .palette-explore{
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+}

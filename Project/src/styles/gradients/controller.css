@@ -1,0 +1,253 @@
+.controller .flex{
+    display: flex;
+    
+}
+.controller .range{
+    align-items: center;
+    gap: 20px;
+}
+
+.controller .range-step{
+    margin-top: 8px;
+}
+/* 각도 입력 */
+.controller .input-angle{
+    max-width: 51px;
+    width: 100%;
+    padding: 8px 0px;
+    flex: none;
+    border: var(--border-line-white);
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
+    font-size: var(--small-font);
+    color: var(--black-color);
+    outline: none;
+}
+.controller .input-angle:focus{
+    border-color: #E46344;
+}
+
+/* 슬라이더 */
+.controller .range-bar{
+    flex: 1;
+    padding: 10px 0;         
+    cursor: pointer;
+    touch-action: none;
+    outline: none;
+}
+.controller .range-bar .bar{
+    position: relative;
+    height: 8px;
+    border-radius: 8px;
+    background: #eeeeee;
+}
+.controller .range-bar .bar-fill{
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background: #E46344;
+}
+.controller .range-bar .bar-thumb{
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #E46344;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+    transition: transform .15s ease;
+}
+.controller .range-bar:active .bar-thumb,
+.controller .range-bar:focus-visible .bar-thumb{
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* 프리셋 */
+.controller .range-step{
+    gap: 10px;
+}
+.controller .range-step .step-btn{
+    flex: 1;
+    padding: 8px 0px;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    background: #fff;
+    font-size: var(--small-font);
+    color: var(--black-color);
+    cursor: pointer;
+    transition: color .1s;
+    color: var(--black-color);
+}
+.controller .range-step .step-btn:hover,
+.controller .range-step .step-btn.active{
+    color: #E46344;
+}
+
+/* 트랙 */
+.stop-track{
+    position: relative;
+    height: 8px;
+    margin: 6px 10px 22px;
+    border-radius: 8px;
+    cursor: copy;
+    touch-action: none;
+}
+.stop-handle{
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: var(--stop-color);
+    box-shadow: 0 0 0 1px #eaeaea, 0 2px 4px rgba(27, 27, 27, .15);
+    transform: translate(-50%, -50%);
+    touch-action: none;
+    cursor: pointer;
+    transition: box-shadow .1s, transform .15s ease;
+}
+.stop-handle:hover{
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* 목록 (2열) */
+.stop-list{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+}
+.stop-item{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background .1s;
+}
+.stop-item.active{ background: #f3f3f5; }
+
+.stop-swatch{
+    position: relative;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.stop-swatch input{
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.stop-hex{
+    width:100%;
+    letter-spacing: var(--letter-spacing);
+    background: none;
+    font-size: var(--small-font);
+    
+}
+
+.stop-pos{
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    font-size: 13px;
+}
+.stop-pos input{
+    
+    background: none;
+    text-align: right;
+    color: var(--black-color);
+    font-size: var(--small-font);
+
+}
+.stop-pos input::-webkit-inner-spin-button,
+.stop-pos input::-webkit-outer-spin-button{ -webkit-appearance: none; margin: 0; }
+
+.stop-remove{
+    min-width: 25px;
+    min-height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #eaeaea;
+    cursor: pointer;
+    transition: var(--common-trans);
+}
+.stop-remove:disabled{ opacity: .4; cursor: default; }
+.add-box{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.stop-add{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding:9px 12px;
+    gap: 4px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #888;
+    cursor: pointer;
+    transition: var(--common-trans);
+    
+}
+
+.stop-add svg path{
+    transition: var(--common-trans);
+}
+/*hover event*/
+.stop-add:hover{
+    color: var(--point);
+}
+.stop-add:hover svg path{
+    fill: var(--point);
+}
+.stop-remove:hover{
+    background: #d9d9d9;
+}
+
+@keyframes stopPop{
+    from{ scale: 0; }
+    to{ scale: 1; }
+}
+@keyframes stopPopOut{
+    from{ scale: 1; }
+    to{ scale: 0; }
+}
+
+@keyframes handleFadeIn{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
+}
+@keyframes handleFadeOut{
+    from{ opacity: 1; }
+    to{ opacity: 0; }
+}
+
+.stop-item{
+    transform-origin: center center;
+}
+.stop-item.is-new{
+    animation: stopPop .1s ease-out;
+}
+.stop-item.is-removing{
+    animation: stopPopOut .1s ease-in forwards;
+    pointer-events: none;
+}
+.stop-handle.is-new{
+    animation: handleFadeIn .1s ease-out;
+}
+.stop-handle.is-removing{
+    animation: handleFadeOut .1s ease-in forwards;
+    pointer-events: none;
+}

@@ -1,0 +1,213 @@
+:root{
+    --frame-radius: 12px
+}
+.recommend-gradients{
+    margin-top: 80px;
+    
+}
+.recommend-gradients .recommend-header{
+    display: flex;
+    gap:16px;
+    padding-left: 5px;
+    align-items: center;
+}
+.recommend-gradients .recommend-header .recomm-title{
+    color: var(--black-color);
+    letter-spacing: var(--letter-spacing);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--medium-font);
+    line-height: 1.2;
+}
+.recommend-gradients .recommend-header .recomm-sub{
+    color: var(--sub-color);
+    font-size: var(--small-font);
+}
+.recommend-gradients .gradient-list{
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+.recommend-gradients .gradient-list .gradient-card{
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    min-width: 0;
+    transition: var(--common-trans);
+    border: var(--border-line-white);
+}
+.recommend-gradients .gradient-list .gradient-card .gradient-frame{
+    height: 100%;
+    width: 100%;
+    padding: 15px;
+    border-bottom: var(--border-line-white);
+}
+.recommend-gradients .gradient-list .gradient-card .gradient-frame .gradient{
+    width: inherit;
+    height: inherit;
+    border-radius: var(--frame-radius);
+    transition: var(--common-trans);
+    cursor: pointer;
+    aspect-ratio: 16 / 9; 
+
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer{
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor{
+    width: 100%;
+    padding-left: 5px;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor .gradient-name .name{
+    font-size: var(--medium-font);
+    color: var(--black-color);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor .gradient-attribute{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-top: 4px;
+}
+.recommend-gradients .gradient-list .gradient-card .card-footer .gradient-infor .gradient-attribute .type > p{
+    color: #888;
+    font-size: var(--small-font);
+}
+.recommend-gradients .colors{
+    --size: 15px;   
+    --overlap: 2px; 
+    --gap: 3.5px;   
+    display: flex;
+    align-items: center;
+}
+
+.recommend-gradients .colors .color{
+    width: var(--size);
+    height: var(--size);
+    flex: none;
+    border-radius: 50%;
+}
+
+/* 두 번째 원부터 앞 원 위로 겹침 */
+.recommend-gradients .colors .color + .color{
+    margin-left: calc(var(--overlap) * -1);
+}
+.recommend-gradients .colors .color:not(:last-child){
+    --cut-x: calc(var(--size) * 1.5 - var(--overlap));  
+    --cut-r: calc(var(--size) / 2 + var(--gap));        
+    -webkit-mask: radial-gradient(
+        circle at var(--cut-x) 50%,
+        transparent var(--cut-r),
+        #000 calc(var(--cut-r) + .5px)
+    );
+            mask: radial-gradient(
+        circle at var(--cut-x) 50%,
+        transparent var(--cut-r),
+        #000 calc(var(--cut-r) + .5px)
+    );
+}
+.recommend-gradients .btn-group{
+    display: flex;
+    align-items: center;
+}
+.recommend-gradients .btn-group .btn{
+    height: 32px;
+    width: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 7px;
+}
+.recommend-gradients .btn-group .dropdown-wrap{
+    border-radius: 7px;
+    cursor: pointer;
+}
+.recommend-gradients .btn-group .like-btn{
+    padding: 8px;
+    transition: var(--common-trans);
+
+}
+.recommend-gradients .btn-group .like-btn.is-liked:hover{
+    background-color: rgba(255, 82, 66, 0.1) !important;
+}
+.recommend-gradients .btn-group .btn:hover{
+    background: #eaeaea;
+}
+.like-btn.is-liked { background: transparent !important; }
+.recommend-gradients .gradient-list .gradient-card:hover {
+    border: 1px solid var(--point)
+}
+.recommend-gradients .gradient-list .gradient-card:hover .gradient{
+    box-shadow: 1px 3px 8px rgba(27,27,27,.25);
+    transform: translateY(-5px);
+}
+.recommend-gradients .btn-group .dropdown-wrap.is-open{
+    background: #eaeaea;
+}
+
+
+@keyframes heartPop{
+    0%   { transform: scale(1); }
+    30%  { transform: scale(.75); }   /* 살짝 줄어들고 */
+    60%  { transform: scale(1.15); }  /* 약간 커졌다가 */
+    100% { transform: scale(1); }     /* 원래대로 */
+}
+
+.recommend-gradients .btn-group .like-btn .like-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.recommend-gradients .btn-group .like-btn .like-icon.heart-pop{
+    animation: heartPop .35s ease-out;
+}
+
+
+/* 노트북: 3열 */
+@media (max-width: 1280px){
+    .recommend-gradients .gradient-list{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* 태블릿: 2열 */
+@media (max-width: 1024px){
+    .recommend-gradients{
+        margin-top: 40px;
+    }
+    .recommend-gradients .gradient-list{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* 모바일: 1열 */
+@media (max-width: 640px){
+    .recommend-gradients{
+        margin-top: 32px;
+    }
+    .recommend-gradients .recommend-header{
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+    .recommend-gradients .gradient-list{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+    .recommend-gradients .gradient-list .gradient-card .gradient-frame{
+        padding: 12px;
+    }
+    .recommend-gradients .gradient-list .gradient-card .card-footer{
+        padding: 12px 15px;
+    }
+    .recommend-gradients .gradient-list .gradient-card .gradient-frame .gradient{
+        aspect-ratio: 2 / 1;   /* 한 줄에 하나라 조금 납작하게 */
+    }
+}

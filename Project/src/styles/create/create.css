@@ -1,0 +1,546 @@
+:root{
+    --preview-box-radius: 12px;
+    --input-radius: 10px;
+}
+.edit-container{
+    width: 100%;
+    padding: 150px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.edit-container .edit-wrap{
+    width: 100%;
+    max-width: var(--container-width);
+    height: 850px;
+    display: flex;
+    gap: 15px;
+}
+/*left*/
+.edit-container .edit-wrap .left{
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.edit-container .edit-wrap .left .add-identity{
+    padding: var(--box-padding);
+    background: #fff;
+    border-radius: var(--border-radius);
+    border: var(--border-line-white);
+}
+.edit-container .edit-wrap .left .add-identity .form .add{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put{
+    width: 100%;
+    height: 35px;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .input{
+    width: 100%;
+    height: 100%;
+    border: var(--border-line-white);
+    border-radius: var(--input-radius);
+    transition: var(--common-trans);
+    font-size: var(--small-font);
+    padding: 5px 10px;
+    overflow: hidden;
+    background: #fff;
+    color: var(--black-color);
+    font-weight: var(--font-weight-medium);
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put{
+    position: relative;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag{
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag span{
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag ~.tag-dropdown         { opacity: 0; transform: translateY(-6px); transition: opacity .2s, transform .2s; }
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag ~.tag-dropdown.is-open { opacity: 1; transform: translateY(0); }
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put .selection-tag
+~.tag-dropdown{
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    width: 100%;
+    max-height: 162px;
+    background: #fff;
+    padding: 8px;
+    display: block;
+    box-shadow: 0 2px 5px rgba(18, 18, 18, 0.2);
+    border-radius: var(--input-radius);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.edit-container .edit-wrap .left .add-identity 
+.form .add  .selection-tag~.tag-dropdown .tag-list{
+    width: 100%;
+}
+.edit-container .edit-wrap .left .add-identity .form .add  
+.selection-tag~.tag-dropdown .tag-list .tag{
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: var(--common-trans);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    border-radius: var(--tag-border-radius);
+    margin: 1px 0px;
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag p{
+    font-size: var(--small-font);
+    transition: var(--common-trans);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag svg path{
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag{
+    margin-top: 15px;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-label{
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    padding-left: 2px;
+    color: var(--sub-color);
+    padding-bottom: 5px;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form{
+    height: 50px;
+    width: 100%;
+    border: var(--border-line-white);
+    border-radius: var(--input-radius);
+    display: flex;
+    gap: 8px;
+    padding:10px;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #F4F4F4;
+    height: 30px;
+    border-radius: 5px;
+    padding: 8px;
+    overflow: hidden;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg p{
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    color: var(--black-color);
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg .cancel{
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .color-control{
+    height: 100%;
+    background: #fff;
+    margin-top: 15px;
+    border: var(--border-line-white);
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap{
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0px 2px;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box{
+    display: flex;
+    align-items: center;
+    gap:5px;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.txt-ri{
+    cursor: pointer;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box > .txt{
+    color: var(--sub-color);
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset{
+    cursor: pointer;
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset .txt,
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset svg path{   
+    transition: var(--common-trans);
+}
+
+.edit-container .edit-wrap .left .color-control .color-scheme .set{
+    display: grid;
+    grid-template-columns: repeat(5, minmax(100px, 1fr));
+    margin-top: 8px;
+    gap: 12px;
+    width: 100%;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .color{
+    height: 150px;
+    border-radius: 12px;
+    border: var(--border-line-white);
+    cursor: pointer;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .hex-input{
+    height: auto;
+    position: relative;
+    margin-top: 8px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .hex-input{
+    margin-top: 8px;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .hex-input .hex-prefix{
+    position: absolute;
+    left: 12px;
+    font-size: var(--medium-font);
+    color: var(--sub-color);
+
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box .hex-input > input{
+    text-align: center;
+    width: 100%;
+    padding: 8px 12px;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--small-font);
+    border: var(--border-line-white);
+    border-radius:8px;
+    transition: var(--common-trans);
+}
+
+/*color box active*/
+.edit-container .edit-wrap .left .color-control .color-scheme .set .color-box.is-active .hex-input > input{
+    border: 1px solid var(--point);
+}
+/*color box active*/
+.edit-container .edit-wrap .left .color-control .color-preview-wrap{
+    margin-top: 20px;
+    width: 100%;
+    flex: 1;          
+    min-height: 0;    
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .txt-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0px 2px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .txt-row .txt{
+    font-weight: var(--font-weight-medium);
+    font-size: var(--medium-font);
+    color: var(--sub-color);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .styles-wrap {
+    display: flex;
+    gap: 20px;
+    height: 100%;
+    margin-top: 8px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .styles-wrap .styles{
+    width: 100%;
+    overflow: hidden;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap .styles-wrap .left-styles{
+    border-radius: var(--preview-box-radius);
+    position: relative;
+    border: var(--border-line-white);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible{
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 15px 15px 0px 15px; 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;  
+    justify-content: space-between;
+    
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible .background-hex{
+    padding: 8px 12px;
+    border-radius: var(--tag-border-radius);
+    max-height: 35px;
+    max-width: fit-content;
+    white-space: nowrap;
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible .compatible-sample{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible .compatible-sample .circle{
+    width: 25px;
+    height: 25px;
+    background: red;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .background-hex p{
+    font-size: var(--small-font);
+    letter-spacing: var(--letter-spacing);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .main-txt{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .main-txt > p{
+    text-align: center;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .main-txt > p.large-txt{
+    font-size: var(--large-font);
+    font-weight: var(--font-weight-bold);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .main-txt > p.small-txt{
+    line-height: 1.2;
+    font-size: var(--medium-font);
+    max-width: 320px;
+    color: var(--sub-color);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .side-box{
+    min-height: 65px;
+    background: var(--main-background);
+    padding: 15px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .comm-box{
+    border-radius: var(--border-radius);
+    border: var(--border-line-white);
+
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .sub-background{
+    height: 100%;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .top .button-samples{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    gap: 10px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .top .button-samples .comm-btn{
+    width: 100%;
+    height: inherit;
+    border-radius: var(--tag-border-radius); 
+    display: flex;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+}       
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .top .button-samples .comm-btn>p {
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .txt .guide-hex{
+    color: var(--white-color);
+    font-size: var(--medium-font);
+    font-weight: var(--font-weight-medium);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .txt .guide-hex .bold{
+    color: var(--point);
+    letter-spacing: var(--letter-spacing);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .txt .lorem{
+    font-size: var(--small-font);
+    color: #C3C3C3;
+    line-height: 1.2;
+    max-width: 300px;
+    padding-top: 5px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .sub-compatible{
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .middle.sub-background .sub-compatible > .compatible-btn{
+    padding: 7px 12px;
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing);
+    border-radius: 5px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .icon-box{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .icon-box .i{
+    height: 35px;
+    width: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--tag-border-radius);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .add-library{
+    height: 35px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: var(--common-trans);
+    gap: 5px;
+    background: var(--point);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .add-library .add-btn{
+    font-size: var(--medium-font);
+    font-weight: var(--font-weight-medium);
+    color: var(--white-color);
+}
+/*left*/
+
+/*right*/
+.edit-container .edit-wrap .right{
+    width: 100%;
+    max-width: 380px;
+    height: 100%;
+    background: #fff;
+    border: var(--border-line-white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+ 
+/*right*/
+
+/*input focus*/
+.edit-container .edit-wrap .left .add-identity .form .add .comm-put input:focus{
+    border: 1px solid var(--point);
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag svg{
+    transition: var(--common-trans);
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag.is-tag-opened svg{
+    transform: rotate(180deg);
+}
+/*input focus*/
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"]{
+    background: #f1f1f1;
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"]:hover{
+    background: #f5f5f5;
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"]:hover p{
+    color: var(--black-color);
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag .tag-icon{
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag[data-select = "selected"] .tag-icon{
+    transform: rotate(45deg);
+}
+/* hover*/
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag:hover{
+    background: #FBE8E3;
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag:hover p{
+    color: var(--point);
+}
+.edit-container .edit-wrap .left .add-identity .form .add 
+.selection-tag~.tag-dropdown .tag-list .tag:hover svg path{
+    fill: var(--point);
+}
+.edit-container .edit-wrap .left .add-identity .form .selected-tag .selected-form .added-tg .cancel:hover{
+    background: #dddddd;
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset:hover .txt{
+    color: var(--black-color);
+}
+.edit-container .edit-wrap .left .color-control .color-scheme .txt-wrap .txt-box.reset:hover svg path{
+    fill: var(--black-color);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .left-styles .compatible .compatible-sample .circle:hover{
+    transform: scale(1.1);
+}
+.edit-container .edit-wrap .left .color-control .color-preview-wrap 
+.styles-wrap .right-styles .bottom .add-library:hover{
+    background: #F07659;
+}
+/*hover*/

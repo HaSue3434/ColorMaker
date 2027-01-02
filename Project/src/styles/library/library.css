@@ -1,0 +1,23 @@
+.main-container.library-page{
+    padding: 65px 25px !important;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+}
+
+.main-container > .wrap{
+    width: 100%;
+    max-width: var(--container-width);
+}
+.my-palette{
+    background: #e9feef !important;
+    padding: 0px 12px !important;
+    pointer-events: none;
+}
+.my-palette .my-palette-txt{
+    font-size: var(--small-font);
+    font-weight: var(--font-weight-medium);
+    color: #21af55;
+}

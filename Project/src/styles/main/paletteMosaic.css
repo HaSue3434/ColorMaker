@@ -1,0 +1,65 @@
+.palette-mosaic{
+    --mosaic-gap: 10px;
+    --mosaic-tile-w: 120px;
+    --mosaic-tile-h: 54px;
+    --mosaic-radius: 12px;
+    --mosaic-featured-w: 140px;
+    --mosaic-featured-h: 77px;
+    --mosaic-step: calc(var(--mosaic-tile-h) + var(--mosaic-gap));
+
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* 아래로 갈수록 흐려짐 */
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+}
+
+.palette-mosaic .mosaic-grid{
+    position: absolute;
+    /* 가장자리 팔레트가 잘려 보이도록 살짝 바깥에서 시작 */
+    top: calc(var(--mosaic-tile-h) * -0.35);
+    left: calc(var(--mosaic-tile-w) * -0.5);
+    display: flex;
+    gap: var(--mosaic-gap);
+}
+
+.palette-mosaic .mosaic-column{
+    position: relative;
+    flex: none;
+    width: var(--mosaic-tile-w);
+    will-change: transform;
+}
+
+/* 보이는 칸만 만들어지므로 각 칸은 자기 번호(--row) 위치에 직접 놓임 */
+.palette-mosaic .mosaic-tile{
+    position: absolute;
+    left: 0;
+    top: calc(var(--row) * var(--mosaic-step));
+    width: 100%;
+    height: var(--mosaic-tile-h);
+}
+.palette-mosaic .mosaic-tile,
+.palette-mosaic .mosaic-featured{
+    display: flex;
+    overflow: hidden;
+    border-radius: var(--mosaic-radius);
+}
+.palette-mosaic .mosaic-color{
+    flex: 1;
+}
+
+.palette-mosaic .mosaic-featured{
+    position: absolute;
+    z-index: 1;
+    width: var(--mosaic-featured-w);
+    height: var(--mosaic-featured-h);
+    /* 격자의 (--spot-col, --spot-row) 칸 가운데에 놓기 */
+    top: calc(var(--mosaic-tile-h) * -0.35 + var(--spot-row) * var(--mosaic-step) + var(--mosaic-tile-h) / 2);
+    left: calc(var(--mosaic-tile-w) * -0.5 + var(--spot-col) * (var(--mosaic-tile-w) + var(--mosaic-gap)) + var(--mosaic-tile-w) / 2);
+    border: 8px solid #fff;
+    border-radius: calc(var(--mosaic-radius) + 6px);
+    box-shadow: 0 10px 28px rgba(18, 18, 18, 0.22);
+    transform: translate(-50%, -50%) rotate(var(--spot-tilt));
+}
