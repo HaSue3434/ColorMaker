@@ -4,7 +4,7 @@ import { Toaster } from "react-hot-toast";
 import Success from "./assets/icons/success.svg?react";
 
 import Header from "./component/header/Header";
-import Sidebar from "./component/sidebar/Sidebar";
+import Sidebar from "./component/sidebar/sidebar";
 import Main from "./pages/main/Main";
 import LibraryPage from "./pages/library/Library";
 import CreatePage from "./pages/create/Create";

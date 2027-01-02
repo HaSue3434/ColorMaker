@@ -8,6 +8,7 @@ import Logout from "../../assets/icons/logout.svg?react";
 import "../../styles/sidebar/sidebar.css"
 
 export default function GoogleLogin() {
+
   const { user, profile, loading } = useAuth();
   const [error, setError] = useState<string | null>(null);
   // 프로필 사진을 불러오지 못한 주소 (그때는 이름 첫 글자로 대체)

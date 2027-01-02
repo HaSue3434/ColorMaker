@@ -90,6 +90,14 @@ export default function SearchPage() {
                     <>
                         <h3 className="main-txt">Search Results</h3>
                         <p className="sub-txt">
+                          {/* 색상 조건만 원으로 (최대 5개) */}
+                          {targetColors.length > 0 && (
+                            <span className="search-colors" aria-hidden="true">
+                              {targetColors.slice(0, 5).map((c, i) => (
+                                <span key={`${c}-${i}`} className="search-color" style={{ background: c }} />
+                              ))}
+                            </span>
+                          )}
                           {conditions.length > 0 ? conditions.join(" · ") : "All palettes"}
                           {!isLoading && <span className="search-count"> — {results.length}</span>}
                         </p>

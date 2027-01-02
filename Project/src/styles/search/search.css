@@ -11,6 +11,11 @@
 }
 .search-page .search-head > .sub-txt{
     font-size: var(--medium-font);
+    padding-top: 4px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     color: var(--sub-color);
 }
 .search-page .search-count{
@@ -65,4 +70,31 @@
 .palette-wrap{
     margin-top: 0px !important;
 }
-/*No palettes match your search.*/
+
+/* 문구 앞 색 원 */
+.search-page .search-colors{
+    --size: 18px;     /* 원 크기 */
+    --overlap: 3px;   /* 겹치는 정도 */
+    --gap: 3px;       /* 파인 틈 두께 */
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+}
+.search-page .search-color{
+    width: var(--size);
+    height: var(--size);
+    flex: none;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); /* 흰색 계열도 보이게 */
+}
+/* 두 번째 원부터 앞 원 위로 겹침 */
+.search-page .search-color + .search-color{
+    margin-left: calc(var(--overlap) * -1);
+}
+/* 뒤에 원이 오는 원은 겹치는 부분을 둥글게 파냄 */
+.search-page .search-color:not(:last-child){
+    --cut-x: calc(var(--size) * 1.5 - var(--overlap));
+    --cut-r: calc(var(--size) / 2 + var(--gap));
+    -webkit-mask: radial-gradient(circle at var(--cut-x) 50%, transparent var(--cut-r), #000 calc(var(--cut-r) + .5px));
+            mask: radial-gradient(circle at var(--cut-x) 50%, transparent var(--cut-r), #000 calc(var(--cut-r) + .5px));
+}
