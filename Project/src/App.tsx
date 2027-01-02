@@ -12,10 +12,11 @@ import GradientMaker from "./pages/gradients/Gradients";
 import usePageFadeIn from "./hooks/usePageFadeIn";
 import useRouteTransition from "./hooks/useRouteTransition";
 import PageLoader from "./component/common/PageLoader";
+import SearchPage from "./pages/search/Search";
 
 import "./common.css";
 
-const KNOWN_PATHS = ["/", "/library", "/create","/gradients"];
+const KNOWN_PATHS = ["/", "/library", "/create", "/gradients", "/search"];
 
 /** 페이지마다 바뀌는 부분: 헤더 + 본문 */
 function Layout() {
@@ -50,6 +51,7 @@ function AppRoutes() {
           <Route path="library" element={<LibraryPage />} />
           <Route path="create" element={<CreatePage />} />
           <Route path="gradients" element={<GradientMaker />} />
+          <Route path="search" element={<SearchPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

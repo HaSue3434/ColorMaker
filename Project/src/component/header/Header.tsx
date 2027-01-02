@@ -13,6 +13,9 @@ import Cancel from "../../assets/icons/cancel.svg?react";
 import { type TagOption } from "../../constants/tagOption";
 import { useTags } from "../../hooks/useTags";
 import { useAnimatedPresence } from "../../hooks/useAnimatedPresence";
+import { useLocation, useNavigate } from "react-router-dom";
+import { buildSearchUrl, queryToTags, readSearchQuery } from "../../utils/searchQuery";
+
 
 const MAX_WIDTH_RATIO = 0.8;
 const TAG_GAP = 6;
@@ -191,36 +194,61 @@ export default function Header() {
     },
     [scheduleRecalculate]
   );
+  
+    const navigate = useNavigate();
+    const location = useLocation();
+    const isSearchPage = location.pathname === "/search";
 
-  const addHexTagIfNeeded = (hex: string) => {
-    const hexTagId = `hex-${hex}`;
-    updateSelectedTags((prev) => {
-      if (prev.some((item) => item.id === hexTagId)) {
-        return prev;
-      }
-      return [
-        ...prev,
-        {
-          id: hexTagId,
-          label: hex,
-          color: hex,
-        },
-      ];
-    });
-  };
+    // 태그를 바꾸면 헤더에 반영 + 바로 검색 페이지로
+    const searchWith = (next: TagOption[]) => {
+      updateSelectedTags(() => next);
+      navigate(buildSearchUrl(next, colorTags));
+    };
 
-  const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const nextValue = e.target.value;
-    const completedHex = parseCompletedHexColor(nextValue);
+    
+    useEffect(() => {
+        const current = location.pathname + location.search;
+        
+        if (isSearchPage && buildSearchUrl(selectedTagsRef.current, colorTags) === current) return;
 
-    if (completedHex) {
-      addHexTagIfNeeded(completedHex);
-      setSearchValue("");
-      return;
-    }
+        const next = isSearchPage
+            ? queryToTags(readSearchQuery(new URLSearchParams(location.search)), colorTags, categoryTags)
+            : []; // 검색 페이지가 아니면 태그 비움
+        const frame = requestAnimationFrame(() => updateSelectedTags(() => next));
+            return () => cancelAnimationFrame(frame);
+        }, [isSearchPage, location.pathname, location.search, colorTags, categoryTags, updateSelectedTags]);
+        
+    useEffect(() => {
 
-    setSearchValue(nextValue);
-  };
+        const frame = requestAnimationFrame(() => {
+          closeSearchDropdown();
+          (document.activeElement as HTMLElement | null)?.blur(); // 입력창 포커스도 해제
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [location.pathname, closeSearchDropdown]);
+        
+
+
+
+    const addHexTagIfNeeded = (hex: string) => {
+        const prev = selectedTagsRef.current;
+        const hexTagId = `hex-${hex}`;
+        if (prev.some((item) => item.id === hexTagId)) return;
+        searchWith([...prev, { id: hexTagId, label: hex, color: hex }]);
+    };
+
+      const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const nextValue = e.target.value;
+        const completedHex = parseCompletedHexColor(nextValue);
+
+        if (completedHex) {
+          addHexTagIfNeeded(completedHex);
+          setSearchValue("");
+          return;
+        }
+
+        setSearchValue(nextValue);
+    };
 
   const handleSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -228,20 +256,19 @@ export default function Header() {
     }
   };
 
-  const handleToggleTag = (tag: TagOption) => {
-    updateSelectedTags((prev) => {
-      const exists = prev.some((item) => item.id === tag.id);
-      if (exists) {
-        return prev.filter((item) => item.id !== tag.id);
-      }
-      return [...prev, tag];
-    });
-  };
+    const handleToggleTag = (tag: TagOption) => {
+        const prev = selectedTagsRef.current;
+        const exists = prev.some((item) => item.id === tag.id);
+        searchWith(exists ? prev.filter((item) => item.id !== tag.id) : [...prev, tag]);
 
-  const handleRemoveTag = (id: string) => {
-    updateSelectedTags((prev) => prev.filter((tag) => tag.id !== id));
-  };
+        // 태그를 누르면 검색하고 창 닫기 (검색 페이지 포함)
+        closeSearchDropdown();
+        (document.activeElement as HTMLElement | null)?.blur(); // 입력창 포커스 해제 → 다시 누르면 열림
+    };
 
+    const handleRemoveTag = (id: string) => {
+      searchWith(selectedTagsRef.current.filter((tag) => tag.id !== id));
+    };
   const visibleTags = selectedTags.slice(0, visibleCount);
   const hiddenCount = Math.max(0, selectedTags.length - visibleCount);
   const showException = hiddenCount > 0;

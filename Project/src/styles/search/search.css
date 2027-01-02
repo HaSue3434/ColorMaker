@@ -1,0 +1,17 @@
+.search-page .search-head{
+    padding-left: 5px;
+    margin-bottom: 30px;
+}
+.search-page .search-count{
+    color: var(--sub-color);
+}
+.search-page .search-empty{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+}
+.search-page .search-empty-txt{
+    color: var(--sub-color);
+    font-size: var(--medium-font);
+}
