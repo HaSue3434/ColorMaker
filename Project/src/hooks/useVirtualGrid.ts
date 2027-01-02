@@ -13,18 +13,27 @@ function getScrollParent(el: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
+/** 그리드의 실제 열 개수 (CSS grid-template-columns 에서 읽음) */
+function readColumns(grid: HTMLElement | null, fallback: number): number {
+  if (!grid) return fallback;
+  const tpl = getComputedStyle(grid).gridTemplateColumns;
+  if (!tpl || tpl === "none") return fallback;
+  return tpl.split(" ").filter(Boolean).length || fallback;
+}
+
 /**
  * 그리드 가상 스크롤 (화면에 보이는 줄 + 위아래 여유 줄만 그림)
  * - 카드 높이가 모두 같아야 함
- * - getColumns: 지금 화면의 열 개수 (CSS 브레이크포인트와 같게, 컴포넌트 밖에 선언한 함수로 넘기기)
+ * - 열 개수는 CSS 에서 자동으로 읽음 (반응형 브레이크포인트가 바뀌어도 맞춰짐)
+ * - getColumns 는 처음 그릴 때만 쓰는 임시값 (생략 가능)
  */
-export function useVirtualGrid(count: number, getColumns: () => number, overscan = 2) {
+export function useVirtualGrid(count: number, getColumns: () => number = () => 3, overscan = 2) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const [rowH, setRowH] = useState(ESTIMATED_ROW);
   const [layout, setLayout] = useState(() => ({ cols: getColumns(), gap: 20, start: 0, end: 4 }));
 
-  // 스크롤 / 화면 크기 바뀔 때 → 보이는 줄 계산
+  // 스크롤 / 화면 크기 바뀔 때 → 열 개수 + 보이는 줄 계산
   useEffect(() => {
     let frame = 0;
     const scroller = getScrollParent(wrapRef.current);
@@ -35,8 +44,9 @@ export function useVirtualGrid(count: number, getColumns: () => number, overscan
       const wrap = wrapRef.current;
       if (!wrap) return;
 
-      const cols = getColumns();
-      const gap = gridRef.current ? parseFloat(getComputedStyle(gridRef.current).rowGap) || 0 : 20;
+      const grid = gridRef.current;
+      const cols = readColumns(grid, getColumns());
+      const gap = grid ? parseFloat(getComputedStyle(grid).rowGap) || 0 : 20;
       const step = rowH + gap;
 
       const viewTop = scroller ? scroller.getBoundingClientRect().top : 0;
@@ -57,11 +67,16 @@ export function useVirtualGrid(count: number, getColumns: () => number, overscan
       if (!frame) frame = requestAnimationFrame(update);
     };
 
+    // 그리드 폭이 바뀌면(사이드바 접기 포함) 다시 계산
+    const ro = new ResizeObserver(schedule);
+    if (wrapRef.current) ro.observe(wrapRef.current);
+
     schedule();
     target.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
+      ro.disconnect();
       target.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };

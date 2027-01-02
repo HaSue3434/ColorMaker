@@ -20,6 +20,7 @@ import { cssColorToHex } from "../../utils/cssColor";
 const MAX_WIDTH_RATIO = 0.8;
 const TAG_GAP = 6;
 const SAFETY_MARGIN = 12;
+const INPUT_MIN = 120;
 
 function parseCompletedHexColor(raw: string): string | null {
   const trimmed = raw.trim();
@@ -73,9 +74,13 @@ export default function Header() {
       return tags.length;
     }
 
+    const iconWidth = formEl.querySelector(".sr-only")?.getBoundingClientRect().width ?? 20;
     const maxAllowedWidth = Math.max(
       0,
-      formEl.clientWidth * MAX_WIDTH_RATIO - SAFETY_MARGIN
+      Math.min(
+        formEl.clientWidth * MAX_WIDTH_RATIO,
+        formEl.clientWidth - INPUT_MIN - iconWidth - 24 // 24: form 안 간격
+      ) - SAFETY_MARGIN
     );
     const exceptionWidth =
       (exceptionMeasureRef.current?.getBoundingClientRect().width ?? 68) +
@@ -183,17 +188,25 @@ export default function Header() {
     };
   }, [closeSearchDropdown]);
 
-  const updateSelectedTags = useCallback(
-    (updater: (prev: TagOption[]) => TagOption[]) => {
-      setSelectedTags((prev) => {
-        const next = updater(prev);
-        selectedTagsRef.current = next;
-        scheduleRecalculate(next);
-        return next;
+    const updateSelectedTags = useCallback(
+      (updater: (prev: TagOption[]) => TagOption[]) => {
+        setSelectedTags((prev) => {
+          const next = updater(prev);
+          selectedTagsRef.current = next;
+          return next;
+        });
+      },
+      []
+    );
+    useEffect(() => {
+      const el = addTagRef.current;
+      if (!el) return;
+      const frame = requestAnimationFrame(() => {
+        syncScrollbarPadding();
+        el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
       });
-    },
-    [scheduleRecalculate]
-  );
+      return () => cancelAnimationFrame(frame);
+    }, [selectedTags, syncScrollbarPadding]);
   
     const navigate = useNavigate();
     const location = useLocation();
@@ -289,9 +302,6 @@ export default function Header() {
     const handleRemoveTag = (id: string) => {
       searchWith(selectedTagsRef.current.filter((tag) => tag.id !== id));
     };
-  const visibleTags = selectedTags.slice(0, visibleCount);
-  const hiddenCount = Math.max(0, selectedTags.length - visibleCount);
-  const showException = hiddenCount > 0;
 
   useEffect(() => {
     const inner = containInnerRef.current;
@@ -325,21 +335,21 @@ export default function Header() {
               <label htmlFor="header-search-input" className="sr-only">
                 <Search />
               </label>
-
-              {/* add tag */}
+              <div className="form">
+                {/* add tag */}
               <div
                 ref={addTagRef}
                 className="add-tag"
                 style={{
                   display: selectedTags.length > 0 ? "flex" : "none",
                   alignItems: "center",
-                  flexShrink: 0,
-                  maxWidth: `${MAX_WIDTH_RATIO * 100}%`,
+                  flex: "0 1 auto",                                   // 줄어들 수 있게
+                  maxWidth: `calc(100% - ${INPUT_MIN + 40}px)`,       // 입력창 자리 남기기
                   minWidth: 0,
                   paddingBottom: hasHorizontalScrollbar ? "8px" : "0px",
                 }}
               >
-                {visibleTags.map((tag) => (
+                {selectedTags.map((tag) => (
                   <div
                     key={tag.id}
                     className="selected-tag"
@@ -364,18 +374,6 @@ export default function Header() {
                     </div>
                   </div>
                 ))}
-
-                {/* 80% 한도에 다다르거나 다음 태그 자리가 부족할 때 표시 */}
-                <div
-                  className="exception"
-                  style={{
-                    display: showException ? "inline-flex" : "none",
-                    flexShrink: 0,
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {`외 ${hiddenCount}개...`}
-                </div>
               </div>
               {/* add tag */}
 
@@ -422,7 +420,7 @@ export default function Header() {
                 id="header-search-input"
                 type="search"
                 className="search-input"
-                style={{ flex: 1, minWidth: 150 }}
+                style={{ flex: 1 }}
                 placeholder="Search by color name or Hexcode (#383838)"
                 value={searchValue}
                 onChange={handleSearchChange}
@@ -430,6 +428,8 @@ export default function Header() {
                 autoComplete="off"
                 onFocus={openSearchDropdown}
               />
+              </div>
+              
             </form>
           </div>
 

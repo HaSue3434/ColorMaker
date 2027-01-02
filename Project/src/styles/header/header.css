@@ -3,8 +3,8 @@
     top: 0;  
     width: 100%;  
     flex-shrink: 0;
-    padding: 0 35px;
-    z-index: 999;
+    padding: 0 0;
+    z-index: 9;
     display: flex;
     justify-content: center;
     height: 0;
@@ -41,6 +41,12 @@
     width: 100%;
     gap: 12px;
 }
+.fixed-header .contain-header .search-form > .form{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
 .fixed-header .contain-header .search-form .sr-only{
     display: flex;
     align-items: center;
@@ -48,11 +54,13 @@
 }
 .fixed-header .contain-header .search-form input.search-input{
     height: 100%;
+    width: 100vw;
     font-size: var(--small-font);
     padding-right: 15px;
     color:var(--black-color);
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing);
+    text-overflow: ellipsis;
 }
 .fixed-header .contain-header .sort-box{
     padding-left: 15px;
@@ -154,10 +162,17 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    max-width: 50%;
     overflow-x: auto;
     overflow-y: hidden;
     white-space: nowrap;
+}
+.fixed-header .contain-header,
+.fixed-header .contain-header .visible-head,
+.fixed-header .contain-header .search-form{
+    min-width: 0;
+}
+.fixed-header .contain-header .search-form{
+    width: 100%;
 }
 .fixed-header .contain-header .visible-head .search-form .add-tag::-webkit-scrollbar{
     background: #f4f4f4;
@@ -230,5 +245,36 @@
     }
     .fixed-header .contain-header .dropdown-container {
         border-radius: 0;
+    }
+}
+@media (max-width: 924px){
+    .fixed-header .contain-header .search-form {
+        align-items: flex-start !important;
+        
+        padding: 12px 8px;
+    }
+    .fixed-header .contain-header .search-form .form{
+        flex-direction: column-reverse;
+        justify-content: flex-start;
+        align-items: flex-start;
+        width: 100%;
+    }
+    .fixed-header .contain-header .search-form .sr-only{
+        height: 100%;
+        align-items: flex-start;
+        padding-top: 12px;
+    }
+    .fixed-header .contain-header .search-form .form #header-search-input{
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 35px;
+        padding: 0px 12px;
+    }
+    .fixed-header .contain-header .visible-head .search-form .add-tag{
+        width: 100% !important;
+        max-width : 100%  !important
+    }
+    .fixed-header .contain-header .search-form > .form{
+        gap: 8px;
     }
 }
