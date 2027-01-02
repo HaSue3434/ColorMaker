@@ -44,6 +44,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
 }
 .sidebar-content .side-main .side-head-wrap .side-header .tab{
     cursor: pointer;
@@ -116,12 +117,13 @@
     font-size: var(--medium-font);
     font-weight: 600;
     letter-spacing: var(--letter-spacing);
+    white-space: nowrap;
 }
 .sidebar-content .side-main .side-body .nav{
     margin-top:20px;
     width: 100%;
 }
-.sidebar-content .side-main .side-body .nav .side-tap{
+.sidebar-content .side-main .side-body .nav .side-tab{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -131,27 +133,32 @@
     padding: 10px 12px;
     padding-right: 10px;
     margin: 1px 0px;
-    min-height: 45px;
+    height: 45px;
     border-radius: var(--common-radius);
 }
-.sidebar-content .side-main .side-body .nav .side-tap > .left{
+.sidebar-content .side-main .side-body .nav .side-tab > .left{
     display: flex;
     align-items: center;
     gap: 8px;
 }
-.sidebar-content .side-main .side-body .nav .side-tap > .left > p {
-    color: #999999;
-    font-size: 14px;
+.sidebar-content .side-main .side-body .nav .side-tab > .left svg{
+    width: 20px;
 }
-.sidebar-content .side-main .side-body .nav .side-tap > .right > span{
+.sidebar-content .side-main .side-body .nav .side-tab > .left > .tab-txt{
+    color: #999999;
+    font-size: var(--small-font);
+    white-space: nowrap;
+    transition: var(--common-trans);
+}
+.sidebar-content .side-main .side-body .nav .side-tab > .right > span{
     font-size: 12px;
     font-weight: var(--medium-font);
 }
-.sidebar-content .side-main .side-body .nav .side-tap > .right.trend-year-r{
+.sidebar-content .side-main .side-body .nav .side-tab > .right.trend-year-r{
     background: #22443C;
     border: 1px solid #256B66;
 }
-.sidebar-content .side-main .side-body .nav .side-tap > .right .trend-year{color: #00D386;}
+.sidebar-content .side-main .side-body .nav .side-tab > .right .trend-year{color: #00D386;}
 
 
 .sidebar-content .footer{
@@ -224,10 +231,10 @@
 .sidebar-content .side-main .side-body .new-palette-btn:hover{
     background: #F07659;
 }
-.sidebar-content .side-main .side-body .nav .side-tap:hover{
+.sidebar-content .side-main .side-body .nav .side-tab:hover{
     background: #3C3C3D;
 }
-.sidebar-content .side-main .side-body .nav .side-tap:hover > .left > p{
+.sidebar-content .side-main .side-body .nav .side-tab:hover > .left > .tab-txt{
     color: #f4f4f4;
 }
 .sidebar-content .footer .del-wrap .del-box:hover{
@@ -239,15 +246,15 @@
 .sidebar-content .footer .del-wrap .del-box:hover .t-left svg path {
     fill: #f4f4f4;
 }
-.sidebar-content .side-main .side-body .nav .side-tap:hover > .left > svg path{fill: #f4f4f4;}
+.sidebar-content .side-main .side-body .nav .side-tab:hover > .left > svg path{fill: #f4f4f4;}
 /*handler event*/
-.sidebar-content .side-main .side-body .nav .side-tap[data-page="current"]{
+.sidebar-content .side-main .side-body .nav .side-tab[data-page="current"]{
     background: #3C3C3D;
 }
-.sidebar-content .side-main .side-body .nav .side-tap.current > .left > p{
+.sidebar-content .side-main .side-body .nav .side-tab.current > .left > p{
     color: #f4f4f4;
 }
-.sidebar-content .side-main .side-body .nav .side-tap.current > .left > svg path{fill: #f4f4f4;}
+.sidebar-content .side-main .side-body .nav .side-tab.current > .left > svg path{fill: #f4f4f4;}
 
 .sidebar-content .footer .user-info .auth-box:hover{
     background: #444445;
@@ -259,95 +266,6 @@
 .sidebar-content .footer .user-info .auth-user .logout-btn .logout:hover svg path{
     fill: var(--color-white);
 }
-
-/* ───────── 사이드바 접기 ───────── */
-:root{
-    --side-dur: .3s;                       /* 폭이 변하는 시간 */
-    --side-ease: cubic-bezier(.4, 0, .2, 1);
-}
-#sidebar{
-    transition: width var(--side-dur) var(--side-ease), min-width var(--side-dur) var(--side-ease);
-}
-#sidebar.is-collapsed{
-    width: 70px;
-    min-width: 70px;
-}
-#sidebar.is-collapsed .sidebar-content{
-    cursor: pointer;
-}
-
-/* ── 사라졌다 나타나는 요소 공통 ──
-   펼칠 때: 폭이 먼저 넓어진 뒤 글자가 나타남 (delay)
-   접을 때: 글자가 바로 흐려짐 (delay 없음) */
-#sidebar .side-tap .left p,
-#sidebar .side-tap .r-info,
-#sidebar .new-palette-btn .new-palette,
-#sidebar .side-header .tab{
-    white-space: nowrap;
-    max-width: 200px;
-    opacity: 1;
-    transition:
-        opacity .2s ease .15s,
-        max-width var(--side-dur) var(--side-ease);
-}
-#sidebar.is-collapsed .side-tap .left p,
-#sidebar.is-collapsed .side-tap .r-info,
-#sidebar.is-collapsed .new-palette-btn .new-palette,
-#sidebar.is-collapsed .side-header .tab{
-    max-width: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition:
-        opacity .12s ease,
-        max-width var(--side-dur) var(--side-ease);
-}
-
-/* ── 로고: 전체 로고 ↔ 심볼 교차 fade ── */
-#sidebar .logo{
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-#sidebar .logo .logo-full{
-    opacity: 1;
-    transition: opacity .2s ease .15s;
-}
-#sidebar .logo .symbol-mark{
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 30px;
-    height: 30px;
-    transform: translateY(-50%);
-    opacity: 0;
-    transition: opacity .2s ease;
-}
-#sidebar.is-collapsed .logo .logo-full{
-    opacity: 0;
-    transition: opacity .12s ease;
-}
-#sidebar.is-collapsed .logo .symbol-mark{
-    opacity: 1;
-    transition: opacity .2s ease .1s;
-}
-#sidebar .side-head-wrap{
-    transition: padding var(--side-dur) var(--side-ease);
-}
-#sidebar.is-collapsed .sidebar-content .side-main .side-body.body-collapsed{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-/* ── Create Palette: 글자가 사라지면 + 가 나타남 ── */
-#sidebar .new-palette-btn{
-    position: relative;
-    transition: height var(--side-dur) var(--side-ease), width var(--side-dur) var(--side-ease);
-}
-#sidebar.is-collapsed .new-palette-btn{
-    height: 30px;
-    width: 30px;
-}
-/* ───────── Create Palette: 글자 ↔ + 아이콘 교차 fade ───────── */
 #sidebar .new-palette-btn .new-palette-inner{
     position: relative;
     display: flex;
@@ -356,111 +274,17 @@
     width: 100%;
     height: 100%;
 }
-
-/* + 아이콘: 가운데 겹쳐 두고, 펼친 상태에선 숨김 */
 #sidebar .new-palette-btn .new-palette-icon{
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
     opacity: 0;
-    transition: opacity .12s ease;       /* 펼칠 때: 바로 사라짐 */
-}
-#sidebar.is-collapsed .new-palette-btn .new-palette-icon{
-    opacity: 1;
-    transition: opacity .2s ease .1s;    /* 접을 때: 글자가 사라진 뒤 나타남 */
+    visibility: hidden;
 }
 
-/* ── 탭: 높이 30px, 아이콘 사이 간격도 부드럽게 ── */
-#sidebar .side-tap{
-    transition: height var(--side-dur) var(--side-ease), padding var(--side-dur) var(--side-ease);
-}
-#sidebar .side-tap .left{
-    transition: gap var(--side-dur) var(--side-ease);
-}
-#sidebar.is-collapsed .side-tap{
+#sidebar .logo{
+    display: flex;
+    align-items: center;
     height: 30px;
-}
-#sidebar.is-collapsed .side-tap .left{
-    gap: 0;
-}
-
-/* ───────── 접혔을 때 로그인 영역: 아바타만 ───────── */
-
-/* 여백: 70px 안에서 아바타(25px)가 가운데 오도록 */
-#sidebar .footer .user-info{
-    transition: padding var(--side-dur) var(--side-ease);
-}
-#sidebar.is-collapsed .footer .user-info{
-    padding-left: 20px;     /* (70 - 25) / 2 ≈ 22 */
-    padding-right: 20px;
-}
-
-/* 로그인 후: 이름 + Exit 버튼 숨김 */
-#sidebar .footer .auth-user .user{
-    transition: gap var(--side-dur) var(--side-ease);
-}
-#sidebar .footer .auth-user .user-nickname,
-#sidebar .footer .auth-user .logout-btn{
-    overflow: hidden;
-    max-width: 160px;
-    opacity: 1;
-    transition:
-        opacity .2s ease .15s,
-        max-width var(--side-dur) var(--side-ease);
-}
-#sidebar.is-collapsed .footer .auth-user .user{
-    gap: 0;
-}
-#sidebar.is-collapsed .footer .auth-user .user-nickname,
-#sidebar.is-collapsed .footer .auth-user .logout-btn{
-    max-width: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition:
-        opacity .12s ease,
-        max-width var(--side-dur) var(--side-ease);
-}
-#sidebar .footer .auth-user .profile{
-    flex: none;           
-    transition: var(--common-trans);
-}
-#sidebar.is-collapsed .footer .auth-user .profile{
-    width: 30px;
-    height: 30px;
-}
-
-/* 로그인 전: "구글로 로그인" 글자 숨기고 구글 아이콘만 */
-#sidebar .footer .auth-box{
-    transition: padding var(--side-dur) var(--side-ease), gap var(--side-dur) var(--side-ease), background .2s ease;
-}
-#sidebar .footer .auth-box .is-google{
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: 160px;
-    opacity: 1;
-    transition:
-        opacity .2s ease .15s,
-        max-width var(--side-dur) var(--side-ease);
-}
-#sidebar.is-collapsed .footer .user-info:has(.auth-box){
-    padding-left: 12px;
-    padding-right: 12px;
-}
-#sidebar.is-collapsed .footer .auth-box{
-    padding: 10px 0;
-    gap: 0;
-}
-#sidebar.is-collapsed .footer .auth-box .is-google{
-    max-width: 0;
-    opacity: 0;
-    transition:
-        opacity .12s ease,
-        max-width var(--side-dur) var(--side-ease);
-}
-#sidebar.is-collapsed .footer .auth-user .profile-initial{
-    font-size: 14px;
-}
-#sidebar .footer .auth-box svg{
-    flex: none;
 }
