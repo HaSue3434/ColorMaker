@@ -15,7 +15,7 @@ import { useTags } from "../../hooks/useTags";
 import { useAnimatedPresence } from "../../hooks/useAnimatedPresence";
 import { useLocation, useNavigate } from "react-router-dom";
 import { buildSearchUrl, queryToTags, readSearchQuery } from "../../utils/searchQuery";
-
+import { cssColorToHex } from "../../utils/cssColor";
 
 const MAX_WIDTH_RATIO = 0.8;
 const TAG_GAP = 6;
@@ -250,11 +250,31 @@ export default function Header() {
         setSearchValue(nextValue);
     };
 
-  const handleSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    const handleSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+      if (e.key !== "Enter") return;
       e.preventDefault();
-    }
-  };
+
+      const text = searchValue.trim();
+      if (!text) return;
+      const lower = text.toLowerCase();
+      const prev = selectedTagsRef.current;
+
+      const colorTag = colorTags.find((t) => t.label.toLowerCase() === lower);
+      const categoryTag = categoryTags.find((t) => t.label.toLowerCase() === lower);
+      const cssHex = cssColorToHex(text);
+
+      const tag: TagOption =
+        colorTag ??
+        categoryTag ??
+        (cssHex
+          ? { id: `hex-${cssHex}`, label: text.charAt(0).toUpperCase() + text.slice(1), color: cssHex }
+          : { id: `q-${lower}`, label: text });
+
+      setSearchValue("");
+      if (prev.some((item) => item.id === tag.id)) return; // 이미 있는 조건이면 무시
+      searchWith([...prev, tag]);
+      closeSearchDropdown();
+    };
 
     const handleToggleTag = (tag: TagOption) => {
         const prev = selectedTagsRef.current;

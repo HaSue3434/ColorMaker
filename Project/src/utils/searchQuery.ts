@@ -1,10 +1,11 @@
 import type { TagOption } from "../constants/tagOption";
 
-/** 주소(?color=Blue&category=Minimal&hex=E46344)에 담기는 검색 조건 */
+/** 주소(?color=Blue&category=Minimal&hex=E46344&q=sunset)에 담기는 검색 조건 */
 export interface SearchQuery {
   colors: string[];     // 색상 태그 이름 (예: "Blue")
   categories: string[]; // 카테고리 이름 (예: "Minimal")
-  hexes: string[];      // 직접 입력한 색 (예: "#E46344")
+  hexes: string[];      // 색 코드 (예: "#E46344")
+  texts: string[];      // 팔레트 이름 검색어 (예: "sunset")
 }
 
 /** 주소 → 검색 조건 */
@@ -17,6 +18,7 @@ export function readSearchQuery(params: URLSearchParams): SearchQuery {
       .map((h) => h.replace("#", "").toUpperCase())
       .filter((h) => /^[0-9A-F]{6}$/.test(h))
       .map((h) => `#${h}`),
+    texts: params.getAll("q").map((t) => t.trim()).filter(Boolean),
   };
 }
 
@@ -26,7 +28,8 @@ export function buildSearchUrl(tags: TagOption[], colorTags: TagOption[]): strin
   const colorIds = new Set(colorTags.map((t) => t.id));
 
   tags.forEach((tag) => {
-    if (tag.id.startsWith("hex-")) params.append("hex", tag.label.replace("#", ""));
+    if (tag.id.startsWith("hex-")) params.append("hex", (tag.color ?? tag.label).replace("#", ""));
+    else if (tag.id.startsWith("q-")) params.append("q", tag.label);
     else if (colorIds.has(tag.id)) params.append("color", tag.label);
     else params.append("category", tag.label);
   });
@@ -46,5 +49,6 @@ export function queryToTags(
     ...query.colors.map((n) => byName(colorTags, n)).filter((t): t is TagOption => Boolean(t)),
     ...query.categories.map((n) => byName(categoryTags, n)).filter((t): t is TagOption => Boolean(t)),
     ...query.hexes.map((hex) => ({ id: `hex-${hex}`, label: hex, color: hex })),
+    ...query.texts.map((text) => ({ id: `q-${text.toLowerCase()}`, label: text })),
   ];
 }

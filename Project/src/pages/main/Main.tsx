@@ -32,7 +32,7 @@ import PaletteMosaic from "./PaletteMosaic";
 import Art from "../../assets/vector/art.svg?react";
 
 /** 처음 보여줄 색: 메인 배경, 서브 배경, 포인트, 서브 포인트, 윤곽선 */
-const DEFAULT_VIEW_COLORS = ["#fafafa", "#272727", "#E46344", "#AC1DFF", "#eaeaea"];
+const DEFAULT_VIEW_COLORS = ["#FAFAFA", "#272727", "#E46344", "#AC1DFF", "#eaeaea"];
 const getPaletteColumns = () => 3;
 
 interface Props {
@@ -111,8 +111,7 @@ export default function Main({ palettes: palettesProp }: Props) {
 
     const firstPalette = palettes[0];
     const activeId = selectedId === undefined ? firstPalette?.id ?? null : selectedId;
-    const viewColors =
-      selectedId === undefined ? firstPalette?.colors ?? DEFAULT_VIEW_COLORS : pickedColors;
+const viewColors = selectedId === undefined ? DEFAULT_VIEW_COLORS : pickedColors;
     const [bg, subBg, point, subPoint, border] = viewColors;
 
     // <Art/> 안에서 쓸 색 (art.svg 의 fill 을 var(--view-…) 로 바꾸면 같이 바뀜)
